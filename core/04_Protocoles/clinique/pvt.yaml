@@ -1,0 +1,12 @@
+type: pvt
+etapes:
+  - Constitution du dossier d'analyse
+  - Validation descriptive par le sujet
+  - Audit épistémologique
+  - Partage volontaire avec un professionnel
+  - Examen clinique indépendant
+  - Décision motivée
+  - Périmètre et limites de l'avis
+  - Intégration au manuel personnel
+  - Réévaluation longitudinale
+statuts_avis: [en attente de validation, validé, validé sous conditions, à approfondir, non validé, à réévaluer, maintenu, révisé, retiré, archivé]

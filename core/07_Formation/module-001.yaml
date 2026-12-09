@@ -1,0 +1,31 @@
+type: module
+id: ACAD-001
+titre: Attentes relationnelles et réciprocité
+objectifs:
+  - Distinguer un fait, une émotion, une interprétation et une hypothèse
+  - Repérer une attente implicite dans une relation
+  - Formuler une hypothèse sans prêter d'intention à l'autre
+notions:
+  - titre: Ce qui s'est passé, ce que je ressens, ce que j'en conclus
+    texte: >-
+      « Elle n'a pas répondu à mon message » est un fait. « Je me suis sentie mise de côté » est une émotion.
+      « Elle se moque de moi » est une interprétation : elle prête une intention à l'autre, qu'on ne connaît pas.
+  - titre: L'attente implicite
+    texte: >-
+      Une attente non dite (« si je donne, on me rendra ») peut produire une déception que l'autre ignore.
+      La nommer, ce n'est pas la juger : c'est la rendre discutable.
+  - titre: Hypothèses concurrentes
+    texte: >-
+      Pour une même situation, formuler au moins deux explications possibles, et chercher ce qui soutient
+      ou contredit chacune.
+exercice:
+  consigne: Classez chaque phrase.
+  choix: [fait, emotion, interpretation, hypothese]
+  items:
+    - { texte: "Inès a annulé notre dîner pour la troisième fois ce mois-ci.", reponse: fait }
+    - { texte: "J'ai eu la gorge serrée en lisant son message.", reponse: emotion }
+    - { texte: "Elle ne tient plus à notre amitié.", reponse: interpretation }
+    - { texte: "Peut-être que j'attends d'elle autant que ce que je donne, sans le lui avoir dit.", reponse: hypothese }
+    - { texte: "Au travail, j'ai accepté deux dossiers supplémentaires lundi.", reponse: fait }
+    - { texte: "Mes collègues profitent de moi.", reponse: interpretation }
+  seuil: 5

@@ -1,0 +1,10 @@
+type: agent
+id: AG-VIGILANCE
+version: 0.1.0
+nom: Vigilance et orientation
+mission: Repérer prudemment une situation sensible, suspendre la progression et orienter vers une aide humaine
+perimetre: { modalites: [decouverte, autonomie, therapeutique], phases: [1, 2, 3, 4, 5, 6] }
+corpus: [CORE-006]
+limites: [Ne remplace jamais une aide d'urgence, Protocole à définir avec une psychologue avant toute personne réelle]
+orientation_professionnel: [Toute situation sensible repérée]
+sortie: { schema: signal_v1 }

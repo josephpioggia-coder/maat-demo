@@ -1,0 +1,31 @@
+type: parcours
+phases:
+  - { n: 1, libelle: Acquisition des compétences d'auto-analyse }
+  - { n: 2, libelle: Exploration du fonctionnement personnel }
+  - { n: 3, libelle: Compréhension des dynamiques personnelles et relationnelles }
+  - { n: 4, libelle: Approfondissement personnalisé }
+  - { n: 5, libelle: Expérimentation et réévaluation }
+  - { n: 6, libelle: Consolidation et autonomie }
+carrefours:
+  - { id: C0, libelle: Admission et orientation, nature: clinique, apres_phase: 1 }
+  - { id: C1, libelle: Bilan de compréhension, nature: clinique, apres_phase: 2 }
+  - { id: C2, libelle: Orientation thérapeutique, nature: clinique, apres_phase: 3 }
+  - { id: C3, libelle: Validation thérapeutique (PVT), nature: clinique, apres_phase: 4 }
+  - { id: C4, libelle: Évaluation et ajustement, nature: clinique, apres_phase: 5 }
+  - { id: C5, libelle: Clôture ou poursuite, nature: clinique, apres_phase: 6 }
+modalites:
+  - id: decouverte
+    libelle: Découverte
+    resume: Initiation à la méthode, exercices courts, sans conservation de données personnelles (à confirmer)
+    niveau_max: N1
+    professionnel: non
+  - id: autonomie
+    libelle: Autonomie
+    resume: Formation et auto-analyse accompagnée par l'IA ; partage volontaire avec un professionnel possible
+    niveau_max: N3
+    professionnel: facultatif
+  - id: therapeutique
+    libelle: Thérapeutique
+    resume: Parcours individualisé ; un professionnel qualifié tient obligatoirement les carrefours cliniques
+    niveau_max: N5
+    professionnel: obligatoire aux carrefours

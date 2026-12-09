@@ -1,0 +1,9 @@
+type: niveaux
+niveaux:
+  - { id: N0, libelle: Expression de l'expérience vécue, auteur: sujet }
+  - { id: N1, libelle: Structuration descriptive validée par le sujet, auteur: sujet }
+  - { id: N2, libelle: Hypothèse interprétative, auteur: sujet ou IA }
+  - { id: N3, libelle: Analyse argumentée et contradictoire, auteur: sujet ou IA }
+  - { id: N4, libelle: Avis clinique formulé ou validé par un professionnel qualifié, auteur: professionnel }
+  - { id: N5, libelle: Avis professionnel réévalué et maintenu, auteur: professionnel }
+plafond_ia: N3
