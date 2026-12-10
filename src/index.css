@@ -166,3 +166,14 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .controle-sources { border-top: 1px dashed #ccd; margin-top: .8rem; padding-top: .6rem; }
 .controle-sources select { max-width: 100%; }
 .texte-document h4 { margin: 1rem 0 .3rem; } .texte-document p { margin: .35rem 0; }
+
+/* CORE-003 — moteur et trois boucles */
+.table-defile { overflow-x: auto; max-width: 100%; }
+.boucles .tuile h4 { margin: 0 0 0.3rem; }
+.boucles .chaine { padding-left: 1.2rem; margin: 0.4rem 0; font-size: 0.88rem; }
+.boucle-formative { border-top: 4px solid #b98a2e !important; }
+.boucle-epistemologique { border-top: 4px solid #3d6f8c !important; }
+.boucle-clinique { border-top: 4px solid #2f7d6b !important; }
+.annexe-b li { margin-bottom: 0.3rem; }
+.formulaire label { display: block; margin: 0.4rem 0; }
+.formulaire textarea, .formulaire select { display: block; width: 100%; max-width: 32rem; font: inherit; margin-top: 0.2rem; box-sizing: border-box; }

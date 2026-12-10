@@ -18,6 +18,13 @@ export interface Etat {
   avisIntegre: boolean
   reeval: string | null
   supprime: boolean
+  seanceSuspendue: boolean
+  difficulte: 'non_vue' | 'maintenant' | 'plus_tard' | 'non'
+  x1Choisie: boolean
+  x1Observations: { date: string; indicateur: string; texte: string }[]
+  x1Arret: boolean
+  x1Eval: Record<string, 'retenu' | 'nuance' | 'non'>
+  actionsCliniques: Record<number, string>
 }
 
 const CLE = 'maat-demo-etat-v1'
@@ -39,6 +46,13 @@ export function etatInitial(): Etat {
     avisIntegre: false,
     reeval: null,
     supprime: false,
+    seanceSuspendue: false,
+    difficulte: 'non_vue',
+    x1Choisie: false,
+    x1Observations: structuredClone(c.experimentation.observations),
+    x1Arret: false,
+    x1Eval: {},
+    actionsCliniques: {},
   }
 }
 

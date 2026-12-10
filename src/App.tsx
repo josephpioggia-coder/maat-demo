@@ -6,11 +6,13 @@ import { Academy, Accueil, Agents, Contributions, CoreVue, Parcours, Progression
 import { Manuel, Memoire, Regards, Seance, Synthese } from './screens/Analyse'
 import { Carrefour, EspacePro, Pvt, Reevaluation, Supervision } from './screens/Clinique'
 import { MesDonnees } from './screens/Donnees'
+import { Experimentation, Moteur } from './screens/Methode'
 
 interface Ecran { id: string; titre: string; groupe: string; mode?: Mode; rendu: (aller: (id: string) => void) => ReactNode }
 
 const ECRANS: Ecran[] = [
   { id: 'accueil', titre: 'Accueil', groupe: 'MAAT', rendu: (a) => <Accueil aller={a} /> },
+  { id: 'moteur', titre: 'Le moteur méthodologique', groupe: 'MAAT', rendu: (a) => <Moteur aller={a} /> },
   { id: 'parcours', titre: 'Carte du parcours', groupe: 'MAAT', rendu: () => <Parcours /> },
   { id: 'agents', titre: 'Agents IA', groupe: 'MAAT', rendu: () => <Agents /> },
   { id: 'progression', titre: 'Progression de Camille', groupe: 'Participante', mode: 'simule', rendu: () => <Progression /> },
@@ -23,6 +25,7 @@ const ECRANS: Ecran[] = [
   { id: 'donnees', titre: 'Mes données et mes partages', groupe: 'Participante', mode: 'operationnel', rendu: () => <MesDonnees /> },
   { id: 'pro', titre: 'Espace de la psychologue', groupe: 'Professionnels', mode: 'mixte', rendu: () => <EspacePro /> },
   { id: 'pvt', titre: 'Validation (PVT)', groupe: 'Professionnels', mode: 'mixte', rendu: () => <Pvt /> },
+  { id: 'experimentation', titre: 'Expérimentation (M07–M08)', groupe: 'Participante', mode: 'operationnel', rendu: () => <Experimentation /> },
   { id: 'manuel', titre: 'Manuel personnel', groupe: 'Participante', mode: 'mixte', rendu: () => <Manuel /> },
   { id: 'reevaluation', titre: 'Réévaluation', groupe: 'Professionnels', mode: 'simule', rendu: () => <Reevaluation /> },
   { id: 'supervision', titre: 'Supervision', groupe: 'Professionnels', mode: 'simule', rendu: () => <Supervision /> },

@@ -3,6 +3,7 @@ import { core, decrire } from '../core'
 import { AUJOURDHUI, useEtat } from '../etat'
 import { decider, peutEcrireAvis } from '../domain/acces'
 import { Fictif, Niveau, Ref, Section } from '../ui/commun'
+import { BoucleClinique } from './Methode'
 
 const date = (d: string) => new Date(d).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric' })
 const psy = core.cas.psychologue.nom
@@ -74,6 +75,7 @@ export function EspacePro() {
             </>
           )}
       </Section>
+      <BoucleClinique />
       <Section titre="Notes cliniques de la psychologue">
         <p className="petit">Régime distinct, hors du corpus de l'IA par défaut ; conditions d'accès à définir (correctif V0.6, point 10). Non représenté dans la démonstration.</p>
       </Section>

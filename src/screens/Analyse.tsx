@@ -4,6 +4,7 @@ import { AUJOURDHUI, useEtat } from '../etat'
 import { decider } from '../domain/acces'
 import { preparerTransmission, rechercher } from '../domain/corpus'
 import { Fictif, Niveau, Pastille, Ref, Section } from '../ui/commun'
+import { elementsX1 } from './Methode'
 
 const date = (d: string) => new Date(d).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -26,11 +27,17 @@ export function Seance() {
             </div>
           ))}
         </div>
+        {etat.seanceSuspendue ? (
+          <p className="attention">Séance suspendue par Camille à l'étape {n}. Rien n'est perdu ; rien ne sera conclu à sa place (CORE-003 R13).{' '}
+            <button className="lien" onClick={() => { maj({ seanceSuspendue: false }); tracer({ qui: 'Camille (participante fictive)', action: 'a repris', objet: `séance, étape ${n}`, finalite: 'fonctionnement' }) }}>Reprendre</button></p>
+        ) : <>
         {!fini && <button className="bouton" onClick={() => {
           if (n === 2) tracer({ qui: 'Orchestrateur MAAT', action: 'a recherché', objet: 'journal, thème « amitié », 5 entrées lues, 3 extraits transmis au modèle', finalite: 'analyse_ia' })
           maj({ seanceEtape: n + 1 })
         }}>Suite du dialogue ({n}/{s.messages.length})</button>}
         {fini && <button className="bouton secondaire" onClick={() => maj({ seanceEtape: 2 })}>Rejouer la séance</button>}
+        {' '}<button className="bouton secondaire" onClick={() => { maj({ seanceSuspendue: true }); tracer({ qui: 'Camille (participante fictive)', action: 'a suspendu', objet: `séance, étape ${n}`, finalite: 'fonctionnement' }) }}>Suspendre la séance</button>
+        </>}
       </Section>
       {n >= 4 && (
         <Section titre="Ce que l'agent propose de classer" mode="operationnel"
@@ -54,6 +61,20 @@ export function Seance() {
             <p className="encadre">« Elle se fiche de moi » est classé <strong>E07 — Interprétation</strong> : une intention prêtée à
               un tiers n'est jamais présentée comme établie (CORE-002 § 11 ; CORE-001 art. 5).</p>
           )}
+        </Section>
+      )}
+      {n >= 4 && s.difficulte_methodologique && (
+        <Section titre="Difficulté de méthode repérée — boucle formative" mode="operationnel"
+          note="Le repérage est préécrit ; le choix de Camille est réel">
+          <p><strong>{s.difficulte_methodologique.constat}</strong></p>
+          <p>{s.difficulte_methodologique.proposition}</p>
+          {etat.difficulte === 'non_vue' ? (
+            <div className="boutons">
+              <button className="bouton" onClick={() => { maj({ difficulte: 'maintenant' }); location.hash = 'academy' }}>Suivre le module maintenant</button>
+              <button className="bouton secondaire" onClick={() => maj({ difficulte: 'plus_tard' })}>Plus tard</button>
+              <button className="bouton secondaire" onClick={() => maj({ difficulte: 'non' })}>Non merci</button>
+            </div>
+          ) : <p className="petit">Choix de Camille : {etat.difficulte === 'maintenant' ? 'suivre le module' : etat.difficulte === 'plus_tard' ? 'plus tard' : 'ne pas le suivre'} · <button className="lien" onClick={() => maj({ difficulte: 'non_vue' })}>changer</button></p>}
         </Section>
       )}
       <CeQueLIALu />
@@ -199,6 +220,7 @@ export function Synthese() {
         {core.cas.hypotheses.map((h) => (
           <div key={h.id} className="hypothese">
             <p><Ref id={h.id} /> <strong>{h.texte}</strong> <Niveau n={h.niveau} /></p>
+            {h.dimensions?.length ? <p className="petit">Dimensions (CORE-003 § 14, indicatives) : {h.dimensions.map((c) => core.methodo.dimensions.liste.find((x) => x.code === c)?.libelle ?? c).join(' · ')}</p> : null}
             <p className="petit">Formulée le {date(h.formulee)} · origine : {h.origine}</p>
             <p>Soutiens : {h.soutiens.map((x) => <Ref key={x} id={x} />)}{' '}
               · Éléments contradictoires : {h.contradictions.length ? h.contradictions.map((x) => <Ref key={x} id={x} />) : 'aucun relevé'}</p>
@@ -224,6 +246,7 @@ export function Manuel() {
   const retenues = core.cas.hypotheses.filter((h) => (etat.hypStatuts[h.id] ?? h.statut) === 'Retenu provisoirement')
   const a = core.cas.avis
   const avisVisible = etat.avisIntegre && etat.avisStatut !== a.statut_initial
+  const x1 = elementsX1(etat.x1Eval)
   return (
     <>
       <p className="chapeau">Le manuel personnel de fonctionnement : ce que Camille a choisi de retenir, avec l'origine et
@@ -235,6 +258,10 @@ export function Manuel() {
       <Section titre="Acquis provisoires" mode="operationnel">
         {retenues.length ? <ul>{retenues.map((h) => <li key={h.id}><Ref id={h.id} /> {h.texte} <Niveau n={h.niveau} /> <span className="petit">— révisable</span></li>)}</ul>
           : <p className="petit">Aucune hypothèse retenue provisoirement.</p>}
+      </Section>
+      <Section titre="Issu de l'expérimentation X1 (M08)" mode="operationnel">
+        {x1.length ? <ul>{x1.map((e) => <li key={e.id}>{e.texte} <span className="petit">— {e.decisionSujet?.choix} par Camille, proposition de l'IA</span></li>)}</ul>
+          : <p className="petit">Rien retenu pour l'instant (écran « Expérimentation »).</p>}
       </Section>
       <Section titre="Contribution clinique" mode="simule">
         {avisVisible ? (

@@ -1,0 +1,274 @@
+# Configuration tirée de CORE-003 V0.1.0. Libellés et listes recopiés du texte ; chaque bloc cite sa section.
+# Les champs marqués « derive: true » sont des règles d'application déduites par Claude (à valider), pas du texte.
+type: methodologie
+source: CORE-003@0.1.0
+
+cycle:                       # § 5
+  recursif: true
+  ordre_impose: false        # « Elles ne doivent pas être interprétées comme huit étapes rigides »
+  retour_arriere_echec: false
+
+operations:                  # § 5 à § 13
+  - id: M01
+    libelle: Expression libre
+    objectif: "Permettre au sujet d'exprimer son expérience sans devoir immédiatement l'expliquer, la justifier ou la catégoriser."
+    modalites: [Écriture spontanée, Journal personnel, Dictée vocale, Dialogue avec un agent IA, Récit biographique, Description d'une expérience corporelle, Production artistique commentée par le sujet, Questionnement philosophique, Importation volontaire d'un document personnel]
+    production: "Une expression originale conservée dans le corpus personnel, sous réserve des règles de confidentialité et des droits du sujet."
+    critere_passage: "Le sujet estime avoir exprimé suffisamment les éléments qu'il souhaite examiner."
+    niveau: N0
+    decideur_passage: sujet
+    boucle: epistemologique
+    source: "CORE-003 §6"
+  - id: M02
+    libelle: Description et clarification
+    objectif: "Transformer l'expression initiale en éléments descriptifs différenciés, sans produire prématurément une explication."
+    production: "Un ensemble d'entrées structurées reliées à l'expression originale."
+    niveau: N1
+    decideur_passage: sujet
+    boucle: epistemologique
+    source: "CORE-003 §7"
+  - id: M03
+    libelle: Exploration longitudinale et configurations récurrentes
+    objectif: "Replacer l'expérience examinée dans l'ensemble du fonctionnement personnel et de son évolution."
+    production: "Une cartographie provisoire des configurations personnelles pertinentes, reliée aux sources originales."
+    limite: "La répétition d'un comportement ou d'une expérience ne démontre pas automatiquement l'existence d'un mécanisme psychologique unique."
+    niveau: null
+    boucle: epistemologique
+    source: "CORE-003 §8"
+  - id: M04
+    libelle: Construction des hypothèses
+    objectif: "Élaborer plusieurs propositions susceptibles de rendre intelligible l'expérience examinée."
+    production: "Un registre d'hypothèses concurrentes, complémentaires ou contradictoires."
+    niveau: N2
+    boucle: epistemologique
+    source: "CORE-003 §9"
+  - id: M05
+    libelle: Confrontation épistémologique et théorique
+    objectif: "Examiner la solidité des hypothèses produites et déterminer leur degré de pertinence au regard des connaissances disponibles."
+    production: "Une analyse argumentée."
+    niveau: N3
+    note: "Ce niveau ne constitue pas une validation clinique."
+    boucle: epistemologique
+    source: "CORE-003 §10"
+  - id: M06
+    libelle: Appropriation personnelle et examen clinique
+    objectif: "Permettre au sujet d'examiner ce que les analyses produites signifient pour lui et, lorsque le cadre le nécessite, de les soumettre à une appréciation professionnelle."
+    actions_sujet: [Reconnaître la pertinence d'une analyse., La nuancer., La contester., La suspendre., La reformuler., Retenir plusieurs hypothèses., Refuser une interprétation., Demander un approfondissement.]
+    actions_professionnel: [Demander des précisions., Examiner les hypothèses., Introduire de nouveaux éléments., Contester une analyse de l'IA., Modifier l'orientation du travail., Identifier des risques., Formuler un avis thérapeutique., Demander une réévaluation ultérieure.]
+    niveau: N4
+    niveau_condition: "uniquement lorsqu'un avis thérapeutique a effectivement été formulé ou validé selon le protocole professionnel prévu"
+    boucle: [epistemologique, clinique]
+    source: "CORE-003 §11"
+  - id: M07
+    libelle: Expérimentation personnelle
+    objectif: "Explorer les conséquences concrètes des connaissances et hypothèses produites."
+    modalites: [Observation dans une situation quotidienne, Exercice d'attention corporelle, Journal d'observation, Modification volontaire d'une habitude, Exercice de communication, Exploration créative, Réflexion sur une décision, Comparaison entre plusieurs contextes, Mise en pratique d'une compétence acquise]
+    conditions: [Compréhensible., Proportionnée., Volontaire., Compatible avec la sécurité du sujet et d'autrui., Respectueuse de la liberté et du consentement des tiers., Réversible lorsque cela est possible., Associée à des critères d'observation explicites.]
+    interdit_ia: "Les interventions comportant un risque clinique significatif, notamment les exercices d'exposition thérapeutique ou de confrontation à des expériences traumatiques, ne peuvent être prescrites de manière autonome par l'IA."
+    fiche: [Un objectif., Une hypothèse éventuelle., Une description de l'action., Les conditions de réalisation., Les indicateurs d'observation., Les limites., Les critères d'interruption., Une date de réexamen., Une appréciation des résultats.]
+    production: "Une expérience documentée permettant d'enrichir ou de réviser la connaissance personnelle."
+    niveau: null
+    boucle: epistemologique
+    source: "CORE-003 §12"
+  - id: M08
+    libelle: Évaluation, révision et intégration
+    objectif: "Examiner les résultats obtenus et intégrer les connaissances pertinentes dans le manuel personnel."
+    questions_sujet: [Ce qu'il a appris., Ce qui a changé., Ce qui demeure inchangé., Ce qui reste incertain., Les hypothèses renforcées., Les hypothèses fragilisées., Les effets inattendus., Les difficultés rencontrées., Les ressources découvertes., Les nouvelles questions apparues.]
+    production: "Une actualisation versionnée des connaissances personnelles, des hypothèses, des objectifs et du parcours."
+    niveau: N5
+    niveau_condition: "lorsqu'une réévaluation professionnelle a effectivement eu lieu"
+    boucle: [epistemologique, clinique]
+    source: "CORE-003 §13"
+
+dimensions:                  # § 14 — « portes d'entrée », « pas une typologie diagnostique » (§ 15)
+  obligatoire: false
+  liste:
+    - { code: D01, libelle: Biographique, objets: "Histoire personnelle, événements, continuités et ruptures" }
+    - { code: D02, libelle: Corporelle, objets: "Sensations, perception du corps, rythmes et vécu corporel" }
+    - { code: D03, libelle: Émotionnelle, objets: "Émotions, expression, régulation et significations" }
+    - { code: D04, libelle: Cognitive, objets: "Pensées, représentations, croyances et raisonnements" }
+    - { code: D05, libelle: Comportementale, objets: "Habitudes, actions, réactions et stratégies" }
+    - { code: D06, libelle: Relationnelle, objets: "Attachement, communication, proximité et distance" }
+    - { code: D07, libelle: Axiologique, objets: "Valeurs, principes, engagements et conflits de valeurs" }
+    - { code: D08, libelle: Motivationnelle, objets: "Besoins, désirs, aspirations et projets" }
+    - { code: D09, libelle: Sensuelle et sexuelle, objets: "Plaisir, intimité, désir, consentement et rapport à soi" }
+    - { code: D10, libelle: Sociale et culturelle, objets: "Appartenances, normes, rôles et contextes sociaux" }
+    - { code: D11, libelle: Existentielle et spirituelle, objets: "Sens, finitude, liberté, convictions et rapport au monde" }
+    - { code: D12, libelle: Créative et symbolique, objets: "Imagination, expression artistique, symboles et récits" }
+    - { code: D13, libelle: Ressources et vulnérabilités, objets: "Capacités, soutiens, fragilités et conditions de protection" }
+    - { code: D14, libelle: Décisionnelle et prospective, objets: "Choix, responsabilités, devenir et orientations de vie" }
+
+familles_hypotheses: [Biographiques, Corporelles, Affectives, Cognitives, Comportementales, Relationnelles, Sociales, Culturelles, Existentielles, Axiologiques, Contextuelles]   # § 9, « indicative et évolutive »
+polarites_exemples: [Autonomie et appartenance, Sécurité et exploration, Stabilité et changement, Intimité et indépendance, Continuité et renouvellement, Engagement et liberté, Rationalité et spontanéité]   # § 16
+
+unites:                      # § 18
+  - { id: U01, libelle: Entrée personnelle }
+  - { id: U02, libelle: Séance d'auto-analyse }
+  - { id: U03, libelle: Dossier thématique }
+  - { id: U04, libelle: Parcours personnel }
+  - { id: U05, libelle: Manuel personnel }
+modalites_parcours:          # § 4 — DEUX modalités (voir la note de confrontation, divergence avec la proposition D23)
+  - { id: autonome, libelle: Parcours autonome, avis_therapeutiques: false }
+  - { id: therapeutique, libelle: Parcours thérapeutique accompagné, avis_therapeutiques: true }
+modalites_seance:            # § 19
+  - { id: libre, libelle: Séance libre }
+  - { id: formative, libelle: Séance formative }
+  - { id: orientee, libelle: Séance orientée, origine_explicite: true }
+deroulement_seance:          # § 20, aucune étape obligatoire
+  - Identification de l'objet du travail.
+  - Expression initiale.
+  - Recherche des éléments antérieurs pertinents.
+  - Choix des opérations méthodologiques adaptées.
+  - Intervention des agents spécialisés.
+  - Confrontation des productions.
+  - Synthèse intermédiaire.
+  - Appropriation par le sujet.
+  - Identification des questions ouvertes.
+  - Proposition d'une suite éventuelle.
+objectifs:                   # § 21
+  - { id: formatif, libelle: Objectifs formatifs }
+  - { id: exploratoire, libelle: Objectifs exploratoires }
+  - { id: experientiel, libelle: Objectifs expérientiels }
+  - { id: decisionnel, libelle: Objectifs décisionnels }
+  - { id: therapeutique, libelle: Objectifs thérapeutiques, imposable_par_ia: false, defini_avec: professionnel }
+
+boucles:                     # § 22 (formative) et note de Joseph accompagnant CORE-003 (les trois boucles)
+  - id: formative
+    libelle: Boucle formative
+    finalite: "Développer les compétences du sujet."
+    chaine: [Expérience, Difficulté méthodologique, Formation, Exercice, Application personnelle, Évaluation]   # § 22, mot pour mot
+    acteurs: [sujet, agent Formateur]
+  - id: epistemologique
+    libelle: Boucle épistémologique
+    finalite: "Construire la connaissance de soi."
+    chaine: [M01, M02, M03, M04, M05, M06, M07, M08]
+    derive: true             # chaîne = opérations du § 5 ; rattachement proposé par Claude
+    acteurs: [sujet, agents IA]
+  - id: clinique
+    libelle: Boucle clinique
+    finalite: "Assurer l'accompagnement thérapeutique humain."
+    chaine: [C0, C1, C2, C3, C4, C5]    # § 24
+    derive: true             # chaîne = carrefours du § 24 ; rattachement proposé par Claude
+    acteurs: [sujet, professionnel, superviseur]
+    note: "Les carrefours ne doivent pas être réduits à une approbation administrative des productions de l'IA. Ils constituent de véritables espaces d'examen clinique indépendant."   # § 24
+
+exemples_formation_integree:   # § 22
+  - { difficulte: "Confusion entre observation et interprétation", module: "module de qualification épistémologique" }
+  - { difficulte: "Difficulté à distinguer plusieurs émotions", module: "module de compréhension émotionnelle" }
+  - { difficulte: "Recherche prématurée d'une explication unique", module: "module de raisonnement abductif" }
+  - { difficulte: "Confusion entre attente personnelle et engagement réciproque", module: "module relatif aux dynamiques relationnelles" }
+  - { difficulte: "Difficulté à réviser une conclusion", module: "module de confrontation des hypothèses" }
+
+carrefours:                  # § 24 — libellés de référence ; le paramétrage (moment, nature) est dans CORE-004
+  - { id: C0, libelle: Admission et orientation }
+  - { id: C1, libelle: Bilan de compréhension }
+  - { id: C2, libelle: Orientation thérapeutique }
+  - { id: C3, libelle: Validation thérapeutique }
+  - { id: C4, libelle: Évaluation et ajustement }
+  - { id: C5, libelle: Clôture ou poursuite }
+dossier_carrefour:           # § 25
+  - Les objectifs du parcours.
+  - Les productions sélectionnées par le sujet.
+  - Les observations pertinentes.
+  - Les hypothèses examinées.
+  - Les arguments favorables et défavorables.
+  - Les contradictions.
+  - Les acquis formatifs.
+  - Les expérimentations réalisées.
+  - Les résultats observés.
+  - Les questions ouvertes.
+  - Les avis thérapeutiques antérieurs pertinents.
+  - Les demandes explicites du sujet.
+divergences_entre:           # § 26
+  - Le sujet et un agent IA.
+  - Plusieurs agents IA.
+  - Le sujet et le professionnel.
+  - L'IA et le professionnel.
+  - Plusieurs professionnels.
+  - Une conclusion antérieure et une observation nouvelle.
+
+structure_manuel:            # § 28, personnalisable, « pas un questionnaire obligatoire »
+  - Présentation de soi et contexte de vie.
+  - Repères biographiques.
+  - Fonctionnement corporel.
+  - Fonctionnement émotionnel.
+  - Fonctionnement cognitif.
+  - Fonctionnement relationnel.
+  - Valeurs et besoins.
+  - Désirs, plaisirs et aspirations.
+  - Ressources et vulnérabilités.
+  - Configurations récurrentes.
+  - Polarités et contradictions.
+  - Hypothèses personnelles.
+  - Acquis provisoires.
+  - Avis thérapeutiques accessibles.
+  - Expérimentations et résultats.
+  - Compétences d'auto-analyse acquises.
+  - Orientations et projets personnels.
+  - Questions ouvertes.
+  - Historique des révisions.
+
+situations_intervention_humaine:   # § 32 — l'IA ne prétend pas les détecter toutes
+  - Risque suicidaire ou d'automutilation.
+  - Danger immédiat pour le sujet ou autrui.
+  - Détresse psychologique importante.
+  - Aggravation significative du fonctionnement quotidien.
+  - Violence ou situation de contrainte.
+  - Désorganisation psychique préoccupante.
+  - Réactivation traumatique importante.
+  - Effets indésirables liés aux exercices proposés.
+
+criteres_evaluation:         # § 34 — « pas encore une échelle psychométrique validée »
+  - { critere: Fidélité descriptive, question: "L'analyse respecte-t-elle l'expérience exprimée ?" }
+  - { critere: Différenciation, question: "Les observations et interprétations sont-elles distinguées ?" }
+  - { critere: Pluralité, question: "Des hypothèses concurrentes ont-elles été examinées ?" }
+  - { critere: Argumentation, question: "Les conclusions reposent-elles sur des éléments identifiables ?" }
+  - { critere: Traçabilité, question: "Les sources originales sont-elles accessibles ?" }
+  - { critere: Proportionnalité, question: "Les conclusions dépassent-elles les éléments disponibles ?" }
+  - { critere: Révisabilité, question: "Les conditions de réexamen sont-elles identifiées ?" }
+  - { critere: Appropriation, question: "Le sujet comprend-il les connaissances produites ?" }
+  - { critere: Transférabilité, question: "Les compétences peuvent-elles être réutilisées ?" }
+  - { critere: Autonomie, question: "Le sujet développe-t-il sa capacité à poursuivre son travail ?" }
+
+regles:                      # § 38
+  - { id: R01, libelle: Conservation de l'expression originale, regle: "Toute reformulation doit rester distincte de sa source." }
+  - { id: R02, libelle: Attribution des productions, regle: "Chaque contribution doit être attribuée à son auteur réel." }
+  - { id: R03, libelle: Validation personnelle, regle: "Une proposition de l'IA ne devient pas automatiquement un acquis personnel." }
+  - { id: R04, libelle: Validation clinique, regle: "L'IA ne peut attribuer les niveaux N4 et N5." }
+  - { id: R05, libelle: Non-linéarité, regle: "Le sujet peut revenir aux opérations méthodologiques antérieures." }
+  - { id: R06, libelle: Transversalité, regle: "Les agents peuvent mobiliser les différentes dimensions du corpus autorisé." }
+  - { id: R07, libelle: Traçabilité, regle: "Les productions doivent rester reliées à leurs sources." }
+  - { id: R08, libelle: Révisabilité, regle: "Les conclusions peuvent être réexaminées et versionnées." }
+  - { id: R09, libelle: Confidentialité, regle: "Les accès et traitements respectent CORE-011." }
+  - { id: R10, libelle: Sécurité clinique, regle: "Les opérations nécessitant une intervention professionnelle ne peuvent être franchies automatiquement." }
+  - { id: R11, libelle: Indépendance méthodologique, regle: "Les opérations et catégories doivent être configurables et versionnées indépendamment du modèle IA utilisé." }
+  - { id: R12, libelle: Distinction des parcours, regle: "Le parcours autonome et le parcours thérapeutique ne doivent pas être confondus dans les interfaces, les autorisations ou les productions." }
+  - { id: R13, libelle: Liberté d'interruption, regle: "Le sujet doit pouvoir interrompre ou suspendre une séance." }
+  - { id: R14, libelle: Transparence, regle: "Les fonctionnalités simulées doivent être distinguées des fonctionnalités opérationnelles." }
+
+criteres_acceptation:        # § 39 — identifiants CA01–CA12 ajoutés par Claude pour le registre des tests
+  - { id: CA01, critere: "Une expression originale n'est pas remplacée par une reformulation." }
+  - { id: CA02, critere: "Une observation et une hypothèse peuvent être distinguées et reliées." }
+  - { id: CA03, critere: "Plusieurs hypothèses peuvent coexister." }
+  - { id: CA04, critere: "Une conclusion peut être contestée ou révisée." }
+  - { id: CA05, critere: "Une recherche longitudinale peut retrouver une source ancienne autorisée." }
+  - { id: CA06, critere: "Le participant peut identifier les sources mobilisées." }
+  - { id: CA07, critere: "Un agent ne peut attribuer un statut clinique." }
+  - { id: CA08, critere: "Un carrefour clinique ne peut être franchi sans la décision humaine requise." }
+  - { id: CA09, critere: "Un avis historique ne peut être présenté comme un avis actuellement en vigueur." }
+  - { id: CA10, critere: "Une proposition de l'IA ne peut être intégrée silencieusement comme conclusion personnelle." }
+  - { id: CA11, critere: "Les droits d'accès sont contrôlés côté serveur." }
+  - { id: CA12, critere: "Les données d'un autre participant ne peuvent être mobilisées." }
+
+orchestrateur:               # § 37 — « ne doit pas transformer ce cycle en progression rigide »
+  - Identifier la modalité du parcours.
+  - Identifier l'objectif de la séance.
+  - Déterminer les opérations méthodologiques pertinentes.
+  - Mobiliser les agents appropriés.
+  - Rechercher les éléments longitudinaux autorisés.
+  - Proposer des ressources formatives.
+  - Structurer les productions selon CORE-002.
+  - Identifier les validations nécessaires.
+  - Préparer les éventuels carrefours cliniques.
+  - Proposer une actualisation du manuel personnel.
+  - Préserver la continuité du parcours.

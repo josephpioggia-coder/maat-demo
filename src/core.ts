@@ -18,7 +18,7 @@ export interface Agent {
 }
 export interface Hypothese {
   id: string; formulee: string; origine: string; texte: string; statut: string; niveau: string
-  soutiens: string[]; contradictions: string[]; commentaire_camille: string; audit?: string
+  soutiens: string[]; contradictions: string[]; commentaire_camille: string; audit?: string; dimensions?: string[]
 }
 export interface Rapprochement { id: string; titre: string; axes: string[]; texte: string; sources: string[] }
 export interface EntreeProposee { id: string; type: string; texte: string; niveau: string; source: string }
@@ -48,17 +48,30 @@ export const core = {
   charte: m.donnees.charte as { source: string; articles: { n: number; titre: string }[]; regles_application: { id: string; article: number; regle: string }[] },
   /** Proposition de Claude, hors CORE-002 (question Q-MET-4). */
   relations: m.donnees.relations_proposees as { origine: string; relations: string[] },
-  protocole: m.donnees.protocole_general as { id: string; version: string; etapes: string[]; modes: string[] },
+  /** CORE-003 : opérations M01–M08, 14 dimensions, trois boucles, règles R01–R14, critères CA01–CA12. */
+  methodo: m.donnees.methodologie as {
+    source: string
+    operations: { id: string; libelle: string; objectif: string; production?: string; niveau: string | null; boucle: string | string[]; actions_sujet?: string[]; actions_professionnel?: string[]; source?: string }[]
+    dimensions: { obligatoire: boolean; liste: { code: string; libelle: string; objets: string }[] }
+    boucles: { id: string; libelle: string; finalite: string; chaine: string[]; derive?: boolean; acteurs: string[]; note?: string }[]
+    regles: { id: string; libelle: string; regle: string }[]
+    criteres_acceptation: { id: string; critere: string }[]
+    [k: string]: any
+  },
   module: m.donnees.module,
   pvt: m.donnees.pvt as { etapes: string[]; statuts_avis: string[] },
   cas: m.donnees.cas as {
     participant: any; psychologue: { nom: string; qualification: string }; superviseur: { nom: string }
     journal: EntreeJournal[]
-    seance: { agent: string; protocole: string; source: string; messages: { de: string; texte: string }[]; entrees: EntreeProposee[] }
+    seance: { agent: string; protocole: string; source: string; modalite_seance?: string; origine_orientation?: string
+      difficulte_methodologique?: { constat: string; module: string; proposition: string }; messages: { de: string; texte: string }[]; entrees: EntreeProposee[] }
     hypotheses: Hypothese[]; rapprochements: Rapprochement[]
     synthese: Record<'observe' | 'ressenti' | 'suppose' | 'a_explorer', string[]>
     carrefour_c1: { question: string; elements_proposes: string[]; elements_non_partages: string[]; questions_ouvertes: string[] }
     avis: any; reevaluation: any; supervision: any; libelles: Record<string, string>
+    objectifs: { id: string; nature: string; texte: string; origine: string; statut: string }[]
+    experimentation: any
+    actions_cliniques: { action: string; texte: string }[]
     partages_initiaux: Partage[]; consentements: Consentement[]
     journal_acces_initial: { date: string; qui: string; action: string; objet: string; finalite: string }[]
   },

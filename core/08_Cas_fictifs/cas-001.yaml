@@ -1,9 +1,10 @@
 type: cas
 fictif: true
 participant:
+  # CORE-003 § 4 : deux modalités (autonome / thérapeutique accompagné). Camille est en parcours thérapeutique accompagné.
   pseudonyme: P-7F3
   prenom_affiche: Camille D.
-  age: 41
+  age: 42   # aligné sur CORE-003 annexe A (était 41)
   situation: Coordinatrice dans une association (fictive)
   modalite: therapeutique
   phase: 2
@@ -28,7 +29,13 @@ journal:
 
 seance:
   agent: AG-ACCOMPAGNATEUR
-  protocole: PROTO-001@0.1.0 (brouillon)
+  protocole: CORE-003@0.1.0 — M01 à M05
+  modalite_seance: orientee
+  origine_orientation: "Objectif O1, choisi par Camille"
+  difficulte_methodologique:
+    constat: "Confusion entre attente personnelle et engagement réciproque"   # CORE-003 § 22
+    module: ACAD-001
+    proposition: "Dans H1, « attendre une réciprocité » et « un engagement pris par Inès » se mélangent. Le module 1 de l'Academy travaille cette distinction. Le suivre maintenant, plus tard, ou pas du tout : c'est votre choix."
   source: J07
   messages:
     - { de: camille, texte: "Je voudrais comprendre pourquoi je suis tellement en colère contre Inès depuis l'autre soir." }
@@ -52,6 +59,7 @@ hypotheses:
     origine: IA (proposée), modifiée par Camille
     texte: "J'attends des autres une réciprocité que je n'exprime pas ; la déception vient de cette attente non dite."
     statut: Retenu provisoirement
+    dimensions: [D06, D08, D07]
     niveau: N3
     soutiens: [J04, J05, J09, J11]
     contradictions: [J12]
@@ -61,6 +69,7 @@ hypotheses:
     origine: IA
     texte: "La fatigue liée à la surcharge au travail rend les déceptions relationnelles plus vives."
     statut: Plausible
+    dimensions: [D02, D05]
     niveau: N2
     soutiens: [J01, J03, J05]
     contradictions: []
@@ -70,6 +79,7 @@ hypotheses:
     origine: Camille
     texte: "Inès ne tient plus à notre amitié."
     statut: Contesté
+    dimensions: [D06]
     niveau: N2
     soutiens: [J02, J07]
     contradictions: [J11]
@@ -174,3 +184,44 @@ libelles:
   chronologique: chronologique
   thematique: thématique
   relationnel: relationnel
+
+# CORE-003 § 21 — objectifs, de natures distinctes
+objectifs:
+  - { id: O1, nature: exploratoire, texte: "Comprendre pourquoi je suis souvent déçue dans mes amitiés.", origine: Camille, statut: en cours }
+  - { id: O2, nature: formatif, texte: "Distinguer attente personnelle et engagement réciproque (module ACAD-001).", origine: "proposé par l'orchestrateur, accepté par Camille", statut: atteint }
+  - { id: O3, nature: experientiel, texte: "Observer pendant deux semaines la réciprocité dans mes relations (X1).", origine: Camille, statut: en cours }
+  - { id: O4, nature: therapeutique, texte: "Objectif thérapeutique à définir avec la psychologue au carrefour C2 (fictif).", origine: "à définir avec la psychologue — jamais par l'IA", statut: à définir }
+
+# CORE-003 § 12 (M07) et § 13 (M08) — expérimentation fictive, d'après l'annexe A de CORE-003
+experimentation:
+  id: X1
+  operation: M07
+  hypothese: H1
+  objectif: "Observer pendant deux semaines les différentes formes de réciprocité présentes dans mes relations, sans chercher à provoquer ou à tester les réactions de mes proches."
+  action: "Chaque soir, noter une situation où j'ai donné ou reçu, et préciser si c'était un engagement dit ou une attente non dite."
+  conditions: "Deux semaines, du 2 au 16 décembre 2026 (fictif). Rien à dire ni à demander aux proches : seulement observer."
+  indicateurs: ["Engagement explicite (dit, accepté)", "Attente personnelle non exprimée", "Réciprocité reçue sans demande"]
+  limites: "Observation subjective, sur deux semaines : ne dit rien des intentions des proches."
+  criteres_interruption: "Si noter devient pesant ou rumine la déception, arrêter et en parler (à la psychologue en parcours accompagné)."
+  date_reexamen: 2026-12-16
+  prescrite_par: Camille (choisie parmi des propositions de l'agent Accompagnateur)
+  observations:
+    - { date: 2026-12-03, indicateur: "Attente personnelle non exprimée", texte: "J'ai gardé la place de Léa au cinéma. J'espérais qu'elle me rappelle ensuite ; je ne l'ai pas dit." }
+    - { date: 2026-12-06, indicateur: "Engagement explicite (dit, accepté)", texte: "Inès m'avait promis de venir à mon anniversaire : elle est venue." }
+    - { date: 2026-12-09, indicateur: "Réciprocité reçue sans demande", texte: "Un collègue a pris ma permanence sans que je demande." }
+  evaluation:   # M08 — propositions de l'IA, que Camille retient ou non
+    - { id: EV1, type: E20, texte: "Plusieurs de mes attentes n'avaient jamais été exprimées." }
+    - { id: EV2, type: E20, texte: "Les engagements explicites ont été tenus." }
+    - { id: EV3, type: E14, texte: "De la réciprocité existe sans que je la demande ; je la remarquais peu." }
+    - { id: EV4, type: E17, texte: "Ce que je ferais d'une attente exprimée et refusée reste une question ouverte." }
+  effet_sur_hypotheses: "H1 renforcée sur le versant « attente non dite » ; H3 (Inès ne tient plus à l'amitié) encore fragilisée."
+
+# CORE-003 § 11.2 — la boucle clinique propre : ce que la psychologue (fictive) peut faire au carrefour, au-delà de valider
+actions_cliniques:
+  - { action: "Demander des précisions.", texte: "Que se passe-t-il pour vous au moment où vous proposez votre aide avant qu'on demande ?" }
+  - { action: "Introduire de nouveaux éléments.", texte: "La fatigue revient souvent : je propose d'en parler pour elle-même, pas seulement comme explication." }
+  - { action: "Contester une analyse de l'IA.", texte: "Le rapprochement R1 regroupe travail et amitié : je ne suis pas sûre que ce soit le même mouvement." }
+  - { action: "Modifier l'orientation du travail.", texte: "Avant d'aller plus loin sur H1, travailler d'abord la manière de dire une attente." }
+  - { action: "Identifier des risques.", texte: "Pas de signe de risque relevé dans les éléments partagés (fictif)." }
+  - { action: "Demander une réévaluation ultérieure.", texte: "Faire le point au carrefour C4, après l'expérimentation X1." }
+
