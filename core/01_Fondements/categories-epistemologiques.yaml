@@ -1,0 +1,54 @@
+# Configuration tirée de CORE-002 V0.1.1 (§ 4 et § 6). Libellés et définitions recopiés MOT POUR MOT.
+# Ne rien reformuler ici : toute modification passe par une nouvelle version de CORE-002.
+type: categories_epistemologiques
+source: CORE-002@0.1.1
+categories:
+  - { code: E01, libelle: Expérience vécue, definition: "Ensemble de ce que le sujet rapporte avoir vécu.", source: "CORE-002 §4" }
+  - { code: E02, libelle: Événement rapporté, definition: "Description d'un événement dont l'existence ou les circonstances peuvent nécessiter une vérification.", source: "CORE-002 §4" }
+  - { code: E03, libelle: Observation, definition: "Élément descriptif identifié par le sujet ou par un autre observateur.", source: "CORE-002 §4" }
+  - { code: E04, libelle: Sensation, definition: "Manifestation corporelle éprouvée par le sujet.", source: "CORE-002 §4" }
+  - { code: E05, libelle: Émotion, definition: "Expérience affective identifiée ou décrite par le sujet.", source: "CORE-002 §4" }
+  - { code: E06, libelle: Perception, definition: "Manière dont une situation, une personne ou un événement apparaît au sujet.", source: "CORE-002 §4" }
+  - { code: E07, libelle: Interprétation, definition: "Signification attribuée à une expérience, une observation ou un événement.", source: "CORE-002 §4" }
+  - { code: E08, libelle: Hypothèse, definition: "Proposition explicative susceptible d'être confrontée à d'autres éléments.", source: "CORE-002 §4" }
+  - { code: E09, libelle: Inférence, definition: "Conclusion obtenue à partir de prémisses ou d'informations identifiables.", source: "CORE-002 §4" }
+  - { code: E10, libelle: Référence, definition: "Connaissance externe mobilisée dans le processus d'analyse.", source: "CORE-002 §4" }
+  - { code: E11, libelle: Valeur, definition: "Principe ou orientation auquel le sujet attribue une importance personnelle.", source: "CORE-002 §4" }
+  - { code: E12, libelle: Besoin, definition: "Élément identifié comme nécessaire ou important pour le fonctionnement ou l'équilibre du sujet.", source: "CORE-002 §4" }
+  - { code: E13, libelle: Polarité, definition: "Tension entre deux orientations, aspirations ou dimensions du fonctionnement personnel.", source: "CORE-002 §4" }
+  - { code: E14, libelle: Ressource, definition: "Capacité, disposition, relation ou élément contextuel susceptible de soutenir le sujet.", source: "CORE-002 §4" }
+  - { code: E15, libelle: Contradiction, definition: "Incompatibilité apparente ou établie entre plusieurs observations, propositions, valeurs ou comportements.", source: "CORE-002 §4" }
+  - { code: E16, libelle: Acquis provisoire, definition: "Conclusion retenue à un moment donné, dont les fondements demeurent accessibles et révisables.", source: "CORE-002 §4" }
+  - { code: E17, libelle: Incertitude, definition: "Question pour laquelle les éléments disponibles ne permettent pas de produire une conclusion suffisamment étayée.", source: "CORE-002 §4" }
+  - { code: E18, libelle: Décision, definition: "Orientation ou choix effectué par le sujet.", source: "CORE-002 §4" }
+  - { code: E19, libelle: Expérimentation, definition: "Action ou démarche permettant d'explorer les conséquences d'une hypothèse ou d'une décision.", source: "CORE-002 §4" }
+  - { code: E20, libelle: Résultat, definition: "Élément observé à la suite d'une expérimentation ou d'une évolution de la situation.", source: "CORE-002 §4" }
+  - code: E21
+    libelle: Contribution clinique
+    definition: "Observation, appréciation, recommandation ou avis formulé par un professionnel qualifié."
+    note: "Une contribution clinique ne possède pas automatiquement le statut d'avis thérapeutique validé. Ce statut relève d'un protocole distinct."
+    reservee_a: professionnel
+    source: "CORE-002 §4"
+
+# § 6 — « Ces statuts ne constituent pas une échelle linéaire. »
+# Libellés recopiés tels quels, y compris « Contradit » (orthographe du texte reçu ; voir la note de confrontation, point T1).
+# L'application ne doit PAS les ordonner ni en déduire une progression.
+statuts_epistemologiques:
+  lineaire: false
+  source: "CORE-002 §6"
+  liste:
+    - { id: non_examine, libelle: Non examiné }
+    - { id: rapporte, libelle: Rapporté }
+    - { id: documente, libelle: Documenté }
+    - { id: corrobore, libelle: Corroboré }
+    - { id: plausible, libelle: Plausible }
+    - { id: insuffisamment_etaye, libelle: Insuffisamment étayé }
+    - { id: conteste, libelle: Contesté }
+    - { id: contredit, libelle: Contradit par les éléments disponibles }
+    - { id: retenu_provisoirement, libelle: Retenu provisoirement }
+    - { id: revise, libelle: Révisé }
+    - { id: abandonne, libelle: Abandonné }
+    - { id: indetermine, libelle: Indéterminé }
+  # CORE-002 § 6 : « Une émotion rapportée, une hypothèse causale et une référence scientifique ne peuvent être évaluées
+  # selon des critères identiques. » Quels statuts s'appliquent à quelles catégories : NON DÉFINI par CORE-002 (question Q-MET-6).
+  applicabilite_par_categorie: a_definir

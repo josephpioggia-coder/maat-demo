@@ -1,0 +1,6 @@
+# PROPOSITION DE CLAUDE — ne figure PAS dans CORE-002 V0.1.1.
+# CORE-002 Annexe B demande « des relations entre observations, hypothèses, contradictions, références et
+# conclusions » sans en fixer la liste. Liste provisoire utilisée par la démonstration (question ouverte Q-MET-4).
+type: relations_proposees
+origine: "Claude — proposition provisoire, à remplacer par la liste d'Eunovia"
+relations: [soutient, met_en_question, decoule_de, teste, revise]

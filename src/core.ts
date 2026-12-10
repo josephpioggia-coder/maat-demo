@@ -32,8 +32,22 @@ export const core = {
     carrefours: { id: string; libelle: string; nature: string; apres_phase: number }[]
     modalites: { id: string; libelle: string; resume: string; niveau_max: string; professionnel: string }[]
   },
-  niveaux: m.donnees.niveaux as { niveaux: { id: string; libelle: string; auteur: string }[]; plafond_ia: string },
-  types: m.donnees.types_entrees as { types: { id: string; libelle: string; definition: string }[]; statuts_hypothese: string[]; relations: string[] },
+  niveaux: m.donnees.niveaux as {
+    source: string; progression_obligatoire: boolean; issues_reevaluation: string[]
+    niveaux: { id: string; libelle: string; definition: string; note?: string; auteur: string }[]; plafond_ia: string
+  },
+  /** CORE-002 § 4 et § 6 : catégories E01–E21 et statuts épistémologiques (non linéaires). */
+  categories: m.donnees.categories_epistemologiques as {
+    source: string
+    categories: { code: string; libelle: string; definition: string; note?: string; reservee_a?: string; source: string }[]
+    statuts_epistemologiques: { lineaire: boolean; source: string; liste: { id: string; libelle: string }[]; applicabilite_par_categorie: string }
+  },
+  /** CORE-002 § 8 : trois systèmes de validation distincts. */
+  validation: m.donnees.systemes_validation as { source: string; systemes: { id: string; libelle: string; definition: string; ne_vaut_pas: string; reservee_a?: string }[] },
+  referentiel: m.donnees.referentiel_epistemologique as Record<string, any> & { source: string },
+  charte: m.donnees.charte as { source: string; articles: { n: number; titre: string }[]; regles_application: { id: string; article: number; regle: string }[] },
+  /** Proposition de Claude, hors CORE-002 (question Q-MET-4). */
+  relations: m.donnees.relations_proposees as { origine: string; relations: string[] },
   protocole: m.donnees.protocole_general as { id: string; version: string; etapes: string[]; modes: string[] },
   module: m.donnees.module,
   pvt: m.donnees.pvt as { etapes: string[]; statuts_avis: string[] },
@@ -50,7 +64,15 @@ export const core = {
   },
 }
 
-export const libelleType = (id: string) => core.types.types.find((t) => t.id === id)?.libelle ?? id
+/** « E07 — Interprétation » (CORE-002 § 4). */
+export const libelleType = (code: string) => {
+  const c = core.categories.categories.find((t) => t.code === code)
+  return c ? `${c.code} — ${c.libelle}` : code
+}
+export const definitionType = (code: string) => core.categories.categories.find((t) => t.code === code)?.definition
+export const systemeValidation = (id: 'formative' | 'epistemologique' | 'clinique') => core.validation.systemes.find((x) => x.id === id)!
+/** Version du référentiel épistémologique à laquelle se rattachent les productions (CORE-002 § 14). */
+export const versionReferentiel = () => core.categories.source
 export const entreeJournal = (id: string) => core.cas.journal.find((e) => e.id === id)
 
 /** Libellé lisible de n'importe quel identifiant du cas (J.., E.., H.., R..). */

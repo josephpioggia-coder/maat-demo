@@ -12,5 +12,17 @@ Ce dossier contient la version de **MAAT Core** utilisée par l'application. Il 
 à `propose`, lancer `npm run core`. Le script signale tout champ manquant, toute référence cassée et tout cas
 non marqué `fictif: true`.
 
-État au 09/12/2026 : **tous les documents sont des brouillons rédigés par Claude** d'après la spécification V0.5,
-en attendant les textes de Joseph et Eunovia. Aucun n'a de validation clinique.
+**Texte intégral reçu** : le corps du fichier est le texte reçu, sans aucune retouche. Ajouter
+`empreinte_sha256` (empreinte du corps) à l'en-tête : le contrôle refuse alors toute modification, même d'un
+caractère. Une divergence se signale dans une note de confrontation (`docs/`), jamais dans le texte.
+
+## Historique
+
+| Date | Version | Changement |
+| --- | --- | --- |
+| 09/12/2026 | 0.1.0-brouillon | Brouillons de Claude (CORE-001 à CORE-009) d'après la V0.5. |
+| 10/12/2026 | 0.2.0-brouillon | CORE-001 Charte fondatrice et CORE-002 Référentiel épistémologique **V0.1.1 (Joseph et Eunovia)** remplacent les brouillons, statut `propose`, avec leurs configurations YAML. Confrontation : `docs/MAAT_CONFRONTATION_CORE-001-002.md`. |
+
+État au 10/12/2026 : CORE-001 et CORE-002 sont les textes de Joseph et Eunovia (proposés, **non validés
+scientifiquement, cliniquement ni juridiquement**). CORE-003 à CORE-009 restent des brouillons de Claude en
+attendant leurs textes. Aucun document n'a de validation clinique.

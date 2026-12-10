@@ -98,7 +98,7 @@ export function Pvt() {
   }
   return (
     <>
-      <Section titre="Protocole de validation thérapeutique (PVT)" mode="simule" note="Étapes lues dans CORE-006 — brouillon NON validé cliniquement">
+      <Section titre="Protocole de validation thérapeutique (PVT)" mode="simule" note="Validation clinique (CORE-002 § 8), réservée au professionnel. Étapes lues dans CORE-006 — brouillon NON validé cliniquement">
         <ol className="pvt">
           {core.pvt.etapes.map((e, i) => <li key={e} className={i < etapeCourante ? 'faite' : i === etapeCourante ? 'courante' : ''}>{e}</li>)}
         </ol>
@@ -152,8 +152,11 @@ export function Reevaluation() {
               }}>{d}</button>
             ))}
           </div>
-          {etat.reeval === 'maintenu' && <p className="ok">Avis maintenu : niveau <Niveau n="N5" /> (avis professionnel réévalué et maintenu).</p>}
-          {etat.reeval && etat.reeval !== 'maintenu' && <p className="ok">Avis {etat.reeval} : nouvelle version, l'ancienne reste dans l'historique.</p>}
+          {etat.reeval === 'maintenu' && <p className="ok">Avis maintenu après réexamen : niveau <Niveau n="N5" /> (CORE-002 § 7).</p>}
+          {etat.reeval === 'modifié' && <p className="ok">Avis modifié après réexamen (<Niveau n="N5" />) : une version 2 est en vigueur ; la
+            version 1 reste dans l'historique, avec sa valeur historique mais sans validité thérapeutique actuelle (CORE-001 art. 12).</p>}
+          {etat.reeval === 'retiré' && <p className="ok">Avis retiré après réexamen (<Niveau n="N5" />) : il n'est plus en vigueur et n'est plus
+            présenté comme une recommandation ; il reste consultable comme historique (CORE-002 § 15.1).</p>}
         </>
       )}
     </Section>

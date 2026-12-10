@@ -1,0 +1,17 @@
+# CORE-002 V0.1.1 § 8 (et CORE-001 art. 11). « Ces trois systèmes doivent rester distincts dans l'application. »
+type: systemes_validation
+source: CORE-002@0.1.1
+systemes:
+  - id: formative
+    libelle: Validation formative
+    definition: "Elle concerne l'acquisition de connaissances et de compétences d'auto-analyse."
+    ne_vaut_pas: "Un exercice réussi ne constitue pas une validation clinique."
+  - id: epistemologique
+    libelle: Validation épistémologique
+    definition: "Elle concerne la qualité du raisonnement, la cohérence des propositions, la pertinence des sources et la proportionnalité des conclusions."
+    ne_vaut_pas: "Une analyse logiquement cohérente ne constitue pas nécessairement une recommandation thérapeutique appropriée."
+  - id: clinique
+    libelle: Validation clinique
+    definition: "Elle concerne l'appréciation professionnelle d'une situation individuelle et les avis thérapeutiques qui en résultent."
+    ne_vaut_pas: "Un avis thérapeutique professionnel ne constitue pas une validation scientifique générale de la méthode."
+    reservee_a: professionnel

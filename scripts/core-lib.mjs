@@ -3,6 +3,9 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, dirname } from 'node:path'
 import { parse } from 'yaml'
+import { createHash } from 'node:crypto'
+
+export const empreinte = (texte) => createHash('sha256').update(texte, 'utf8').digest('hex')
 
 const STATUTS = ['brouillon', 'propose', 'valide', 'remplace']
 const CHAMPS_DOC = ['id', 'titre', 'version', 'statut', 'validations', 'decisions', 'depend_de', 'fictif']
@@ -40,6 +43,8 @@ export function construireCore(racine) {
     if (e.statut && !STATUTS.includes(e.statut)) erreurs.push(`${rel} : statut « ${e.statut} » inconnu`)
     if (e.version && !SEMVER.test(String(e.version))) erreurs.push(`${rel} : version « ${e.version} » non sémantique`)
     if (e.statut === 'valide' && !e.validations?.strategique) erreurs.push(`${rel} : « valide » sans validation stratégique`)
+    // Texte intégral reçu : l'empreinte garantit qu'il n'a pas été modifié (même d'un caractère) depuis son dépôt.
+    if ('empreinte_sha256' in e && empreinte(d.corps) !== String(e.empreinte_sha256)) erreurs.push(`${rel} : texte modifié depuis son dépôt (empreinte SHA-256 différente) — une modification passe par une nouvelle version`)
     const fichiersDonnees = []
     for (const nom of e.donnees ?? []) {
       const chemin = join(dirname(f), nom)
@@ -73,6 +78,14 @@ export function construireCore(racine) {
   }
   for (const a of donnees.agents ?? []) {
     for (const c of a.corpus ?? []) if (!ids.has(c)) erreurs.push(`${a.id} : corpus ${c} absent du référentiel`)
+  }
+  // Cohérence du cas fictif avec le référentiel épistémologique (CORE-002 § 4 et § 6).
+  const cat = donnees.categories_epistemologiques
+  if (cat && donnees.cas) {
+    const codes = new Set(cat.categories.map((c) => c.code))
+    const statuts = new Set(cat.statuts_epistemologiques.liste.map((x) => x.libelle))
+    for (const en of donnees.cas.seance?.entrees ?? []) if (!codes.has(en.type)) erreurs.push(`cas : ${en.id} de catégorie « ${en.type} » absente de CORE-002`)
+    for (const h of donnees.cas.hypotheses ?? []) if (!statuts.has(h.statut)) erreurs.push(`cas : ${h.id} au statut « ${h.statut} » absent de CORE-002 § 6`)
   }
   return { manifeste: { version, genere_le: new Date().toISOString(), documents, donnees }, erreurs }
 }

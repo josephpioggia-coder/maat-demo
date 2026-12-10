@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { core } from '../core'
 import { useEtat } from '../etat'
-import { Fictif, Niveau, Pastille, Section } from '../ui/commun'
+import { Fictif, Niveau, Pastille, Section, TexteDocument } from '../ui/commun'
 
 export function Accueil({ aller }: { aller: (id: string) => void }) {
   return (
@@ -72,12 +72,15 @@ export function Parcours() {
           <tbody>
             {core.niveaux.niveaux.map((n) => (
               <tr key={n.id} className={n.id > core.niveaux.plafond_ia ? 'humain' : ''}>
-                <td><Niveau n={n.id} /></td><td>{n.libelle}</td><td className="petit">{n.auteur}</td>
+                <td><Niveau n={n.id} /></td><td><strong>{n.libelle}</strong><br /><span className="petit">{n.definition}</span></td><td className="petit">{n.auteur}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="petit">L'IA ne produit jamais rien au-delà de {core.niveaux.plafond_ia}. N4 et N5 n'existent que par un professionnel.</p>
+        <p className="petit">CORE-002 § 7 : ces niveaux ne sont pas une progression obligatoire. L'IA ne produit jamais rien au-delà
+          de {core.niveaux.plafond_ia} ; N4 et N5 n'existent que par un professionnel.</p>
+        <h4>Trois systèmes de validation, distincts (CORE-002 § 8)</h4>
+        <ul>{core.validation.systemes.map((v) => <li key={v.id}><strong>{v.libelle}</strong> — {v.definition} <span className="petit">{v.ne_vaut_pas}</span></li>)}</ul>
       </Section>
     </>
   )
@@ -123,7 +126,7 @@ export function Academy() {
           <div key={n.titre} className="notion"><h4>{n.titre}</h4><p>{n.texte}</p></div>
         ))}
       </Section>
-      <Section titre="Exercice — carrefour formatif" mode="operationnel">
+      <Section titre="Exercice — carrefour formatif" mode="operationnel" note="Validation formative (CORE-002 § 8) : un exercice réussi ne constitue pas une validation clinique">
         <p>{m.exercice.consigne}</p>
         {m.exercice.items.map((it: { texte: string; reponse: string }, i: number) => (
           <div key={i} className={`item ${corrige ? (etat.exercice[i] === it.reponse ? 'juste' : 'faux') : ''}`}>
@@ -196,6 +199,7 @@ export function Contributions() {
 
 export function CoreVue() {
   const [ouvert, setOuvert] = useState<string | null>(null)
+  const doc = core.documents.find((d) => d.id === ouvert)
   return (
     <>
       <Section titre={`MAAT Core ${core.version} — instantané embarqué`} mode="operationnel"
@@ -210,7 +214,7 @@ export function CoreVue() {
                 <td><strong>{d.id}</strong><br /><span className="petit">{d.titre}</span>
                   {ouvert === d.id && <div className="petit detail">{d.redaction && <p>Rédaction : {d.redaction}</p>}
                     <p>Fichier : <code>core/{d.chemin}</code> · décisions : {d.decisions.join(', ') || '—'} · dépend de : {d.depend_de.join(', ') || '—'}</p>
-                    {d.corps && <p>{d.corps}</p>}</div>}
+                    {d.corps && <p>Texte affiché sous le tableau.</p>}</div>}
                 </td>
                 <td>{d.version}</td>
                 <td><span className={`statut statut-${d.statut}`}>{d.statut}</span>{d.fictif && <><br /><Fictif>fictif</Fictif></>}</td>
@@ -223,7 +227,15 @@ export function CoreVue() {
             ))}
           </tbody>
         </table></div>
+        <p className="petit">Statut « propose » = proposé par la direction du projet, non validé scientifiquement, cliniquement ni
+          juridiquement. « brouillon » = texte provisoire de Claude, à remplacer par la version d'Eunovia.</p>
       </Section>
+      {doc?.corps && (
+        <Section titre={`${doc.id} — ${doc.titre} (v${doc.version}, ${doc.statut})`}
+          note={doc.redaction}>
+          <TexteDocument texte={doc.corps} />
+        </Section>
+      )}
     </>
   )
 }

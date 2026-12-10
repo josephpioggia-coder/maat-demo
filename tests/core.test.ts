@@ -19,3 +19,35 @@ describe('contrôle de MAAT Core', () => {
     expect(e).toMatch(/fictif: true/)
   })
 })
+
+describe('CORE-001 et CORE-002 V0.1.1', () => {
+  const { manifeste } = construireCore('core')
+  it('textes intégraux déposés, statut « propose », aucune validation acquise', () => {
+    for (const id of ['CORE-001', 'CORE-002']) {
+      const d = manifeste.documents.find((x: { id: string }) => x.id === id)
+      expect(d.version).toBe('0.1.1')
+      expect(d.statut).toBe('propose')
+      expect(d.validations).toEqual({ strategique: null, informatique: null, clinique: null })
+      expect(d.empreinte_sha256).toMatch(/^[0-9a-f]{64}$/)
+    }
+  })
+  it('21 catégories E01–E21 et 12 statuts non linéaires', () => {
+    const c = manifeste.donnees.categories_epistemologiques
+    expect(c.categories.map((x: { code: string }) => x.code)).toEqual(Array.from({ length: 21 }, (_, i) => `E${String(i + 1).padStart(2, '0')}`))
+    expect(c.statuts_epistemologiques.liste).toHaveLength(12)
+    expect(c.statuts_epistemologiques.lineaire).toBe(false)
+  })
+  it('N0–N5, trois systèmes de validation, 18 obligations des agents', () => {
+    expect(manifeste.donnees.niveaux.niveaux.map((n: { id: string }) => n.id)).toEqual(['N0', 'N1', 'N2', 'N3', 'N4', 'N5'])
+    expect(manifeste.donnees.niveaux.progression_obligatoire).toBe(false)
+    expect(manifeste.donnees.systemes_validation.systemes.map((s: { id: string }) => s.id)).toEqual(['formative', 'epistemologique', 'clinique'])
+    expect(manifeste.donnees.referentiel_epistemologique.obligations_agents).toHaveLength(18)
+    expect(manifeste.donnees.charte.articles).toHaveLength(18)
+  })
+  it('refuse un texte intégral modifié', () => {
+    const d = mkdtempSync(join(tmpdir(), 'core-'))
+    writeFileSync(join(d, 'VERSION'), '0.0.1')
+    writeFileSync(join(d, 'A.md'), '---\nid: CORE-X\ntitre: t\nversion: 0.0.1\nstatut: propose\nvalidations: {}\ndecisions: []\ndepend_de: []\nfictif: false\nempreinte_sha256: ' + 'ab'.repeat(32) + '\n---\nTexte retouché.\n')
+    expect(construireCore(d).erreurs.join(' | ')).toMatch(/empreinte/)
+  })
+})

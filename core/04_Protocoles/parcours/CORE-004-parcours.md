@@ -8,7 +8,7 @@ validations:
   informatique: { par: Claude, le: 2026-12-09 }
   clinique: null
 decisions: [D23]
-depend_de: [CORE-002@0.1.0]
+depend_de: [CORE-002@0.1.1]
 fictif: false
 donnees: [parcours-maat.yaml]
 redaction: "Claude, d'après V0.5 § 6 et MAAT_CORE_INTEGRATION.md § 1.2"

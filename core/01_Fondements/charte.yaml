@@ -1,0 +1,30 @@
+# Index des articles de CORE-001 V0.1.1 (titres recopiés). Le texte fait foi : voir CORE-001-charte-fondatrice.md.
+# « regles_application » = règles que l'application fait respecter, avec l'article d'origine (dérivées par Claude, à valider).
+type: charte
+source: CORE-001@0.1.1
+articles:
+  - { n: 1, titre: La conception du sujet }
+  - { n: 2, titre: La souveraineté du sujet }
+  - { n: 3, titre: L'autonomie comme finalité }
+  - { n: 4, titre: La connaissance de soi comme apprentissage }
+  - { n: 5, titre: La distinction entre expérience et interprétation }
+  - { n: 6, titre: La rigueur épistémologique }
+  - { n: 7, titre: La pluralité des hypothèses }
+  - { n: 8, titre: Le pluralisme théorique }
+  - { n: 9, titre: La révisabilité des connaissances sur soi }
+  - { n: 10, titre: La fonction de l'intelligence artificielle }
+  - { n: 11, titre: La responsabilité clinique humaine }
+  - { n: 12, titre: La validation et le maintien des avis thérapeutiques }
+  - { n: 13, titre: La confidentialité et l'intégrité de la personne }
+  - { n: 14, titre: La supervision et la gouvernance clinique }
+  - { n: 15, titre: L'évaluation scientifique et l'amélioration continue }
+  - { n: 16, titre: L'indépendance du référentiel }
+  - { n: 17, titre: La finalité du MAAT }
+  - { n: 18, titre: Continuité et transversalité de la connaissance personnelle }
+regles_application:
+  - { id: R-IA-AVIS, article: 10, regle: "L'IA ne peut attribuer, renouveler ni maintenir le statut d'avis thérapeutique validé." }
+  - { id: R-SUJET-CONTESTE, article: 2, regle: "Toute interprétation proposée au sujet peut être contestée, refusée ou révisée par lui." }
+  - { id: R-AVIS-HISTORIQUE, article: 12, regle: "Un avis révisé ou retiré reste consultable comme historique, jamais comme avis en vigueur." }
+  - { id: R-AUCUN-ACCES-GENERAL, article: 13, regle: "Administrateurs, développeurs et dirigeants n'ont aucun droit général de consultation des dossiers." }
+  - { id: R-SOURCES-MOBILISEES, article: 18, regle: "Le sujet voit les informations effectivement mobilisées par l'IA pour chaque analyse." }
+  - { id: R-QUATRE-OPERATIONS, article: 18, regle: "Accès logique, recherche, transmission au fournisseur et conservation sont tracés séparément." }

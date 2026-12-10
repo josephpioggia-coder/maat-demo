@@ -40,18 +40,18 @@ seance:
     - { de: camille, texte: "Oui." }
     - { de: agent, texte: "H1 : vous attendez d'Inès une réciprocité que vous ne lui avez jamais exprimée ; sa déception viendrait de cette attente non dite. H2 : votre fatigue actuelle, liée à la surcharge au travail, rend ces moments plus difficiles à supporter. Ces deux hypothèses ne s'excluent pas. Votre journal du 2 octobre et du 15 novembre semble soutenir H1 : voulez-vous que nous les regardions ?" }
   entrees:
-    - { id: E1, type: evenement, texte: "Inès a parlé de ses vacances pendant une heure.", niveau: N1, source: J07 }
-    - { id: E2, type: observation, texte: "Elle ne m'a pas demandé comment j'allais.", niveau: N1, source: J07 }
-    - { id: E3, type: emotion, texte: "Colère, non exprimée.", niveau: N1, source: J07 }
-    - { id: E4, type: interpretation, texte: "« Elle se fiche de moi » — prête une intention à un tiers.", niveau: N2, source: J07 }
-    - { id: E5, type: besoin, texte: "Qu'on vienne vers moi sans que je doive le demander.", niveau: N1, source: J09 }
+    - { id: PR1, type: E02, texte: "Inès a parlé de ses vacances pendant une heure.", niveau: N1, source: J07 }
+    - { id: PR2, type: E03, texte: "Elle ne m'a pas demandé comment j'allais.", niveau: N1, source: J07 }
+    - { id: PR3, type: E05, texte: "Colère, non exprimée.", niveau: N1, source: J07 }
+    - { id: PR4, type: E07, texte: "« Elle se fiche de moi » — prête une intention à un tiers.", niveau: N2, source: J07 }
+    - { id: PR5, type: E12, texte: "Qu'on vienne vers moi sans que je doive le demander.", niveau: N1, source: J09 }
 
 hypotheses:
   - id: H1
     formulee: 2026-10-29
     origine: IA (proposée), modifiée par Camille
     texte: "J'attends des autres une réciprocité que je n'exprime pas ; la déception vient de cette attente non dite."
-    statut: retenue provisoirement
+    statut: Retenu provisoirement
     niveau: N3
     soutiens: [J04, J05, J09, J11]
     contradictions: [J12]
@@ -60,7 +60,7 @@ hypotheses:
     formulee: 2026-10-29
     origine: IA
     texte: "La fatigue liée à la surcharge au travail rend les déceptions relationnelles plus vives."
-    statut: plausible
+    statut: Plausible
     niveau: N2
     soutiens: [J01, J03, J05]
     contradictions: []
@@ -69,7 +69,7 @@ hypotheses:
     formulee: 2026-11-01
     origine: Camille
     texte: "Inès ne tient plus à notre amitié."
-    statut: contestée
+    statut: Contesté
     niveau: N2
     soutiens: [J02, J07]
     contradictions: [J11]
@@ -101,7 +101,7 @@ synthese:
 
 carrefour_c1:
   question: "Bilan de compréhension : la représentation construite par Camille est-elle assez claire pour orienter la suite ?"
-  elements_proposes: [E1, E2, E3, E5, H1, H2, R1]
+  elements_proposes: [PR1, PR2, PR3, PR5, H1, H2, R1]
   elements_non_partages: [J06, R3]
   questions_ouvertes:
     - "Comment Camille peut-elle exprimer une attente sans renoncer à sa valeur de générosité ?"
@@ -114,7 +114,7 @@ avis:
   qualification_verifiee: "non — compte fictif de démonstration"
   date: 2026-12-08
   objet: "Hypothèse H1 et synthèse partagée au carrefour C1"
-  elements_examines: [E1, E2, E3, E5, H1, H2, R1]
+  elements_examines: [PR1, PR2, PR3, PR5, H1, H2, R1]
   appreciation: "Texte fictif d'illustration : la lecture proposée par Camille est cohérente avec les éléments partagés ; elle gagnerait à être éprouvée par de petites expérimentations relationnelles."
   perimetre: "Porte sur la dynamique de réciprocité dans l'amitié et au travail ; ne porte pas sur l'histoire familiale, non partagée."
   reserves: "Aucun élément sur la fatigue n'a été examiné médicalement."
@@ -126,7 +126,7 @@ avis:
 reevaluation:
   date: 2027-03-08
   proposition_ia: "Depuis l'avis AV-001, sept entrées du journal décrivent des demandes exprimées (fictif). L'IA propose une réévaluation : elle ne peut ni maintenir ni retirer l'avis."
-  decision_possible: [maintenu, révisé, retiré]
+  decision_possible: [maintenu, modifié, retiré]   # CORE-002 § 7 (N5)
 
 supervision:
   cas: "SUP-014 — participant P-7F3 (pseudonymisé)"

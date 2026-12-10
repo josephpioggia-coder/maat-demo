@@ -83,3 +83,37 @@ function PanneauSource({ id, fermer, ouvrir }: { id: string; fermer: () => void;
     </div>
   )
 }
+
+/** Rendu sobre du texte d'un document MAAT Core (titres #, listes - * 1., tableaux |, paragraphes). Aucun HTML interprété. */
+export function TexteDocument({ texte }: { texte: string }) {
+  const lignes = texte.split('\n')
+  const blocs: ReactNode[] = []
+  let i = 0
+  const gras = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((x, k) => (k % 2 ? <strong key={k}>{x}</strong> : x))
+  while (i < lignes.length) {
+    const l = lignes[i].trim()
+    if (!l) { i++; continue }
+    const h = /^(#{1,4})\s+(.*)$/.exec(l)
+    if (h) { const N = (`h${Math.min(h[1].length + 2, 6)}`) as 'h3'; blocs.push(<N key={i}>{gras(h[2])}</N>); i++; continue }
+    if (/^([-*]|\d+\.)\s+/.test(l)) {
+      const ord = /^\d+\./.test(l); const items: string[] = []
+      while (i < lignes.length && /^([-*]|\d+\.)\s+/.test(lignes[i].trim())) { items.push(lignes[i].trim().replace(/^([-*]|\d+\.)\s+/, '')); i++ }
+      const L = ord ? 'ol' : 'ul'
+      blocs.push(<L key={i}>{items.map((x, k) => <li key={k}>{gras(x)}</li>)}</L>); continue
+    }
+    if (l.startsWith('|')) {
+      const rangs: string[][] = []
+      while (i < lignes.length && lignes[i].trim().startsWith('|')) {
+        const r = lignes[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+        if (!r.every((c) => /^-+$/.test(c))) rangs.push(r)
+        i++
+      }
+      blocs.push(<div className="defile" key={i}><table className="tableau"><tbody>{rangs.map((r, k) => <tr key={k}>{r.map((c, j) => (k === 0 ? <th key={j}>{c}</th> : <td key={j}>{c}</td>))}</tr>)}</tbody></table></div>)
+      continue
+    }
+    // CORE-001 est en texte brut : ses intertitres (Préambule, Article n — …) sont reconnus sans modifier le texte.
+    if (/^(Préambule|Article \d+ — |Statut du document$|Historique des versions$|MAAT CORE$|CORE-\d{3} — )/.test(l)) { blocs.push(<h4 key={i}>{l}</h4>); i++; continue }
+    blocs.push(<p key={i}>{gras(l)}</p>); i++
+  }
+  return <div className="texte-document">{blocs}</div>
+}

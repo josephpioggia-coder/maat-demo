@@ -1,0 +1,132 @@
+# Autres listes de CORE-002 V0.1.1, recopiées. Chaque bloc cite sa section.
+type: referentiel_epistemologique
+source: CORE-002@0.1.1
+domaines_connaissance:   # § 3
+  - { id: subjective, libelle: La connaissance subjective }
+  - { id: intersubjective, libelle: La connaissance intersubjective }
+  - { id: objectivable, libelle: La connaissance objectivable }
+modes_raisonnement:      # § 5
+  - { id: deduction, libelle: Déduction }
+  - { id: induction, libelle: Induction }
+  - { id: abduction, libelle: Abduction }
+  - { id: analogie, libelle: Analogie }
+  - { id: systemique, libelle: Raisonnement systémique }
+  - { id: dialectique, libelle: Raisonnement dialectique }
+criteres_hypothese:      # § 9
+  - Quelle expérience cherche-t-elle à expliquer ?
+  - Sur quelles observations repose-t-elle ?
+  - Quelles prémisses mobilise-t-elle ?
+  - Quelles connaissances externes la soutiennent ?
+  - Quels éléments la fragilisent ?
+  - Quelles hypothèses concurrentes existent ?
+  - Quelles observations permettraient de les départager ?
+  - Quels éléments demeurent inaccessibles ?
+  - Quel degré de confiance peut raisonnablement lui être accordé ?
+  - Dans quelles conditions devrait-elle être révisée ?
+causes_contradiction:    # § 10
+  - D'une évolution personnelle.
+  - D'une modification du contexte.
+  - D'une différence de signification.
+  - D'une information nouvelle.
+  - D'une tension entre plusieurs valeurs.
+  - D'une différence entre intention et comportement.
+  - D'une erreur de raisonnement.
+  - D'une insuffisance des données disponibles.
+distinctions_tiers:      # § 11
+  - Les comportements observés.
+  - Les paroles rapportées.
+  - Les intentions explicitement exprimées.
+  - Les intentions supposées.
+  - Les conséquences éprouvées par le sujet.
+champs_reference:        # § 12
+  - Auteur ou institution.
+  - Date de publication.
+  - Source originale.
+  - Nature de la publication.
+  - Méthodologie.
+  - Population étudiée.
+  - Principaux résultats.
+  - Limites.
+  - Domaine d'application.
+  - Pertinence pour la situation examinée.
+types_sources:           # § 12
+  - Les résultats empiriques.
+  - Les synthèses de recherches.
+  - Les recommandations professionnelles.
+  - Les modèles théoriques.
+  - Les propositions philosophiques.
+  - Les opinions d'experts.
+  - Les témoignages.
+  - Les analogies et métaphores.
+corpus_mobilisable:      # § 13
+  - Les expériences antérieures.
+  - Les observations originales.
+  - Les hypothèses précédemment formulées.
+  - Les conclusions retenues ou abandonnées.
+  - Les contradictions identifiées.
+  - Les expérimentations réalisées.
+  - Les résultats obtenus.
+  - Les avis thérapeutiques accessibles.
+axes_recherche:          # § 13.1
+  - { id: semantique, libelle: Sémantiques }
+  - { id: chronologique, libelle: Chronologiques }
+  - { id: thematique, libelle: Thématiques }
+  - { id: relationnelle, libelle: Relationnelles }
+  - { id: epistemologique, libelle: Épistémologiques }
+controle_contexte:       # § 13.2 — droits du sujet
+  - Identifier les sources effectivement mobilisées
+  - Signaler une source pertinente omise
+  - Demander une recherche complémentaire
+  - Contester la sélection des éléments retenus
+champs_tracabilite:      # § 14
+  - Un identifiant unique.
+  - Une catégorie épistémologique.
+  - Un auteur identifiable.
+  - Une origine.
+  - Une date.
+  - Un statut.
+  - Les sources mobilisées.
+  - Les liens avec les autres productions.
+  - Les éléments contradictoires éventuels.
+  - La version du référentiel utilisée.
+  - L'historique des modifications.
+  - Les validations éventuellement obtenues.
+tracabilite_ia: [agent, protocole, modele]   # § 14, dernier alinéa
+declencheurs_revision:   # § 15
+  - Une demande du sujet.
+  - Une observation nouvelle.
+  - Une contradiction.
+  - Une expérimentation.
+  - Une évolution scientifique.
+  - Une intervention professionnelle.
+  - Une modification du contexte.
+motifs_confrontation_avis:   # § 15.2 — l'IA peut identifier, jamais modifier ni retirer
+  - Une erreur factuelle.
+  - Une contradiction logique.
+  - Une insuffisance empirique.
+  - Une référence scientifique obsolète.
+  - Une hypothèse concurrente.
+  - Un élément nouveau susceptible de justifier une réévaluation.
+interdits_ia_sur_avis:   # § 15.2
+  - modifier l'avis professionnel
+  - retirer sa validation clinique
+  - lui substituer une prescription thérapeutique
+obligations_agents:      # § 16
+  - Identifier la nature des informations qu'il traite.
+  - Distinguer les données des interprétations.
+  - Expliciter les hypothèses significatives.
+  - Mobiliser les connaissances antérieures pertinentes.
+  - Examiner les éléments contradictoires.
+  - Éviter la confirmation systématique des représentations du sujet.
+  - Éviter la contradiction non argumentée.
+  - Reconnaître ses incertitudes.
+  - Vérifier les références scientifiques mobilisées ou signaler l'impossibilité de les vérifier.
+  - Respecter les limites de son domaine d'intervention.
+  - Distinguer ses productions des contributions humaines.
+  - Préserver la possibilité de révision.
+  - Ne pas attribuer de validation clinique.
+  - Signaler les situations nécessitant un examen professionnel.
+  - Respecter les règles de confidentialité et de protection des données.
+  - Identifier les sources effectivement mobilisées.
+  - Distinguer les avis thérapeutiques en vigueur des avis historiques.
+  - Préserver son indépendance épistémologique sans se substituer à la responsabilité clinique humaine.

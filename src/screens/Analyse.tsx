@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { core, lib, libelleType } from '../core'
+import { core, definitionType, lib, libelleType, systemeValidation, versionReferentiel } from '../core'
 import { AUJOURDHUI, useEtat } from '../etat'
 import { decider } from '../domain/acces'
 import { preparerTransmission, rechercher } from '../domain/corpus'
@@ -16,7 +16,8 @@ export function Seance() {
     <>
       <Section titre="Séance d'auto-analyse — analyse d'une situation" mode="simule"
         note="Dialogue préécrit (mode scénario). L'IA en direct n'est pas branchée : elle demanderait une clé d'API, donc une dépense non autorisée.">
-        <p className="petit">Agent : Accompagnateur ({s.agent}) · protocole {s.protocole} · source : <Ref id={s.source} /></p>
+        <p className="petit">Traçabilité (CORE-002 § 14) — agent : Accompagnateur ({s.agent}) · protocole {s.protocole} · modèle : aucun
+          (scénario préécrit) · référentiel {versionReferentiel()} · source : <Ref id={s.source} /></p>
         <div className="fil">
           {s.messages.slice(0, n).map((m, i) => (
             <div key={i} className={`bulle ${m.de}`}>
@@ -40,7 +41,7 @@ export function Seance() {
               const d = etat.entrees[e.id]
               return (
                 <li key={e.id} className={d ?? ''}>
-                  <span className={`type type-${e.type}`}>{libelleType(e.type)}</span> {e.texte} <Niveau n={e.niveau} /> <Ref id={e.source} />
+                  <span className={`type type-${e.type}`} title={definitionType(e.type)}>{libelleType(e.type)}</span> {e.texte} <Niveau n={e.niveau} /> <Ref id={e.source} />
                   <span className="actions">
                     <button onClick={() => maj({ entrees: { ...etat.entrees, [e.id]: 'acceptee' } })} aria-pressed={d === 'acceptee'}>Accepter</button>
                     <button onClick={() => maj({ entrees: { ...etat.entrees, [e.id]: 'refusee' } })} aria-pressed={d === 'refusee'}>Refuser</button>
@@ -49,9 +50,9 @@ export function Seance() {
               )
             })}
           </ul>
-          {s.entrees.some((e) => e.type === 'interpretation') && (
-            <p className="encadre">« Elle se fiche de moi » est classé <strong>interprétation</strong> : une intention prêtée à
-              un tiers n'est jamais enregistrée comme un fait (règle 3 des principes épistémologiques).</p>
+          {s.entrees.some((e) => e.type === 'E07') && (
+            <p className="encadre">« Elle se fiche de moi » est classé <strong>E07 — Interprétation</strong> : une intention prêtée à
+              un tiers n'est jamais présentée comme établie (CORE-002 § 11 ; CORE-001 art. 5).</p>
           )}
         </Section>
       )}
@@ -61,15 +62,45 @@ export function Seance() {
 }
 
 function CeQueLIALu() {
+  const { tracer } = useEtat()
   const lues = rechercher(core.cas.journal, { themes: ['amitie'] })
   const t = preparerTransmission(lues, 3, 120)
+  const total = core.cas.journal.length
+  const autres = core.cas.journal.filter((e) => !t.transmises.some((x) => x.id === e.id))
+  const [signalees, setSignalees] = useState<string[]>([])
+  const [choix, setChoix] = useState('')
+  const [contestee, setContestee] = useState(false)
   return (
     <Section titre="Ce que l'IA a lu pour cette séance" mode="operationnel"
-      note="Calcul réel : sélection des entrées pertinentes et des extraits qui partiraient vers le modèle">
+      note="Calcul réel : sélection des entrées pertinentes et des extraits qui partiraient vers le modèle (CORE-002 § 13)">
       <p>L'orchestrateur a accès à tout le corpus que Camille a autorisé ; il <strong>lit</strong> {t.lues} entrées
         pertinentes (thème « amitié ») et n'en <strong>transmet</strong> au fournisseur du modèle que {t.transmises.length}{' '}
         extraits ({t.caracteres} caractères), sous pseudonyme <code>{core.cas.participant.pseudonyme}</code>.</p>
+      <p className="encadre petit">Sources effectivement mobilisées : <strong>{t.transmises.length} sur {total}</strong> entrées du
+        journal. L'IA n'a pas examiné l'intégralité du corpus et ne doit jamais le prétendre (CORE-002 § 13.2).</p>
       <ul>{t.transmises.map((x) => <li key={x.id}><Ref id={x.id} /> {date(x.date)} — « {x.extrait} »</li>)}</ul>
+      <div className="controle-sources">
+        <p className="petit"><strong>Votre contrôle sur la sélection</strong> (CORE-002 § 13.2 ; CORE-001 art. 18)</p>
+        <label className="petit">Signaler une source omise :{' '}
+          <select value={choix} onChange={(e) => setChoix(e.target.value)} aria-label="Source omise">
+            <option value="">— choisir une entrée du journal —</option>
+            {autres.filter((e) => !signalees.includes(e.id)).map((e) => <option key={e.id} value={e.id}>{e.id} — {e.texte.slice(0, 50)}…</option>)}
+          </select>
+        </label>{' '}
+        <button className="bouton secondaire" disabled={!choix} onClick={() => {
+          setSignalees([...signalees, choix])
+          tracer({ qui: 'Camille D. (fictive)', action: 'a signalé une source omise', objet: choix, finalite: 'analyse_ia' })
+          setChoix('')
+        }}>Signaler</button>{' '}
+        <button className="bouton secondaire" onClick={() => {
+          setContestee(true)
+          tracer({ qui: 'Camille D. (fictive)', action: 'a contesté la sélection des sources', objet: 'séance du jour', finalite: 'analyse_ia' })
+        }} disabled={contestee}>Contester la sélection</button>
+        {signalees.length > 0 && <p className="petit">Sources signalées, à intégrer à la prochaine analyse : {signalees.map((x) => <Ref key={x} id={x} />)}
+          {' '}<span className="pastille simule">Simulé : la nouvelle analyse n'est pas relancée</span></p>}
+        {contestee && <p className="petit">Contestation enregistrée dans le journal des accès. Dans l'application cible, elle déclenche une
+          recherche complémentaire et reste attachée à l'analyse.</p>}
+      </div>
       <p className="petit">Conservation chez le fournisseur : nulle exigée dans l'application cible (à vérifier contrat par contrat,
         voir le dossier RGPD). Ici rien n'est envoyé : la démonstration fonctionne sans IA.</p>
     </Section>
@@ -171,16 +202,17 @@ export function Synthese() {
             <p className="petit">Formulée le {date(h.formulee)} · origine : {h.origine}</p>
             <p>Soutiens : {h.soutiens.map((x) => <Ref key={x} id={x} />)}{' '}
               · Éléments contradictoires : {h.contradictions.length ? h.contradictions.map((x) => <Ref key={x} id={x} />) : 'aucun relevé'}</p>
-            {h.audit && <p className="encadre petit">Auditeur épistémologique : {h.audit}</p>}
+            {h.audit && <p className="encadre petit"><strong>{systemeValidation('epistemologique').libelle}</strong> (Auditeur) : {h.audit}</p>}
             {h.commentaire_camille && <p className="petit">Commentaire de Camille : « {h.commentaire_camille} »</p>}
             <label className="petit">Statut :{' '}
               <select value={etat.hypStatuts[h.id] ?? h.statut} onChange={(e) => maj({ hypStatuts: { ...etat.hypStatuts, [h.id]: e.target.value } })}>
-                {core.types.statuts_hypothese.map((x) => <option key={x}>{x}</option>)}
+                {core.categories.statuts_epistemologiques.liste.map((x) => <option key={x.id}>{x.libelle}</option>)}
               </select>
             </label>
           </div>
         ))}
-        <p className="petit">Ces statuts ne sont jamais des validations cliniques : une hypothèse « retenue provisoirement » reste une hypothèse.</p>
+        <p className="petit">Statuts de CORE-002 § 6 : ils ne forment pas une échelle et ne sont jamais des validations cliniques. Une
+          hypothèse « retenue provisoirement » reste une hypothèse (E08).</p>
       </Section>
     </>
   )
@@ -189,7 +221,7 @@ export function Synthese() {
 export function Manuel() {
   const { etat } = useEtat()
   const acceptees = core.cas.seance.entrees.filter((e) => etat.entrees[e.id] === 'acceptee')
-  const retenues = core.cas.hypotheses.filter((h) => (etat.hypStatuts[h.id] ?? h.statut) === 'retenue provisoirement')
+  const retenues = core.cas.hypotheses.filter((h) => (etat.hypStatuts[h.id] ?? h.statut) === 'Retenu provisoirement')
   const a = core.cas.avis
   const avisVisible = etat.avisIntegre && etat.avisStatut !== a.statut_initial
   return (
@@ -197,7 +229,7 @@ export function Manuel() {
       <p className="chapeau">Le manuel personnel de fonctionnement : ce que Camille a choisi de retenir, avec l'origine et
         le niveau de chaque élément. Il se construit à partir de ses décisions dans les autres écrans.</p>
       <Section titre="Éléments décrits (acceptés par Camille)" mode="operationnel">
-        {acceptees.length ? <ul>{acceptees.map((e) => <li key={e.id}><span className={`type type-${e.type}`}>{libelleType(e.type)}</span> {e.texte} <Niveau n={e.niveau} /> <Ref id={e.source} /></li>)}</ul>
+        {acceptees.length ? <ul>{acceptees.map((e) => <li key={e.id}><span className={`type type-${e.type}`} title={definitionType(e.type)}>{libelleType(e.type)}</span> {e.texte} <Niveau n={e.niveau} /> <Ref id={e.source} /></li>)}</ul>
           : <p className="petit">Aucun élément accepté pour l'instant (écran « Séance »).</p>}
       </Section>
       <Section titre="Acquis provisoires" mode="operationnel">
@@ -212,7 +244,10 @@ export function Manuel() {
             <p className="petit">Périmètre : {a.perimetre}</p>
             <p className="petit">Réserves : {a.reserves} · Réexamen : {date(a.date_reexamen)}</p>
             <p className="petit">🔒 Ni Camille ni l'IA ne peuvent modifier cet avis ; Camille peut choisir qu'il ne soit plus mobilisé par l'IA.</p>
-            {etat.reeval && <p className="encadre">Réévaluation du {date(core.cas.reevaluation.date)} : avis <strong>{etat.reeval}</strong> (N5 si maintenu).</p>}
+            {etat.reeval && <p className="encadre">Réévaluation du {date(core.cas.reevaluation.date)} : avis <strong>{etat.reeval}</strong> (<Niveau n="N5" />).</p>}
+            {etat.reeval === 'retiré' && <p className="attention">Avis historique — n'est plus en vigueur. Il aide à comprendre le parcours mais
+              ne peut pas être présenté comme une recommandation actuelle (CORE-002 § 15.1).</p>}
+            {etat.reeval === 'modifié' && <p className="attention">Version 1 historique — remplacée par la version 2 en vigueur (non rédigée dans la démonstration).</p>}
           </div>
         ) : <p className="petit">Aucun avis intégré. Il apparaîtra ici après la décision de la psychologue fictive (écran « Validation PVT »).</p>}
       </Section>

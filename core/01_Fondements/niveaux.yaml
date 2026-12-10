@@ -1,9 +1,18 @@
+# CORE-002 V0.1.1 § 7, libellés recopiés. Le « plafond_ia » et le champ « auteur » sont des règles d'application
+# dérivées de CORE-001 art. 10-12 et CORE-002 § 7-8 (et non du texte du § 7 lui-même).
 type: niveaux
+source: CORE-002@0.1.1
+progression_obligatoire: false
 niveaux:
-  - { id: N0, libelle: Expression de l'expérience vécue, auteur: sujet }
-  - { id: N1, libelle: Structuration descriptive validée par le sujet, auteur: sujet }
-  - { id: N2, libelle: Hypothèse interprétative, auteur: sujet ou IA }
-  - { id: N3, libelle: Analyse argumentée et contradictoire, auteur: sujet ou IA }
-  - { id: N4, libelle: Avis clinique formulé ou validé par un professionnel qualifié, auteur: professionnel }
-  - { id: N5, libelle: Avis professionnel réévalué et maintenu, auteur: professionnel }
+  - { id: N0, libelle: Expression, definition: "Le sujet exprime librement son expérience.", auteur: sujet }
+  - id: N1
+    libelle: Validation descriptive
+    definition: "Le sujet confirme que la description produite correspond suffisamment à ce qu'il souhaite exprimer."
+    note: "Cette validation ne démontre pas nécessairement l'exactitude objective des événements rapportés."
+    auteur: sujet
+  - { id: N2, libelle: Formulation hypothétique, definition: "Une ou plusieurs propositions explicatives sont élaborées.", auteur: sujet ou IA }
+  - { id: N3, libelle: Analyse argumentée, definition: "Les hypothèses sont confrontées aux observations, aux contradictions, aux connaissances disponibles et aux explications concurrentes.", auteur: sujet ou IA }
+  - { id: N4, libelle: Validation thérapeutique professionnelle, definition: "Un professionnel qualifié formule ou valide un avis thérapeutique selon le protocole prévu.", auteur: professionnel }
+  - { id: N5, libelle: Réévaluation professionnelle, definition: "L'avis fait l'objet d'un nouvel examen et peut être maintenu, modifié ou retiré.", auteur: professionnel }
 plafond_ia: N3
+issues_reevaluation: [maintenu, modifié, retiré]
