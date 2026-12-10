@@ -51,3 +51,27 @@ describe('CORE-001 et CORE-002 V0.1.1', () => {
     expect(construireCore(d).erreurs.join(' | ')).toMatch(/empreinte/)
   })
 })
+
+describe('Entretien vocal simulé (addendum V0.7 § 14)', () => {
+  const { manifeste, erreurs } = construireCore('core')
+  const ent = (manifeste.donnees as any).entretien_simule
+  it('fictif, simulé, et couvre les 11 temps demandés', () => {
+    expect(erreurs).toEqual([])
+    expect(ent.fictif).toBe(true)
+    expect(ent.simule).toBe(true)
+    expect(ent.temps.filter((t: any) => Number.isInteger(t.n) && t.n <= 11)).toHaveLength(11)
+    expect(ent.temps.every((t: any) => t.audio_conserve !== true)).toBe(true)
+  })
+  it('le carrefour est préparé, jamais franchi ; la transcription corrigée reste distincte', () => {
+    expect(ent.temps.find((t: any) => t.carrefour).carrefour.franchi).toBe(false)
+    const r = ent.temps.find((t: any) => t.revision).revision
+    expect(r.avant).not.toBe(r.apres)
+  })
+  it('refuse un entretien non marqué simulé', () => {
+    const d = mkdtempSync(join(tmpdir(), 'core-'))
+    writeFileSync(join(d, 'VERSION'), '0.0.1')
+    writeFileSync(join(d, 'A.md'), '---\nid: CORE-X\ntitre: t\nversion: 0.0.1\nstatut: brouillon\nvalidations: {}\ndecisions: []\ndepend_de: []\nfictif: true\ndonnees: [e.yaml]\n---\n')
+    writeFileSync(join(d, 'e.yaml'), 'type: entretien_simule\nfictif: true\nsimule: false\ntemps: []\n')
+    expect(construireCore(d).erreurs.join(' | ')).toMatch(/simule: true/)
+  })
+})

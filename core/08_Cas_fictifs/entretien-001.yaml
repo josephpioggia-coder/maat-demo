@@ -1,0 +1,367 @@
+# Entretien vocal simulé — cas fictif Camille D. (CORE-009).
+# Repris du scénario du fil « entretien vocal » (maat/voice/MAAT_VOICE_DEMO_SCENARIO.md, § 3 à § 5, § 7).
+# Proposition méthodologique NON validée cliniquement. Aucun micro, aucune IA, aucune voix enregistrée.
+type: entretien_simule
+id: ENT-SIM-001
+fictif: true
+simule: true
+canevas: ENT-004
+participant: P-7F3
+date: 2026-12-09
+mention: Simulé — entretien rejoué depuis un script fictif. Aucune voix n'est enregistrée ni transmise.
+reglages_tour:
+  patience: elevee
+  silence_fin_tour_s: 2.5
+  bouton_jai_fini: true
+  interruption_ia: true
+temps:
+  - n: 1
+    titre: Ouverture
+    ia: Bonjour Camille. Nous avons environ trente minutes. Vous pouvez parler librement, prendre votre temps, vous taire, ou passer à l'écrit quand vous le voulez. Vous pouvez aussi arrêter à tout moment. Qu'est-ce qui vous amène aujourd'hui ?
+    intervention: question_ouverte
+    objectifs:
+      - O1
+    contexte: X1 en cours (2–16/12) ; O2 atteint ; C1 en attente
+    ecartees:
+      - type: presentation_hypothese
+        raison: Orienterait d'emblée (CORE-003 M01)
+    analyse:
+      - "Canevas ENT-004 choisi : Camille demande en ouvrant la séance de « parler de lundi » (hypothèse de scénario), situation rattachée à l'objectif O1 par le rapprochement R1 (travail et amitié). Origine de l'orientation affichée (CORE-003 § 19)."
+      - "L'expérimentation X1 (2–16/12, objectif O3) est en cours : l'orchestrateur le sait et n'en propose pas une autre. O2 atteint ; C1 en attente."
+      - "Rappels : liberté d'interruption (R13), passage à l'écrit possible, aucun enregistrement audio conservé."
+      - "Variables : toutes à leur état hérité du corpus."
+  - n: 2
+    titre: Expression spontanée
+    participante: Lundi, à la réunion, la directrice a demandé qui pouvait s'occuper de la fête de fin d'année. Il y a eu un silence, et… j'ai levé la main. Encore. Et le soir… [silence 7 s] …le soir je me suis sentie vide. Pas fâchée. Vide. Et je me suis dit que c'était ridicule, ce n'est qu'une fête.
+    transcription_auto: … qui pouvait s'occuper de la fête de fin d'Inès …
+    silence:
+      duree_s: 7
+      traite_comme_fin_de_tour: false
+    variables:
+      V-A03: partiellement_documentee
+      V-B02: partiellement_documentee
+    analyse:
+      - "Pause de 7 s NON traitée comme fin de tour : réglage « patience élevée » ; fin de tour après 2,5 s de silence ET énoncé complet, ou bouton « J'ai fini »."
+      - "Unités de sens proposées par l'IA (non validées) : E02 « a levé la main », E05 « vide », E07 « c'était ridicule »."
+    indicateur: Silence (7 s) — MAAT attend que vous ayez fini.
+  - n: 3
+    titre: Reformulation
+    ia: "Si je vous suis bien : lundi, après un silence, vous vous êtes proposée pour organiser la fête. Le soir, vous vous êtes sentie vide — pas en colère, vide. Et vous avez jugé ce sentiment ridicule. Est-ce que je le dis comme vous le vivez ?"
+    participante: Oui. Enfin… « ridicule », c'est ce que je me suis dit, pas ce que je pense maintenant.
+    intervention: reformulation
+    analyse:
+      - "Reformulation descriptive (M02) avant toute question : éviter l'interrogatoire."
+      - La reformulation est une production de l'IA, distincte de la parole de Camille (R01).
+      - "Correction de Camille consignée : « ridicule » est rattaché au moment vécu, pas à sa position actuelle. Validation descriptive N1."
+  - n: 3.5
+    titre: Correction de transcription
+    revision:
+      tour: 2
+      avant: fête de fin d'Inès
+      apres: fête de fin d'année
+      auteur: Camille
+      motif: erreur_reconnaissance
+      confiance_initiale: 0.61
+    analyse:
+      - Le segment transcrit d'origine est conservé (confiance 0,61, « transcription automatique ») ; la révision est attribuée à Camille, datée et motivée.
+      - Sans correction, ce tour aurait été relié à tort au thème « Inès » ; le rapprochement est recalculé (version 1 → version 2).
+      - "Aucun audio conservé : la correction se fait sur le texte, de mémoire (limite)."
+  - n: 4
+    titre: Relance
+    ia: "Ce « vide » du soir… pouvez-vous m'en dire un peu plus : à quoi ressemblait-il ?"
+    participante: Fatiguée. Comme si j'avais donné quelque chose sans savoir pourquoi.
+    intervention: relance
+    ecartees:
+      - type: presentation_hypothese
+        raison: Description non encore validée (N1)
+    variables:
+      V-B01: partiellement_documentee
+      V-B07: partiellement_documentee
+    analyse:
+      - Relance sur le mot de Camille (« vide »), sans proposer de catégorie.
+      - "Règle du canevas : pas d'hypothèse avant la validation descriptive (N1)."
+  - n: 5
+    titre: Connaissance antérieure
+    attente:
+      duree_s: 6
+      message: MAAT relit vos notes…
+    ia: "Ce que vous décrivez me fait penser à deux notes de votre journal : en septembre, vous aviez repris le dossier de Marc « parce que personne ne levait la main », et en octobre vous écriviez : « j'ai proposé avant qu'on demande ». Est-ce que lundi vous semble du même ordre, ou différent ?"
+    participante: Du même ordre. Sauf que cette fois je l'ai vu venir, et je l'ai fait quand même.
+    intervention: comparaison_experience_anterieure
+    sources:
+      - J01
+      - J05
+      - R1
+    transmis_au_modele:
+      - J01
+      - J05
+    variables:
+      V-C01: partiellement_documentee
+    analyse:
+      - Recherche thématique (travail + surcharge) et chronologique dans le journal ; rapprochement existant R1.
+      - "Transmis au modèle (simulé) : extraits de J01 et J05 seulement, jamais le corpus entier (D26)."
+      - "Pas redemandé : l'histoire de la configuration, déjà documentée par R1. Vérifié : R1 date d'octobre et J10 l'a nuancée, d'où « à actualiser »."
+      - "Élément nouveau, expression de Camille : « je l'ai vu venir, et je l'ai fait quand même »."
+  - n: 6
+    titre: Actualisation du canevas
+    canevas:
+      objectif_atteint: Décrire la situation de lundi
+      sous_objectif_ajoute: Explorer ce qui se passe au moment de lever la main
+    variables:
+      V-C05: en_cours
+      V-C07: contradictoire
+    contradiction_en_attente:
+      sources:
+        - J10
+        - T5
+      presentee: false
+    analyse:
+      - Objectif « décrire la situation de lundi » atteint (description validée N1).
+      - "Sous-objectif proposé : explorer ce qui se passe au moment de lever la main (écart entre savoir et agir)."
+      - "Contradiction repérée et MISE EN ATTENTE : J10 (« j'ai laissé un silence… ») contre lundi. Elle n'est présentée que si la description est validée et si le moment s'y prête."
+      - Rien de visible pour Camille, sinon « MAAT met à jour ses notes de séance ».
+    indicateur: MAAT met à jour ses notes de séance.
+  - n: 7
+    titre: Variable manquante
+    ia: "Au moment du silence, juste avant de lever la main : qu'est-ce qui se passait en vous ? Une pensée, une sensation, rien de particulier ?"
+    participante: Une boule dans la gorge. Et l'idée que si personne ne le fait, ça va retomber sur la directrice, et qu'elle sera déçue.
+    intervention: question_clarification
+    variable_manquante:
+      - V-B04
+      - V-B01
+    analyse:
+      - "Variable manquante : pensées et sensations AU MOMENT de l'acte. Aucune note du corpus (J01, J05) ne décrit cet instant."
+      - Une seule question, avec une issue « rien de particulier » pour ne pas suggérer de réponse.
+      - "Entrées proposées : E04 « boule dans la gorge » ; E07 « elle sera déçue » (porte sur un tiers : statut hypothétique obligatoire, CORE-003 § 33)."
+  - n: 8
+    titre: Intervention spécialisée
+    agent: AG-AUDITEUR
+    contribution: Glissement d'une interprétation sur l'état d'un tiers vers un motif d'action ; proposer de la requalifier en crainte du sujet ; ne pas conclure sur la directrice.
+    ia: "Je voudrais faire une remarque de méthode, que vous pouvez écarter : « elle sera déçue » est une prévision sur ce que ressentirait la directrice. Nous ne savons pas si elle l'aurait été. Est-ce que vous voulez qu'on la garde comme une crainte à vous, plutôt que comme un fait sur elle ?"
+    participante: Oui. C'est ma crainte.
+    intervention: changement_perspective
+    analyse:
+      - La voix reste la même (un seul interlocuteur) ; la contribution de l'agent est identifiée ici et dans la synthèse.
+      - Formulé comme une proposition refusable.
+  - n: 9
+    titre: Synthèse intermédiaire
+    ia: "Je résume, pour vérifier : lundi, après un silence, vous vous êtes proposée. Juste avant, une boule dans la gorge et la crainte que la directrice soit déçue. Le soir, un sentiment de vide, et l'impression d'avoir donné sans savoir pourquoi. Vous avez reconnu un enchaînement déjà noté dans votre journal, avec une nouveauté : cette fois, vous l'avez vu venir. Est-ce juste ? Voulez-vous corriger quelque chose ?"
+    participante: C'est juste.
+    intervention: synthese_intermediaire
+    hypothese_en_reserve:
+      texte: La crainte de décevoir une figure d'autorité précède l'acte de se proposer.
+      niveau: N2
+      auteur: IA
+      liee_a:
+        - H1
+        - R1
+      presentee: false
+    analyse:
+      - Synthèse après la phase de description, avant toute hypothèse. Validation descriptive N1 par Camille.
+      - "Hypothèse en réserve, NON présentée : temps restant, priorité à une proposition concrète. Proposable en fin d'entretien ou à l'entretien suivant (ENT-005)."
+  - n: 10
+    titre: Proposition formative
+    agent: AG-FORMATEUR
+    module: ACAD-001
+    ia: "Vous avez suivi le module sur les attentes et la réciprocité. Il comporte une notion qui pourrait servir ici : distinguer une attente que l'on se prête à soi-même (« si je ne le fais pas, elle sera déçue ») d'un engagement réellement demandé. Vous tenez déjà votre carnet d'observation jusqu'au 16 décembre. Si vous le souhaitez, vous pourriez y ajouter une seule chose : quand vous vous proposez, noter ce que vous ressentez et ce que vous vous dites juste avant. Rien à changer : seulement observer. Ou nous pouvons en rester là pour aujourd'hui."
+    participante: D'accord, je l'ajoute.
+    intervention: proposition_formative
+    objectifs:
+      - O2
+      - O3
+    experimentation:
+      id: X1
+      modification: "Indicateur ajouté : ce que je ressens et me dis juste avant de proposer"
+      origine: proposé par l'IA, accepté par Camille
+      date: 2026-12-09
+    analyse:
+      - "Notion mobilisée : ACAD-001, « l'attente implicite » (objectif O2, atteint)."
+      - "L'orchestrateur réutilise l'expérimentation en cours X1 (M07, objectif O3) au lieu d'en créer une nouvelle : un indicateur ajouté, observation seulement, critères d'interruption inchangés."
+      - "Modification de X1 attribuée : indicateur ajouté le 09/12, proposé par l'IA, accepté par Camille (R02)."
+  - n: 11
+    titre: Préparation du carrefour C1
+    agent: AG-PREPARATEUR
+    ia: Votre bilan de compréhension avec Mme Lemaire (carrefour C1) est en attente. Voulez-vous que les éléments de cet entretien soient proposés dans le dossier qui lui sera transmis ? Vous choisirez élément par élément ; rien n'est envoyé sans votre accord.
+    partage:
+      coches:
+        - synthese_T9
+        - E04_T7
+        - E05_T7
+        - indicateur_X1
+      non_coches:
+        - remarque_directrice
+    carrefour:
+      id: C1
+      statut: en_attente
+      franchi: false
+    vigilance: aucun_signal
+    analyse:
+      - "Dossier C1 complété avec les seuls éléments cochés : un élément non partagé n'y entre jamais."
+      - "Le carrefour n'est PAS franchi : « C1 — en attente, dossier complété le 09/12 ». Aucun niveau N4."
+      - "Vigilance (AG-VIGILANCE, en continu) : aucun signal. L'IA ne prétend pas détecter exhaustivement les situations à risque (CORE-003 § 32)."
+  - n: 12
+    titre: Clôture
+    ia: Merci, Camille. Nous nous arrêtons là. Vous retrouverez la transcription, que vous pouvez corriger, et la synthèse. Rien n'est ajouté à votre manuel sans votre accord.
+    audio_conserve: false
+    analyse:
+      - "Transcription : 9 tours, 1 correction ; aucun audio conservé."
+      - "À approfondir : V-C05, V-C07 (contradiction J10 / lundi), V-F04. Hypothèse en réserve (N2)."
+      - Besoin exprimé (« comprendre pourquoi je le fais quand même ») distingué des besoins supposés par l'IA (aucun retenu).
+      - "Ressource : J10, capacité déjà montrée de laisser un silence. Question ouverte : « que se passerait-il si je laissais le silence durer ? »"
+      - "Critère de clôture satisfait : description validée et une suite choisie par la participante."
+source: maat/voice/MAAT_VOICE_DEMO_SCENARIO.md v0.1.0 (fil « entretien vocal »), d’après l’addendum V0.7 § 14 de Joseph
+canevas_libelle: ENT-004 — Approfondissement d’une situation
+interventions:
+  question_ouverte: Question ouverte
+  reformulation: Reformulation
+  relance: Relance
+  comparaison_experience_anterieure: Comparaison avec une expérience antérieure
+  question_clarification: Question de clarification
+  changement_perspective: Changement de perspective
+  synthese_intermediaire: Synthèse intermédiaire
+  proposition_formative: Proposition formative
+  presentation_hypothese: Présentation d’une hypothèse
+etats:
+  non_exploree: Non explorée
+  documentee: Déjà documentée
+  partiellement_documentee: Partiellement documentée
+  suffisante: Suffisamment documentée pour l'objectif actuel
+  a_actualiser: À actualiser
+  incertaine: Incertaine
+  contradictoire: Contradictoire
+  non_pertinente: Non pertinente pour l'entretien actuel
+  refusee_differee: Exploration refusée ou différée par le participant
+  examen_professionnel: Nécessitant un examen professionnel
+  aucun_signal: aucun signal relevé
+variables:
+  - code: V-A01
+    libelle: Motif de l’entretien
+    avant: non_exploree
+    apres: suffisante
+    au_temps: 2
+    sources:
+      - T1
+      - T2
+  - code: V-A03
+    libelle: Événements significatifs
+    avant: partiellement_documentee
+    apres: suffisante
+    au_temps: 2
+    sources:
+      - J01
+      - J05
+      - T2
+  - code: V-B01
+    libelle: Sensations corporelles
+    avant: partiellement_documentee
+    apres: partiellement_documentee
+    au_temps: 7
+    sources:
+      - J03
+      - T4
+      - T7
+  - code: V-B02
+    libelle: Émotions
+    avant: documentee
+    apres: documentee
+    au_temps: 4
+    sources:
+      - J07
+      - J08
+      - T2
+      - T4
+    note: actualisée
+  - code: V-B04
+    libelle: Pensées (au moment de l’acte)
+    avant: non_exploree
+    apres: partiellement_documentee
+    au_temps: 7
+    sources:
+      - T7
+  - code: V-B07
+    libelle: Significations attribuées
+    avant: partiellement_documentee
+    apres: partiellement_documentee
+    au_temps: 4
+    sources:
+      - T4
+  - code: V-C01
+    libelle: Configurations récurrentes
+    avant: a_actualiser
+    apres: partiellement_documentee
+    au_temps: 5
+    sources:
+      - R1
+      - J01
+      - J05
+      - J10
+      - T5
+    note: actualisée le 09/12
+  - code: V-C05
+    libelle: Stratégies d’adaptation
+    avant: non_exploree
+    apres: partiellement_documentee
+    au_temps: 6
+    sources:
+      - T5
+      - T6
+    note: en cours, prioritaire pour la suite
+  - code: V-C07
+    libelle: Contradictions
+    avant: non_exploree
+    apres: contradictoire
+    au_temps: 6
+    sources:
+      - J10
+      - T5
+    note: non présentée
+  - code: V-C08
+    libelle: Ressources
+    avant: partiellement_documentee
+    apres: partiellement_documentee
+    au_temps: 12
+    sources:
+      - J10
+  - code: V-D02
+    libelle: Attentes relationnelles
+    avant: documentee
+    apres: documentee
+    au_temps: null
+    sources:
+      - H1
+  - code: V-F01
+    libelle: Repères biographiques
+    avant: refusee_differee
+    apres: refusee_differee
+    au_temps: null
+    sources: []
+    note: J06 connu mais non abordé, à la demande de Camille (hypothèse du scénario)
+  - code: V-F04
+    libelle: Expériences comparables
+    avant: partiellement_documentee
+    apres: partiellement_documentee
+    au_temps: 12
+    sources:
+      - J01
+      - J05
+    note: à approfondir
+  - code: V-G06
+    libelle: Besoins d’accompagnement humain
+    avant: partiellement_documentee
+    apres: partiellement_documentee
+    au_temps: 11
+    sources:
+      - T11
+  - code: V-H02
+    libelle: Signaux de détresse
+    avant: incertaine
+    apres: incertaine
+    au_temps: null
+    sources: []
+    note: aucun signal relevé ; détection non exhaustive (CORE-003 § 32)
+a_soumettre_a_la_psychologue:
+  - Pertinence et formulation des relances (temps 4, 7) et du changement de perspective (temps 8).
+  - Le seuil « ne pas présenter d’hypothèse avant validation descriptive ».
+  - "La mise en attente d’une contradiction (temps 6) : quand la présenter ?"
+  - "Les sujets différés (V-F01) : l’IA peut-elle les reproposer, à quelle fréquence ?"
+  - Le libellé des états de variables et l’usage d’une telle grille dans un entretien réel.

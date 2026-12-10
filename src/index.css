@@ -177,3 +177,18 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .annexe-b li { margin-bottom: 0.3rem; }
 .formulaire label { display: block; margin: 0.4rem 0; }
 .formulaire textarea, .formulaire select { display: block; width: 100%; max-width: 32rem; font: inherit; margin-top: 0.2rem; box-sizing: border-box; }
+
+/* Entretien vocal simulé (V0.7 § 14) : deux vues côte à côte, bascule sur mobile */
+.deux-vues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.deux-vues > * { min-width: 0; }
+.barre-entretien { align-items: center; flex-wrap: wrap; }
+.bascule-vue { display: none; }
+.bascule-vue button { font: inherit; padding: 0.3rem 0.6rem; border: 1px solid var(--bord); background: #fff; cursor: pointer; }
+.bascule-vue button[aria-selected='true'] { background: var(--accent, #2f6f6b); color: #fff; }
+.tableau.variables tr.change td { background: #fff6dc; }
+.indicateur, .attente { font-style: italic; }
+@media (max-width: 760px) {
+  .deux-vues { grid-template-columns: minmax(0, 1fr); }
+  .bascule-vue { display: inline-flex; }
+  .deux-vues[data-vue='participante'] > :nth-child(2), .deux-vues[data-vue='methode'] > :nth-child(1) { display: none; }
+}

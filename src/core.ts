@@ -58,6 +58,8 @@ export const core = {
     criteres_acceptation: { id: string; critere: string }[]
     [k: string]: any
   },
+  /** Addendum V0.7 § 14 : entretien vocal simulé (scénario fictif, rejoué). */
+  entretien: m.donnees.entretien_simule as any,
   module: m.donnees.module,
   pvt: m.donnees.pvt as { etapes: string[]; statuts_avis: string[] },
   cas: m.donnees.cas as {

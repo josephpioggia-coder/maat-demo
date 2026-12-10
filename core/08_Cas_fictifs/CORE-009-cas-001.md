@@ -10,7 +10,7 @@ validations:
 decisions: [D20]
 depend_de: [CORE-002@0.1.1, CORE-004@0.1.0, CORE-005@0.1.0, CORE-006@0.1.0, CORE-008@0.1.0]
 fictif: true
-donnees: [cas-001.yaml]
+donnees: [cas-001.yaml, entretien-001.yaml]
 redaction: "Claude — personnage entièrement inventé, à remplacer ou compléter par le cas d'Eunovia"
 ---
 

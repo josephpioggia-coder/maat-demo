@@ -87,5 +87,15 @@ export function construireCore(racine) {
     for (const en of donnees.cas.seance?.entrees ?? []) if (!codes.has(en.type)) erreurs.push(`cas : ${en.id} de catégorie « ${en.type} » absente de CORE-002`)
     for (const h of donnees.cas.hypotheses ?? []) if (!statuts.has(h.statut)) erreurs.push(`cas : ${h.id} au statut « ${h.statut} » absent de CORE-002 § 6`)
   }
+  // Entretien simulé (addendum V0.7 § 14) : toujours fictif et simulé ; sources, agents et module doivent exister.
+  const ent = donnees.entretien_simule
+  if (ent) {
+    if (ent.fictif !== true || ent.simule !== true) erreurs.push('entretien : doit porter « fictif: true » et « simule: true » — refusé')
+    const connus = new Set([...(donnees.cas?.journal ?? []).map((j) => j.id), ...(donnees.cas?.hypotheses ?? []).map((h) => h.id), ...(donnees.cas?.rapprochements ?? []).map((r) => r.id)])
+    const sources = [...ent.temps.flatMap((t) => [...(t.sources ?? []), ...(t.transmis_au_modele ?? [])]), ...(ent.variables ?? []).flatMap((v) => v.sources)]
+    for (const s of sources) if (!/^T\d+$/.test(s) && !connus.has(s)) erreurs.push(`entretien : source ${s} absente du cas fictif`)
+    const agents = new Set((donnees.agents ?? []).map((a) => a.id))
+    for (const t of ent.temps) if (t.agent && !agents.has(t.agent)) erreurs.push(`entretien : agent ${t.agent} absent du registre`)
+  }
   return { manifeste: { version, genere_le: new Date().toISOString(), documents, donnees }, erreurs }
 }

@@ -25,6 +25,8 @@ export interface Etat {
   x1Arret: boolean
   x1Eval: Record<string, 'retenu' | 'nuance' | 'non'>
   actionsCliniques: Record<number, string>
+  entretienPas: number
+  entretienVoix: boolean
 }
 
 const CLE = 'maat-demo-etat-v1'
@@ -53,6 +55,8 @@ export function etatInitial(): Etat {
     x1Arret: false,
     x1Eval: {},
     actionsCliniques: {},
+    entretienPas: 0,
+    entretienVoix: false,
   }
 }
 

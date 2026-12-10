@@ -23,6 +23,7 @@ caractère. Une divergence se signale dans une note de confrontation (`docs/`), 
 | 09/12/2026 | 0.1.0-brouillon | Brouillons de Claude (CORE-001 à CORE-009) d'après la V0.5. |
 | 10/12/2026 | 0.2.0-brouillon | CORE-001 Charte fondatrice et CORE-002 Référentiel épistémologique **V0.1.1 (Joseph et Eunovia)** remplacent les brouillons, statut `propose`, avec leurs configurations YAML. Confrontation : `docs/MAAT_CONFRONTATION_CORE-001-002.md`. |
 | 10/12/2026 | 0.3.0-brouillon | CORE-003 Méthodologie générale **V0.1.0 (Joseph et Eunovia)** remplace le brouillon PROTO-001, statut `propose` ; configuration `methodologie.yaml` (M01–M08, 14 dimensions, trois boucles, R01–R14, CA01–CA12). Confrontation : `docs/MAAT_CONFRONTATION_CORE-003.md`. |
+| 10/12/2026 | 0.3.0-brouillon | Entretien vocal simulé (addendum V0.7 § 14) : `08_Cas_fictifs/entretien-001.yaml`, repris du scénario du fil « entretien vocal » (`maat/voice/`), `fictif` et `simule` obligatoires. |
 
 État au 10/12/2026 : CORE-001, CORE-002 et CORE-003 sont les textes de Joseph et Eunovia (proposés, **non validés
 scientifiquement, cliniquement ni juridiquement**). CORE-004 à CORE-009 restent des brouillons de Claude en

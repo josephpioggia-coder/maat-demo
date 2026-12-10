@@ -7,6 +7,7 @@ import { Manuel, Memoire, Regards, Seance, Synthese } from './screens/Analyse'
 import { Carrefour, EspacePro, Pvt, Reevaluation, Supervision } from './screens/Clinique'
 import { MesDonnees } from './screens/Donnees'
 import { Experimentation, Moteur } from './screens/Methode'
+import { Entretien } from './screens/Entretien'
 
 interface Ecran { id: string; titre: string; groupe: string; mode?: Mode; rendu: (aller: (id: string) => void) => ReactNode }
 
@@ -18,6 +19,7 @@ const ECRANS: Ecran[] = [
   { id: 'progression', titre: 'Progression de Camille', groupe: 'Participante', mode: 'simule', rendu: () => <Progression /> },
   { id: 'academy', titre: 'Academy — module 1', groupe: 'Participante', mode: 'operationnel', rendu: () => <Academy /> },
   { id: 'seance', titre: 'Séance d’auto-analyse', groupe: 'Participante', mode: 'mixte', rendu: () => <Seance /> },
+  { id: 'entretien', titre: 'Entretien vocal (simulé)', groupe: 'Participante', mode: 'simule', rendu: () => <Entretien /> },
   { id: 'memoire', titre: 'Mémoire longitudinale', groupe: 'Participante', mode: 'mixte', rendu: () => <Memoire /> },
   { id: 'regards', titre: 'Regards croisés', groupe: 'Participante', mode: 'simule', rendu: () => <Regards /> },
   { id: 'synthese', titre: 'Synthèse et hypothèses', groupe: 'Participante', mode: 'mixte', rendu: () => <Synthese /> },

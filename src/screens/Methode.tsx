@@ -10,7 +10,7 @@ const date = (d: string) => new Date(d).toLocaleDateString('fr-BE', { day: 'nume
 
 /** Où chaque opération se voit dans la démonstration (correspondance proposée par Claude). */
 const OU: Record<string, { ecrans: [string, string][]; mode: Mode }> = {
-  M01: { ecrans: [['seance', 'Séance']], mode: 'simule' },
+  M01: { ecrans: [['seance', 'Séance'], ['entretien', 'Entretien vocal']], mode: 'simule' },
   M02: { ecrans: [['seance', 'Séance']], mode: 'mixte' },
   M03: { ecrans: [['memoire', 'Mémoire longitudinale']], mode: 'operationnel' },
   M04: { ecrans: [['synthese', 'Synthèse et hypothèses']], mode: 'mixte' },
