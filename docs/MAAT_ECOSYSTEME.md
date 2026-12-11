@@ -1,6 +1,6 @@
 # MAAT — L'écosystème : composantes, modules et circulation
 
-Version 0.2 · 11/12/2026 (intègre la réponse d'Eunovia du 11/12) · Rédaction : Claude · **Proposition d'organisation, non validée.**
+Version 0.2.1 · 11/12/2026 (intègre les deux réponses d'Eunovia du 11/12) · Rédaction : Claude · **Proposition d'organisation, non validée.**
 Sources : V0.5 § 2, § 8.9–8.12, § 9 ; addendum V0.4 (consolidé dans la V0.5) ; registre des décisions D1–D34 ;
 maat/privacy/ (zones Z1–Z9, flux F1–F17) ; proposition d'organisation d'Eunovia du 11/12/2026 ; description des
 composantes par Joseph du 11/12/2026. Ce document **ne modifie pas** la V0.5 : il en propose une révision du § 2,
@@ -410,7 +410,16 @@ Décisions proposées, numérotées à la suite du registre (dernière inscrite 
 - **D38** — Agents = fonction transversale : registre commun, accès aux données cloisonné par composante (prolonge D12, D26, D31). *S, I.*
 - **D39** — Révision du § 2 de la V0.5 selon ce document (cinq composantes autonomes + socle + modules + transversal). *S, I.*
 
-Questions ouvertes : **Q-ECO-1** liste des angles de lecture (7 ou 13 dimensions) ; **Q-ECO-2** périmètre d'Academy (méthode seule ou
+**Avis d'Eunovia sur la V0.2 (11/12)** : organisation approuvée, avis favorable sur D35–D39 sous réserve des validations
+prévues ; la V0.2 devient la proposition architecturale commune, la V0.5 restant la référence tant que ces décisions ne
+sont pas validées formellement. Sur les questions : Q-ECO-1 — maintien des **treize** dimensions de la V0.5 (proposition
+de sept retirée) ; Q-ECO-2 — élargissement d'Academy aux approches psychologiques et thérapeutiques, avec leurs fondements,
+leur niveau de validation scientifique et leurs limites ; Q-ECO-3 — supervision **et** intervision, modalités distinguées ;
+Q-ECO-4 — décision après examen clinique, déontologique et juridique. Interprétation de D26 confirmée (corpus unifié dans
+l'App, pas de cloisonnement entre les agents du participant, séparation stricte des zones entre composantes). Ces avis
+relèvent de la conception ; les validations de Joseph (S), et de Suzanne (C) pour Q-ECO-3 et Q-ECO-4, restent requises.
+
+Questions ouvertes (état initial) : **Q-ECO-1** liste des angles de lecture (7 ou 13 dimensions) ; **Q-ECO-2** périmètre d'Academy (méthode seule ou
 panorama des approches) ; **Q-ECO-3** supervision seule ou aussi intervision ; **Q-ECO-4** information ou consentement du
 participant pour la supervision (I9).
 

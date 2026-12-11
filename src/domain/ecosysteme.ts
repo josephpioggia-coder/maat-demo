@@ -70,8 +70,8 @@ export const FICHES: Fiche[] = [
   },
   {
     id: 'academy', nom: 'MAAT Academy', genre: 'composante', statut: 'valide',
-    noteStatut: 'Composante autonome — V0.5 § 8.9 ; élargissement aux approches thérapeutiques à valider',
-    finalite: 'Apprendre la méthode et, si l’élargissement est retenu, découvrir les approches psychologiques et thérapeutiques, leurs fondements, leurs complémentarités et leurs limites.',
+    noteStatut: 'Composante autonome — V0.5 § 8.9 ; élargissement aux approches thérapeutiques : avis favorable d’Eunovia (Q-ECO-2), à valider',
+    finalite: 'Apprendre la méthode et découvrir les approches psychologiques et thérapeutiques : leurs fondements, leur niveau de validation scientifique, leurs complémentarités et leurs limites (élargissement proposé).',
     pourQui: 'Participants et public intéressé.',
     onYFait: ['Modules, capsules, exercices, études de cas fictifs', 'Évaluations formatives et suivi de progression'],
     iaFait: ['Agent Formateur : expliquer, proposer des exercices, évaluer une compétence (carrefours formatifs)'],
@@ -126,9 +126,9 @@ export const FICHES: Fiche[] = [
   },
   {
     id: 'supervision', nom: 'Supervision', genre: 'module', parent: 'pro', statut: 'propose',
-    noteStatut: 'Module de Pro — proposition d’Eunovia (11/12) ; composante à part dans la V0.4. Supervision et intervision entre pairs à distinguer',
+    noteStatut: 'Module de Pro — proposé (D36) ; composante à part dans la V0.4. Supervision et intervision entre pairs, modalités distinctes (Q-ECO-3, avis favorable d’Eunovia)',
     finalite: 'Permettre aux professionnels de confronter observations, hypothèses et pratiques sur des cas, dans le respect du secret professionnel.',
-    pourQui: 'Psychologues, superviseurs, pairs (intervision à préciser).',
+    pourQui: 'Supervision : un professionnel et son superviseur. Intervision : des pairs entre eux. Modalités distinctes, à définir.',
     onYFait: ['Partage en quatre étapes : 1. sélection des informations communicables ; 2. pseudonymisation automatique ; 3. relecture et validation par le professionnel ; 4. partage soumis aux autorisations et au cadre juridique', 'Commenter, confronter des hypothèses de travail'],
     iaFait: ['Proposer une pseudonymisation (noms, lieux, dates, tiers) que le professionnel relit et corrige', 'Signaler les éléments encore identifiants'],
     iaNeFaitJamais: ['Garantir une anonymisation', 'Envoyer un cas sans validation du professionnel', 'Lire ou résumer des échanges de supervision pour le participant'],
@@ -207,7 +207,7 @@ export const INTERDITS: { de: string; vers: string; raison: string }[] = [
 /** Agents : trois axes indépendants (Eunovia, 11/12). Les angles de lecture viennent de Core. */
 export const AXES_AGENTS = [
   { axe: 'Fonction', question: 'Que doit-il faire ?', exemples: 'Formateur, Accompagnateur, Auditeur épistémologique, Préparateur de dossier, Vigilance' },
-  { axe: 'Angle de lecture', question: 'Sous quel éclairage examine-t-il la situation ?', exemples: 'Dimensions définies par Core (liste à harmoniser : 7 dans la proposition, 13 en V0.5 § 5)' },
+  { axe: 'Angle de lecture', question: 'Sous quel éclairage examine-t-il la situation ?', exemples: 'Les treize dimensions de la V0.5 § 5, définies dans Core (Q-ECO-1 : avis d’Eunovia du 11/12, maintien des treize)' },
   { axe: 'Périmètre informationnel', question: 'À quelles données peut-il accéder ?', exemples: 'Celles de la composante où il agit et que les autorisations ouvrent ; corpus unifié du participant dans l’App (D26)' },
 ]
 
