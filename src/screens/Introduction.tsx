@@ -47,18 +47,34 @@ export function Parcours() {
   const c = carrefours.find((x) => x.id === choix)
   return (
     <>
-      <Section titre="Six phases, non linéaires" note="Modèle de parcours lu dans MAAT Core (CORE-004)">
+      <Section titre="Les six phases du parcours, non linéaires" note="Modèle de parcours lu dans MAAT Core (CORE-004)">
         <ol className="frise">
-          {phases.map((p) => {
-            const car = carrefours.find((x) => x.apres_phase === p.n)
-            return (
-              <li key={p.n}>
-                <div className="phase"><strong>Phase {p.n}</strong><span>{p.libelle}</span></div>
-                {car && <button className={`carrefour ${choix === car.id ? 'actif' : ''}`} onClick={() => setChoix(car.id)}>{car.id}</button>}
-              </li>
-            )
-          })}
+          {phases.map((p) => (
+            <li key={p.n}><div className="phase"><strong>Phase {p.n}</strong><span>{p.libelle}</span></div></li>
+          ))}
         </ol>
+        <p className="petit">Les phases ne sont pas une progression obligatoire : plusieurs objectifs peuvent avancer en même temps
+          (CORE-004, RP02 et RP03).</p>
+      </Section>
+      <Section titre="Carrefours cliniques C0 à C5 — à titre d'information" mode="simule"
+        note="Non interactifs dans le prototype : ils ne déclenchent rien et ne recueillent aucune information">
+        <p className="encadre petit"><Pastille mode="simule" /> Sur cette carte, les carrefours sont présentés pour information
+          seulement : ils ne déclenchent rien et ne recueillent aucune information, ni du participant ni du professionnel. Ils
+          ne concernent que la modalité Thérapeutique (accompagnée par un professionnel). Seul l'écran « Le carrefour C1 » en illustre la
+          préparation, sur un scénario préécrit.</p>
+        <div className="carrefours-info">
+          {carrefours.map((car) => (
+            <div key={car.id} className="carrefour-info">
+              <button className={`carrefour ${choix === car.id ? 'actif' : ''}`} onClick={() => setChoix(car.id)}
+                aria-label={`${car.id} — ${car.libelle} (information)`}>{car.id}</button>
+              <span className="petit">{car.id === 'C0' ? 'avant le parcours' : `après la phase ${car.apres_phase}`}</span>
+            </div>
+          ))}
+        </div>
+        <p className="petit"><strong>Point ouvert (Q-MET-15) :</strong> C0 se situe avant le parcours, en préalable aux
+          fonctionnalités cliniques, et ne concerne que la modalité Thérapeutique. CORE-004 le place dans la phase 1 (§ 11 :
+          « avant l'activation des fonctionnalités cliniques ») et l'annexe A avant l'Appropriation : sa place exacte reste à
+          préciser (CORE-006).</p>
         {c ? (
           <div className="encadre">
             <strong>{c.id} — {c.libelle}</strong>
@@ -74,7 +90,7 @@ export function Parcours() {
               </>
             ) : <p>{QUI_FRANCHIT}</p>}
           </div>
-        ) : <p className="petit">Touchez un carrefour (C0 à C5) pour le détail.</p>}
+        ) : <p className="petit">Touchez un carrefour (C0 à C5) pour lire sa description.</p>}
       </Section>
       <Section titre="Niveaux de validation">
         <table className="tableau">
