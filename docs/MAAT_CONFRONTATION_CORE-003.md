@@ -156,6 +156,6 @@ LearningObjective), Q-MET-13 (entité Divergence), Q-MET-14 (ClinicalRecommendat
 - **Clinique** : la psychologue fictive ne fait pas que valider. Dans son espace, elle demande des précisions,
   introduit un élément que l'IA n'a pas vu, conteste un rapprochement, réoriente le travail, évalue les risques et
   demande une réévaluation. Chaque action est attribuée et tracée, puis revient à Camille comme matière à examiner.
-  C'est la distinction que Joseph demande de présenter à Suzanne.
+  C'est la distinction que Joseph demande de présenter au professionnel chargé de l'examen clinique.
 
 Rien de cela n'a de valeur clinique : tout est fictif.

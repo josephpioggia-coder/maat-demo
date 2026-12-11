@@ -30,7 +30,7 @@ export const FICHES: Fiche[] = [
     id: 'core', nom: 'MAAT Core', genre: 'socle', statut: 'valide',
     noteStatut: 'Socle commun — V0.5 § 2 et § 11, D3, D24, D25',
     finalite: 'Définir la méthode : principes, catégories épistémologiques, niveaux N0–N5, dimensions, protocoles, consignes des agents, contenus de formation. Référentiel versionné, indépendant du code et des fournisseurs d’IA.',
-    pourQui: 'Auteurs de la méthode (Joseph, Eunovia), contribution clinique éventuelle (Suzanne) ; lu par toutes les autres composantes.',
+    pourQui: 'Auteurs de la méthode (Joseph, Eunovia), validation clinique par un professionnel compétent (à désigner) ; lu par toutes les autres composantes.',
     onYFait: ['Rédiger et versionner les documents CORE-001 à 011', 'Publier une version étiquetée après validation', 'Tracer quelle version de Core a servi à chaque production'],
     iaFait: ['Rien en production : Core est écrit et validé par des humains'],
     iaNeFaitJamais: ['Modifier Core', 'Publier une version'],
@@ -38,12 +38,12 @@ export const FICHES: Fiche[] = [
     gardeFous: ['Lecture seule pour l’App, Academy, Pro et les agents (D25)', 'Publication par version validée, empreinte de contrôle'],
     ecransDemo: ['core', 'moteur'],
     dependances: ["Aucune : socle de toutes les autres composantes"],
-    criteres: ["Chaque document validé par Joseph (S), Claude (I), Suzanne (C) pour sa partie clinique", "Manifeste de version contrôlé, empreintes vérifiées"],
+    criteres: ["Chaque document validé par Joseph (S), Claude (I), un professionnel compétent (C) pour sa partie clinique", "Manifeste de version contrôlé, empreintes vérifiées"],
   },
   {
     id: 'book', nom: 'MAAT Book', genre: 'composante', statut: 'valide',
     noteStatut: 'Composante autonome — V0.1 § 2, V0.5 § 2',
-    finalite: 'Exposer la méthode sous forme d’ouvrage de référence : fondements théoriques, méthodologie, limites.',
+    finalite: 'Manuel d’AutoAnalyse Thérapeutique : exposer la méthode sous forme d’ouvrage de référence : fondements théoriques, méthodologie, limites.',
     pourQui: 'Grand public, participants, professionnels, formateurs.',
     onYFait: ['Lire la méthode de façon suivie, hors de l’application', 'Citer une version précise de la méthode'],
     iaFait: ['Éventuellement aider à la rédaction, sous contrôle des auteurs'],
@@ -94,7 +94,7 @@ export const FICHES: Fiche[] = [
     gardeFous: ['Formation suivie = condition d’accès au rôle de référent (proposition)'],
     ecransDemo: ['contributions'],
     dependances: ["Academy (moteur pédagogique)", "Core (protocoles cliniques)"],
-    criteres: ["Contenus validés cliniquement (Suzanne ou professionnels qualifiés)", "Vérification du profil professionnel"],
+    criteres: ["Contenus validés cliniquement (professionnels qualifiés, à désigner)", "Vérification du profil professionnel"],
   },
   {
     id: 'pro', nom: 'MAAT Pro', genre: 'composante', statut: 'valide',
@@ -192,7 +192,7 @@ export const FLUX: Flux[] = [
   { id: 'E11', de: 'academy-pro', vers: 'pro', quoi: 'Attestation de formation', filtre: 'Condition d’accès au rôle de référent (proposition)', donneesPersonnelles: true, reference: 'Gouvernance clinique § 4' },
   { id: 'E12', de: 'app', vers: 'research', quoi: 'Évaluations et extractions', filtre: 'Consentement distinct ; pseudonymisation ou anonymisation ; environnement séparé', donneesPersonnelles: true, reference: 'F12' },
   { id: 'E13', de: 'clinical', vers: 'research', quoi: 'Extractions cliniques', filtre: 'Mêmes conditions + avis éthique ; à préciser avec un juriste', donneesPersonnelles: true, reference: 'F12' },
-  { id: 'E14', de: 'research', vers: 'core', quoi: 'Résultats agrégés, propositions de révision', filtre: 'Aucune donnée de cas ; révision validée par Joseph, Eunovia, Suzanne selon le domaine', donneesPersonnelles: false, reference: 'V0.5 § 8.12' },
+  { id: 'E14', de: 'research', vers: 'core', quoi: 'Résultats agrégés, propositions de révision', filtre: 'Aucune donnée de cas ; révision validée par Joseph, Eunovia et, pour la partie clinique, un professionnel compétent', donneesPersonnelles: false, reference: 'V0.5 § 8.12' },
 ]
 
 /** Circulations exclues par principe : elles ne doivent apparaître dans aucun flux. */
