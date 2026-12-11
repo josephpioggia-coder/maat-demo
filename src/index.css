@@ -192,3 +192,25 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   .bascule-vue { display: inline-flex; }
   .deux-vues[data-vue='participante'] > :nth-child(2), .deux-vues[data-vue='methode'] > :nth-child(1) { display: none; }
 }
+
+/* ——— Écosystème ——— */
+.schema-eco { display: flex; flex-direction: column; gap: 0.6rem; }
+.rangee-eco { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.bloc-eco { display: flex; flex-direction: column; gap: 0.35rem; background: #faf8f3; border: 2px solid var(--bord); border-radius: 8px; padding: 0.5rem; min-width: 0; }
+.bloc-eco.actif, .module-eco.actif { box-shadow: 0 0 0 3px #c9a64555; }
+.bloc-socle { background: #f4f1ea; text-align: center; }
+.nom-eco { background: none; border: none; font: inherit; font-weight: 700; cursor: pointer; padding: 0.2rem; color: inherit; text-align: center; overflow-wrap: anywhere; }
+.bloc-transversal { cursor: pointer; text-align: left; font-weight: 400; background: #eef5f5; }
+.module-eco { font: inherit; font-size: 0.85rem; background: #fff; border: 1.5px solid var(--bord); border-radius: 6px; padding: 0.25rem; cursor: pointer; overflow-wrap: anywhere; }
+.statut-bord-valide { border-color: #3f7d5a !important; }
+.statut-bord-propose { border-color: #c9a645 !important; border-style: dashed !important; }
+.statut-bord-non_valide { border-color: #b04a4a !important; border-style: dotted !important; }
+.legende-eco span { display: inline-block; border: 2px solid; border-radius: 4px; padding: 0 0.3rem; margin: 0.2rem 0.3rem 0 0; }
+.statut-eco { display: inline-block; font-size: 0.78rem; border-radius: 10px; padding: 0.05rem 0.5rem; }
+.statut-valide { background: #e3f1e8; color: #2d5e42; }
+.statut-propose { background: #fff3d6; color: #6b5310; }
+.statut-non_valide { background: #fbeeee; color: #8a2f2f; }
+@media (max-width: 760px) {
+  .rangee-eco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tableau-flux { table-layout: fixed; } .tableau-flux td, .tableau-flux th { overflow-wrap: anywhere; hyphens: auto; }

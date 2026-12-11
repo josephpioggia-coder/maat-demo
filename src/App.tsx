@@ -8,11 +8,13 @@ import { Carrefour, EspacePro, Pvt, Reevaluation, Supervision } from './screens/
 import { MesDonnees } from './screens/Donnees'
 import { Experimentation, Moteur } from './screens/Methode'
 import { Entretien } from './screens/Entretien'
+import { Ecosysteme } from './screens/Ecosysteme'
 
 interface Ecran { id: string; titre: string; groupe: string; mode?: Mode; rendu: (aller: (id: string) => void) => ReactNode }
 
 const ECRANS: Ecran[] = [
   { id: 'accueil', titre: 'Accueil', groupe: 'MAAT', rendu: (a) => <Accueil aller={a} /> },
+  { id: 'ecosysteme', titre: 'L’écosystème MAAT', groupe: 'MAAT', rendu: (a) => <Ecosysteme aller={a} /> },
   { id: 'moteur', titre: 'Le moteur méthodologique', groupe: 'MAAT', rendu: (a) => <Moteur aller={a} /> },
   { id: 'parcours', titre: 'Carte du parcours', groupe: 'MAAT', rendu: () => <Parcours /> },
   { id: 'agents', titre: 'Agents IA', groupe: 'MAAT', rendu: () => <Agents /> },
