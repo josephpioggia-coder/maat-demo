@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { core } from '../core'
 import { useEtat } from '../etat'
 import { Fictif, Niveau, Pastille, Section, TexteDocument } from '../ui/commun'
+import { QUI_FRANCHIT, TEXTES_CARREFOURS } from '../domain/carrefours'
 
 export function Accueil({ aller }: { aller: (id: string) => void }) {
   return (
@@ -61,9 +62,17 @@ export function Parcours() {
         {c ? (
           <div className="encadre">
             <strong>{c.id} — {c.libelle}</strong>
-            <p>Carrefour clinique : en modalité Thérapeutique, seul un professionnel qualifié peut le franchir. L'IA ne
-              franchit jamais automatiquement un carrefour clinique ; dans l'application cible, c'est imposé par les droits
-              en base, pas par une consigne donnée à l'IA.</p>
+            {TEXTES_CARREFOURS[c.id] ? (
+              <>
+                <p><strong>Finalité :</strong> {TEXTES_CARREFOURS[c.id].finalite}</p>
+                <p><strong>Qui peut le franchir :</strong> {QUI_FRANCHIT}</p>
+                <p><strong>Issues possibles :</strong></p>
+                <ul>{TEXTES_CARREFOURS[c.id].issues.map((i) => <li key={i}>{i}</li>)}</ul>
+                {TEXTES_CARREFOURS[c.id].remarque && <p>{TEXTES_CARREFOURS[c.id].remarque}</p>}
+                <p className="petit">Source : CORE-004 V0.2.0, {TEXTES_CARREFOURS[c.id].paragraphe} (proposé, non validé). Dans l'application
+                  cible, l'interdiction faite à l'IA est imposée par les droits en base, pas par une consigne donnée à l'IA.</p>
+              </>
+            ) : <p>{QUI_FRANCHIT}</p>}
           </div>
         ) : <p className="petit">Touchez un carrefour (C0 à C5) pour le détail.</p>}
       </Section>
