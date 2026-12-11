@@ -1,0 +1,80 @@
+# Corpus de démonstration — Camille, lot 0.1.0 (Joseph et Eunovia, 11/12/2026).
+# Données ENTIÈREMENT SYNTHÉTIQUES. Distinct du référentiel normatif Core (dossier core/) : rien ici ne modifie Core.
+# Texte source mot pour mot : CORPUS-CAMILLE-0.1.0.md (empreinte SHA-256). Les identifiants sont conservés tels quels.
+# Les champs ajoutés par Claude pour l'informatique (mois, nature, statut, elements) sont signalés « ajout_claude » ci-dessous.
+type: corpus_demo
+id: CORPUS-CAMILLE
+version: 0.1.0
+fictif: true
+source: CORPUS-CAMILLE-0.1.0.md
+ajout_claude:
+  mois: "Temporalité convertie en nombre (M-18 → -18) pour trier et tester ; la valeur reçue est conservée dans « temporalite »."
+  nature: "Chaque situation est un événement RAPPORTÉ dans le cas fictif, jamais un fait objectivement vérifié (§ 6)."
+  statut: "Les hypothèses restent « initiale » : aucune n'est retenue ni privilégiée (§ 4)."
+  elements: "Éléments favorables / défavorables / indéterminés : à constituer (§ 4) ; vides dans ce lot, rien n'a été inventé."
+
+profil:
+  prenom: Camille
+  age: 42
+  profession: architecte indépendante
+  situation_familiale: séparée, mère d'un adolescent
+  centres_interet: [photographie, musique, randonnée, littérature]
+  ressources: [curiosité intellectuelle, créativité, capacité d'analyse, sens de l'engagement]
+  difficultes_rapportees:
+    - sentiment d'asymétrie relationnelle
+    - exigences personnelles élevées
+    - difficulté à traduire certaines prises de conscience en changements comportementaux
+  avertissement: Ces caractéristiques ne constituent ni un diagnostic ni une évaluation clinique.
+
+evenements:
+  - { id: CAM-001, temporalite: M-18, mois: -18, nature: rapporte, situation: "Une collaboration artistique prend fin après plusieurs mois d'investissement commun.", objet: Engagement et réciprocité }
+  - { id: CAM-002, temporalite: M-15, mois: -15, nature: rapporte, situation: "Une amie annule plusieurs rencontres successives. Camille interprète ces annulations comme un désintérêt.", objet: Faits et interprétations }
+  - { id: CAM-003, temporalite: M-12, mois: -12, nature: rapporte, situation: "Camille refuse de présenter un projet professionnel qu'elle estime insuffisamment abouti, malgré des retours favorables.", objet: Excellence et perfectionnisme }
+  - { id: CAM-004, temporalite: M-10, mois: -10, nature: rapporte, situation: "Une randonnée collective lui permet de découvrir une forme de convivialité sans attentes particulières.", objet: Ressources relationnelles }
+  - { id: CAM-005, temporalite: M-8, mois: -8, nature: rapporte, situation: "Camille constate qu'elle comprend intellectuellement certaines de ses réactions sans parvenir à les modifier.", objet: Intégration émotionnelle }
+  - { id: CAM-006, temporalite: M-6, mois: -6, nature: rapporte, situation: "Elle entreprend un travail personnel d'écriture pour comparer plusieurs expériences relationnelles.", objet: Auto-observation longitudinale }
+  - { id: CAM-007, temporalite: M-5, mois: -5, nature: rapporte, situation: "Une photographie suscite chez elle une émotion inattendue qu'elle explore par différentes hypothèses.", objet: Médiation artistique }
+  - { id: CAM-008, temporalite: M-4, mois: -4, nature: rapporte, simule: true, situation: "Elle sollicite un accompagnement psychologique fictif.", objet: Transition P-A vers P-B }
+  - { id: CAM-009, temporalite: M-3, mois: -3, nature: rapporte, simule: true, situation: "Le professionnel conteste une hypothèse formulée par l'IA et propose une autre lecture.", objet: Indépendance clinique }
+  - { id: CAM-010, temporalite: M-2, mois: -2, nature: rapporte, situation: "Camille expérimente une communication plus explicite de ses attentes.", objet: Expérimentation et observation }
+  - { id: CAM-011, temporalite: M-1, mois: -1, nature: rapporte, situation: "Les résultats de cette expérimentation conduisent à nuancer plusieurs hypothèses antérieures.", objet: Révision des connaissances }
+  - { id: CAM-012, temporalite: M0, mois: 0, nature: rapporte, situation: "Camille réalise un bilan de ses acquis et envisage une poursuite autonome.", objet: Autonomisation et clôture }
+
+dossiers:
+  - { id: DT01, libelle: Relations et réciprocité }
+  - { id: DT02, libelle: Excellence et reconnaissance }
+  - { id: DT03, libelle: Compréhension et intégration émotionnelle }
+  - { id: DT04, libelle: Créativité et expression personnelle }
+  - { id: DT05, libelle: Valeurs et décisions }
+  - { id: DT06, libelle: Acquisition des compétences d'auto-analyse }
+  - { id: DT07, libelle: Accompagnement thérapeutique fictif, simule: true }
+  - { id: DT08, libelle: Construction du manuel personnel }
+
+hypotheses:
+  objet: Concernant les difficultés relationnelles de Camille
+  regle: Aucune hypothèse ne bénéficie initialement d'un statut privilégié.
+  liste:
+    - { id: H01, texte: asymétrie effective des investissements, statut: initiale, elements: { favorables: [], defavorables: [], indetermines: [] } }
+    - { id: H02, texte: attentes insuffisamment explicitées, statut: initiale, elements: { favorables: [], defavorables: [], indetermines: [] } }
+    - { id: H03, texte: différences dans les formes de réciprocité, statut: initiale, elements: { favorables: [], defavorables: [], indetermines: [] } }
+    - { id: H04, texte: influence des expériences antérieures sur les interprétations présentes, statut: initiale, elements: { favorables: [], defavorables: [], indetermines: [] } }
+    - { id: H05, texte: variations contextuelles de la disponibilité des autres, statut: initiale, elements: { favorables: [], defavorables: [], indetermines: [] } }
+    - { id: H06, texte: incompatibilité partielle des valeurs relationnelles, statut: initiale, elements: { favorables: [], defavorables: [], indetermines: [] } }
+
+# § 5 — à illustrer PROGRESSIVEMENT ; « couvert_par » reste vide tant qu'aucun lot ne l'illustre (rien d'inventé).
+exigences:
+  - { id: EXD-01, texte: Les opérations M01–M08., codes: [M01, M02, M03, M04, M05, M06, M07, M08], couvert_par: [] }
+  - { id: EXD-02, texte: Les phases P01–P06., codes: [P01, P02, P03, P04, P05, P06], couvert_par: [] }
+  - { id: EXD-03, texte: Les carrefours formatifs F01–F05., codes: [F01, F02, F03, F04, F05], couvert_par: [] }
+  - { id: EXD-04, texte: Les carrefours cliniques C0–C5., codes: [C0, C1, C2, C3, C4, C5], couvert_par: [] }
+  - { id: EXD-05, texte: Les niveaux épistémologiques N0–N5., codes: [N0, N1, N2, N3, N4, N5], couvert_par: [] }
+  - { id: EXD-06, texte: La mobilisation des différentes dimensions d'analyse., couvert_par: [] }
+  - { id: EXD-07, texte: La confrontation des hypothèses., couvert_par: [] }
+  - { id: EXD-08, texte: La coexistence de plusieurs dossiers actifs., couvert_par: [] }
+  - { id: EXD-09, texte: La contestation professionnelle d'une production de l'IA., couvert_par: [] }
+  - { id: EXD-10, texte: La réévaluation d'un avis thérapeutique., couvert_par: [] }
+  - { id: EXD-11, texte: Les transitions entre autonomie et accompagnement., couvert_par: [] }
+  - { id: EXD-12, texte: La construction progressive du manuel personnel., couvert_par: [] }
+  - { id: EXD-13, texte: La vigilance et les limites d'intervention., couvert_par: [] }
+  - { id: EXD-14, texte: Le respect des autorisations de partage., couvert_par: [] }
+regle_simulation: Toutes les interventions cliniques sont simulées et explicitement identifiées comme telles.

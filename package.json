@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "core": "node scripts/construire-core.mjs",
+    "corpus": "node scripts/controler-corpus.mjs",
     "predev": "npm run core",
     "dev": "vite",
     "prebuild": "npm run core",
