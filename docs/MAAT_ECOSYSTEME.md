@@ -1,12 +1,16 @@
 # MAAT — L'écosystème : composantes, modules et circulation
 
-Version 0.2.1 · 11/12/2026 (intègre les deux réponses d'Eunovia du 11/12) · Rédaction : Claude · **Proposition d'organisation, non validée.**
+Version 0.2.2 · 11/12/2026 (intègre les deux réponses d'Eunovia du 11/12 ; aucune participation de professionnel nommé présupposée) · Rédaction : Claude · **Proposition d'organisation, non validée.**
 Sources : V0.5 § 2, § 8.9–8.12, § 9 ; addendum V0.4 (consolidé dans la V0.5) ; registre des décisions D1–D34 ;
 maat/privacy/ (zones Z1–Z9, flux F1–F17) ; proposition d'organisation d'Eunovia du 11/12/2026 ; description des
 composantes par Joseph du 11/12/2026. Ce document **ne modifie pas** la V0.5 : il en propose une révision du § 2,
 à valider (§ 6).
 
 ## 1. Ce que ce document règle
+
+Terminologie retenue (Joseph, 11/12) : **MAAT** = Méthode d'AutoAnalyse Thérapeutique ; **MAAT Book** = Manuel
+d'AutoAnalyse Thérapeutique. Les besoins de validation clinique sont identifiés indépendamment des professionnels
+qui y contribueront ; aucune participation nominative n'est présupposée.
 
 MAAT est un **écosystème** et non une application unique : MAAT App n'en est qu'une partie. Ce document donne,
 pour chaque composante et chaque module, la même grille (finalité, pour qui, ce qu'on y fait, rôle de l'IA, données,
@@ -69,7 +73,7 @@ Grille commune à dix rubriques (élargie le 11/12 à la demande d'Eunovia) : po
 
 - **Position** : Position validée — Socle commun — V0.5 § 2 et § 11, D3, D24, D25
 - **Finalité** : Définir la méthode : principes, catégories épistémologiques, niveaux N0–N5, dimensions, protocoles, consignes des agents, contenus de formation. Référentiel versionné, indépendant du code et des fournisseurs d’IA.
-- **Pour qui** : Auteurs de la méthode (Joseph, Eunovia), contribution clinique éventuelle (Suzanne) ; lu par toutes les autres composantes.
+- **Pour qui** : Auteurs de la méthode (Joseph, Eunovia), contribution clinique de professionnels qualifiés, à désigner ; lu par toutes les autres composantes.
 - **Ce qu'on y fait** :
   - Rédiger et versionner les documents CORE-001 à 011
   - Publier une version étiquetée après validation
@@ -87,11 +91,11 @@ Grille commune à dix rubriques (élargie le 11/12 à la demande d'Eunovia) : po
   - Aucune : socle de toutes les autres composantes
 - **Circulations interdites** : aucune propre (voir § 5)
 - **Critères avant mise en service réelle** :
-  - Chaque document validé par Joseph (S), Claude (I), Suzanne (C) pour sa partie clinique
+  - Chaque document validé par Joseph (S), Claude (I), validation clinique (C) pour sa partie clinique, par des professionnels qualifiés à désigner
   - Manifeste de version contrôlé, empreintes vérifiées
 - **Liens** : E1, E2, E3, E4, E14 (§ 4)
 
-### MAAT Book
+### MAAT Book — Manuel d'AutoAnalyse Thérapeutique
 
 - **Position** : Position validée — Composante autonome — V0.1 § 2, V0.5 § 2
 - **Finalité** : Exposer la méthode sous forme d’ouvrage de référence : fondements théoriques, méthodologie, limites.
@@ -197,7 +201,7 @@ Grille commune à dix rubriques (élargie le 11/12 à la demande d'Eunovia) : po
   - Core (protocoles cliniques)
 - **Circulations interdites** : aucune propre (voir § 5)
 - **Critères avant mise en service réelle** :
-  - Contenus validés cliniquement (Suzanne ou professionnels qualifiés)
+  - Contenus validés cliniquement (professionnels qualifiés, à désigner)
   - Vérification du profil professionnel
 - **Liens** : E11 (§ 4)
 
@@ -374,7 +378,7 @@ maat/privacy/MAAT_DATA_FLOW_MAP.md, les zones Z à MAAT_GDPR_COMPLIANCE.md § 2.
 | E11 | Academy Pro → MAAT Pro | Attestation de formation | Condition d’accès au rôle de référent (proposition) | Oui | Gouvernance clinique § 4 |
 | E12 | MAAT App → MAAT Research | Évaluations et extractions | Consentement distinct ; pseudonymisation ou anonymisation ; environnement séparé | Oui | F12 |
 | E13 | Clinical → MAAT Research | Extractions cliniques | Mêmes conditions + avis éthique ; à préciser avec un juriste | Oui | F12 |
-| E14 | MAAT Research → MAAT Core | Résultats agrégés, propositions de révision | Aucune donnée de cas ; révision validée par Joseph, Eunovia, Suzanne selon le domaine | Non | V0.5 § 8.12 |
+| E14 | MAAT Research → MAAT Core | Résultats agrégés, propositions de révision | Aucune donnée de cas ; révision validée par Joseph, Eunovia et, pour la partie clinique, des professionnels qualifiés | Non | V0.5 § 8.12 |
 
 ## 5. Ce qui ne circule jamais
 
@@ -399,14 +403,14 @@ ne sort de la supervision, tout flux vers la recherche exige un consentement dis
 | I6 | Core décrit comme ce qui « permet de distinguer les faits, les émotions… » | V0.5 § 11, D3, D25 : Core = référentiel en lecture seule | Core **définit** la méthode ; l'App la **met en pratique**. |
 | I7 | Academy élargie aux « approches psychologiques et thérapeutiques » | V0.5 § 8.9 : formation à la méthode ; D1 : aucune efficacité revendiquée | Élargissement possible, à valider ; présenter les approches avec leurs sources, sans recommander une thérapie à une personne (Q-ECO-2). |
 | I8 | Liste de cinq composantes (Core, Academy, Agents, Clinical, Supervision) | V0.5 § 2 : neuf entrées ; omet App, Book, Pro, Research | Corrigé par la proposition d'Eunovia et ce document. |
-| I9 | Supervision : « consentement des personnes accompagnées » | Consentement C4 « à définir [CLINIQUE] » ; gouvernance des données cliniques § 5 : « information du participant » | Information ou consentement : à trancher avec Suzanne et un juriste (base du secret partagé en droit belge). |
+| I9 | Supervision : « consentement des personnes accompagnées » | Consentement C4 « à définir [CLINIQUE] » ; gouvernance des données cliniques § 5 : « information du participant » | Information ou consentement : à trancher après examen clinique (professionnels qualifiés) et juridique (base du secret partagé en droit belge). |
 | I10 | « Cloisonnement des agents » (Eunovia) | D26 : agents d'un même participant non cloisonnés | Cloisonnement entre composantes seulement (fiche Agents) |
 
 Décisions proposées, numérotées à la suite du registre (dernière inscrite : D34) ; non inscrites tant que Joseph ne les a pas validées explicitement (la réponse d'Eunovia du 11/12 les préconise, ce n'est pas encore une validation) :
 
-- **D35** — Academy Pro = module d'Academy, réservé aux professionnels vérifiés. *Validation : Joseph (S), Claude (I), Suzanne (C).*
-- **D36** — Supervision = module de Pro ; zone Z7 et rôle de superviseur distincts maintenus ; intervision entre pairs à préciser. *S, I, C.*
-- **D37** — Clinical = module de Pro, seul lieu des carrefours cliniques et des avis N4–N5 (prolonge D8). *S, I, C.*
+- **D35** — Academy Pro = module d'Academy, réservé aux professionnels vérifiés. *Validation : Joseph (S), Claude (I), validation clinique (C).*
+- **D36** — Supervision = module de Pro ; zone Z7 et rôle de superviseur distincts maintenus ; intervision entre pairs à préciser. *S, I, C (validation clinique par des professionnels qualifiés, à désigner).*
+- **D37** — Clinical = module de Pro, seul lieu des carrefours cliniques et des avis N4–N5 (prolonge D8). *S, I, C (validation clinique par des professionnels qualifiés, à désigner).*
 - **D38** — Agents = fonction transversale : registre commun, accès aux données cloisonné par composante (prolonge D12, D26, D31). *S, I.*
 - **D39** — Révision du § 2 de la V0.5 selon ce document (cinq composantes autonomes + socle + modules + transversal). *S, I.*
 
@@ -417,28 +421,13 @@ de sept retirée) ; Q-ECO-2 — élargissement d'Academy aux approches psycholog
 leur niveau de validation scientifique et leurs limites ; Q-ECO-3 — supervision **et** intervision, modalités distinguées ;
 Q-ECO-4 — décision après examen clinique, déontologique et juridique. Interprétation de D26 confirmée (corpus unifié dans
 l'App, pas de cloisonnement entre les agents du participant, séparation stricte des zones entre composantes). Ces avis
-relèvent de la conception ; les validations de Joseph (S), et de Suzanne (C) pour Q-ECO-3 et Q-ECO-4, restent requises.
+relèvent de la conception ; les validations de Joseph (S), et la validation clinique (C) pour Q-ECO-3 et Q-ECO-4, restent requises.
 
 Questions ouvertes (état initial) : **Q-ECO-1** liste des angles de lecture (7 ou 13 dimensions) ; **Q-ECO-2** périmètre d'Academy (méthode seule ou
 panorama des approches) ; **Q-ECO-3** supervision seule ou aussi intervision ; **Q-ECO-4** information ou consentement du
 participant pour la supervision (I9).
 
-## 7. Formulation proposée pour le courrier à Suzanne
-
-Eunovia a proposé le 11/12 un texte complet (« Du manuel à l'écosystème MAAT ») qui remplace ce paragraphe ; celui-ci reste comme vérification : le texte final doit dire « pseudonymisées puis relues », jamais « anonymisées ».
-
-> MAAT est un écosystème organisé autour d'un référentiel commun, **MAAT Core**, qui définit la méthode. Cinq
-> composantes en découlent : **MAAT Book** (l'ouvrage de référence), **MAAT App** (l'application d'auto-analyse où
-> chacun construit son manuel de fonctionnement), **MAAT Academy** (la formation, avec un module **Academy Pro** pour
-> les professionnels), **MAAT Pro** (l'environnement des professionnels) et **MAAT Research** (l'évaluation de la
-> méthode). MAAT Pro comprend deux modules : **Clinical**, qui articule l'auto-analyse et l'accompagnement individuel
-> (préparation des séances, carrefours cliniques, avis thérapeutiques que seul le professionnel formule), et
-> **Supervision**, où les professionnels confrontent leurs observations sur des cas pseudonymisés automatiquement,
-> puis relus et validés par eux avant tout partage. Des **assistants IA spécialisés** (MAAT Agents) servent ces
-> composantes ; ils ne posent aucun diagnostic, ne formulent aucun avis thérapeutique et n'accèdent qu'aux données
-> que chaque composante leur ouvre. Cette organisation est une proposition, que nous souhaiterions discuter avec vous.
-
-## 8. Dans la démonstration
+## 7. Dans la démonstration
 
 Écran 2 « L'écosystème MAAT » du dépôt maat-demo : schéma cliquable (bordure pleine = position validée, tiretée =
 proposée, pointillée = absente de la proposition), fiche de chaque bloc, tableau des circulations, interdictions,

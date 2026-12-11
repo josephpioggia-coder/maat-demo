@@ -214,3 +214,10 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   .rangee-eco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .tableau-flux { table-layout: fixed; } .tableau-flux td, .tableau-flux th { overflow-wrap: anywhere; hyphens: auto; }
+
+/* Parcours de présentation guidé */
+.guide-lancer { display: block; width: 100%; margin: 0.2rem 0 0.6rem; padding: 0.5rem 0.6rem; border: 1px solid var(--or); background: #fbf4e4; color: var(--encre); border-radius: 8px; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.guide-lancer.actif { background: var(--or); color: #fff; }
+.guide { border: 1px solid var(--or); border-left: 5px solid var(--or); background: #fffaf0; border-radius: 8px; padding: 0.6rem 0.9rem; margin: 0 0 1rem; }
+.guide-tete { margin: 0 0 0.3rem; font-size: 0.9rem; color: var(--doux); }
+.guide ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }

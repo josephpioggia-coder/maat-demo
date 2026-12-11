@@ -8,6 +8,7 @@ import { Carrefour, EspacePro, Pvt, Reevaluation, Supervision } from './screens/
 import { MesDonnees } from './screens/Donnees'
 import { Experimentation, Moteur } from './screens/Methode'
 import { Entretien } from './screens/Entretien'
+import { PRESENTATION } from './presentation'
 import { Ecosysteme } from './screens/Ecosysteme'
 
 interface Ecran { id: string; titre: string; groupe: string; mode?: Mode; rendu: (aller: (id: string) => void) => ReactNode }
@@ -26,15 +27,15 @@ const ECRANS: Ecran[] = [
   { id: 'regards', titre: 'Regards croisés', groupe: 'Participante', mode: 'simule', rendu: () => <Regards /> },
   { id: 'synthese', titre: 'Synthèse et hypothèses', groupe: 'Participante', mode: 'mixte', rendu: () => <Synthese /> },
   { id: 'c1', titre: 'Carrefour C1', groupe: 'Participante', mode: 'mixte', rendu: () => <Carrefour /> },
+  { id: 'experimentation', titre: 'Expérimentation (M07–M08)', groupe: 'Participante', mode: 'operationnel', rendu: () => <Experimentation /> },
+  { id: 'manuel', titre: 'Manuel personnel', groupe: 'Participante', mode: 'mixte', rendu: () => <Manuel /> },
   { id: 'donnees', titre: 'Mes données et mes partages', groupe: 'Participante', mode: 'operationnel', rendu: () => <MesDonnees /> },
   { id: 'pro', titre: 'Espace de la psychologue', groupe: 'Professionnels', mode: 'mixte', rendu: () => <EspacePro /> },
   { id: 'pvt', titre: 'Validation (PVT)', groupe: 'Professionnels', mode: 'mixte', rendu: () => <Pvt /> },
-  { id: 'experimentation', titre: 'Expérimentation (M07–M08)', groupe: 'Participante', mode: 'operationnel', rendu: () => <Experimentation /> },
-  { id: 'manuel', titre: 'Manuel personnel', groupe: 'Participante', mode: 'mixte', rendu: () => <Manuel /> },
   { id: 'reevaluation', titre: 'Réévaluation', groupe: 'Professionnels', mode: 'simule', rendu: () => <Reevaluation /> },
   { id: 'supervision', titre: 'Supervision', groupe: 'Professionnels', mode: 'simule', rendu: () => <Supervision /> },
-  { id: 'contributions', titre: 'Contributions cliniques possibles', groupe: 'MAAT', rendu: () => <Contributions /> },
-  { id: 'core', titre: 'MAAT Core', groupe: 'MAAT', mode: 'operationnel', rendu: () => <CoreVue /> },
+  { id: 'contributions', titre: 'Contributions cliniques possibles', groupe: 'Référentiel', rendu: () => <Contributions /> },
+  { id: 'core', titre: 'MAAT Core', groupe: 'Référentiel', mode: 'operationnel', rendu: () => <CoreVue /> },
 ]
 
 const lireHash = () => {
@@ -46,6 +47,9 @@ function Coquille() {
   const [id, setId] = useState(lireHash)
   const [menu, setMenu] = useState(false)
   const { reinitialiser } = useEtat()
+  const [guide, setGuide] = useState(() => localStorage.getItem('maat-demo-guide') === '1')
+  useEffect(() => { localStorage.setItem('maat-demo-guide', guide ? '1' : '0') }, [guide])
+  const [notes, setNotes] = useState(true)
   useEffect(() => {
     const f = () => setId(lireHash())
     addEventListener('hashchange', f)
@@ -54,6 +58,9 @@ function Coquille() {
   const aller = (x: string) => { location.hash = x; setMenu(false); scrollTo(0, 0) }
   const i = ECRANS.findIndex((e) => e.id === id)
   const e = ECRANS[i]
+  const g = guide ? PRESENTATION.findIndex((x) => x.ecran === id) : -1
+  const etape = g >= 0 ? PRESENTATION[g] : null
+  const titreDe = (x: string) => ECRANS.find((y) => y.id === x)?.titre ?? x
   return (
     <>
       <div className="bandeau" role="note"><span className="long">DÉMONSTRATION — personnage, contenus et validations cliniques fictifs. Aucune donnée réelle.
@@ -66,6 +73,8 @@ function Coquille() {
       <div className="corps">
         <nav className={`nav ${menu ? 'ouvert' : ''}`} aria-label="Écrans">
           <button className="fermer-nav" onClick={() => setMenu(false)} aria-label="Fermer le menu">✕</button>
+          <button className={`guide-lancer ${guide ? 'actif' : ''}`} onClick={() => { if (guide) setGuide(false); else { setGuide(true); aller(PRESENTATION[0].ecran) } }}>
+            {guide ? '■ Quitter le parcours de présentation' : `▶ Parcours de présentation (${PRESENTATION.length} étapes)`}</button>
           {ECRANS.map((x, n) => (
             <div key={x.id}>
               {(n === 0 || ECRANS[n - 1].groupe !== x.groupe) && <p className="groupe">{x.groupe}</p>}
@@ -79,11 +88,30 @@ function Coquille() {
         </nav>
         <main className="contenu">
           <div className="titre-ecran"><h2>{e.titre}</h2>{e.mode && <Pastille mode={e.mode} />}</div>
+          {guide && (etape ? (
+            <aside className="guide" aria-label="Parcours de présentation">
+              <p className="guide-tete">Présentation · étape {g + 1} sur {PRESENTATION.length} — <strong>{etape.titre}</strong>{' '}
+                <button className="lien" onClick={() => setNotes(!notes)}>{notes ? 'masquer les notes' : 'afficher les notes'}</button></p>
+              {notes && <>
+                <p><strong>Montrer :</strong> {etape.montrer}</p>
+                <ul>{etape.dire.map((x) => <li key={x}>{x}</li>)}</ul>
+              </>}
+            </aside>
+          ) : <aside className="guide"><p className="guide-tete">Cet écran ne fait pas partie du parcours de présentation.{' '}
+              <button className="lien" onClick={() => aller(PRESENTATION[0].ecran)}>Reprendre au début</button></p></aside>)}
           {e.rendu(aller)}
+          {etape ? (
+          <div className="suite">
+            {g > 0 ? <button className="bouton secondaire" onClick={() => aller(PRESENTATION[g - 1].ecran)}>← {titreDe(PRESENTATION[g - 1].ecran)}</button> : <span />}
+            {g < PRESENTATION.length - 1 ? <button className="bouton" onClick={() => aller(PRESENTATION[g + 1].ecran)}>Étape {g + 2} : {titreDe(PRESENTATION[g + 1].ecran)} →</button>
+              : <button className="bouton" onClick={() => setGuide(false)}>Fin du parcours</button>}
+          </div>
+          ) : (
           <div className="suite">
             {i > 0 ? <button className="bouton secondaire" onClick={() => aller(ECRANS[i - 1].id)}>← {ECRANS[i - 1].titre}</button> : <span />}
             {i < ECRANS.length - 1 && <button className="bouton" onClick={() => aller(ECRANS[i + 1].id)}>{ECRANS[i + 1].titre} →</button>}
           </div>
+          )}
         </main>
       </div>
     </>
