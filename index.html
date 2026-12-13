@@ -116,6 +116,38 @@
     .marque span { display: none; }
     .bulle { max-width: 96%; }
   }
+
+  .marque { align-items: center; }
+  .marque img { width: 40px; height: 40px; flex: none; }
+  .carte-maat { background: #fff; border: 1px solid var(--bord); border-radius: 18px; padding: 1.2rem 1.1rem;
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; margin: 0.8rem 0 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .carte-maat img { width: 96px; height: 96px; }
+  .carte-maat h2 { margin: 0; color: #2f5d62; font-weight: 700; letter-spacing: 0.18em; font-size: 1.3rem; }
+  .carte-maat .sous { margin: -0.3rem 0 0; color: #b8892e; font-size: 0.88rem; font-weight: 600; }
+  .carte-maat p { margin: 0; color: var(--doux); font-size: 0.93rem; }
+  .carte-maat .mini { font-size: 0.75rem; }
+  .btn-maat { display: block; width: 100%; padding: 0.75rem 1rem; border-radius: 12px; font-weight: 700; text-decoration: none;
+    min-height: 44px; }
+  .btn-maat.contour { border: 2px solid #2f5d62; color: #2f5d62; background: #fff; border-radius: 999px; }
+  .btn-maat.plein { background: #2f5d62; color: #fff; border: 2px solid #2f5d62; }
+  .btn-maat.plein:hover { background: #244a4e; }
+  .btn-maat:focus-visible { outline: 3px solid #b8892e; outline-offset: 2px; }
+  @media (max-width: 899px) {
+    .carte-maat { display: grid; grid-template-columns: 64px minmax(0, 1fr); text-align: left; gap: 0.2rem 0.8rem; padding: 0.9rem; }
+    .carte-maat img { width: 64px; height: 64px; grid-row: 1 / span 2; }
+    .carte-maat h2 { font-size: 1.1rem; align-self: end; }
+    .carte-maat .sous { margin: 0; align-self: start; }
+    .carte-maat p:not(.sous), .carte-maat .btn-maat { grid-column: 1 / -1; }
+    .carte-maat > p:not(.sous):not(.mini) { margin-top: 0.4rem; }
+    .carte-maat .btn-maat { text-align: center; padding: 0.6rem 0.8rem; }
+  }
+  @media (min-width: 900px) {
+    main:has(#accueil.actif), body:has(#accueil.actif) header.haut { max-width: 1080px; }
+    #accueil.actif { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 2rem; align-items: start; }
+    #accueil .carte-maat { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; margin-top: 1.4rem; }
+    #accueil .accueil-q { grid-column: 1; grid-row: 1; }
+  }
 </style>
 </head>
 <body>
@@ -136,7 +168,7 @@
 </div>
 
 <header class="haut">
-  <div class="marque"><b>MAAT</b><span>Mieux se comprendre pour mieux avancer</span></div>
+  <div class="marque"><img src="/maat-icone.svg" alt="" width="40" height="40"><b>MAAT</b><span>Mieux se comprendre pour mieux avancer</span></div>
   <button class="aide-urgente" data-aller="urgence">Besoin d'aide maintenant ?</button>
 </header>
 
@@ -144,6 +176,17 @@
 
 <!-- ============ 1. ACCUEIL ============ -->
 <section class="ecran actif" id="accueil" aria-labelledby="t-accueil">
+  <aside class="carte-maat" aria-label="Découvrir l'application MAAT">
+    <img src="/maat-icone.svg" alt="Logo MAAT" width="96" height="96">
+    <h2>MAAT</h2>
+    <p class="sous">Méthode d'AutoAnalyse Thérapeutique</p>
+    <p>Mieux se comprendre, pas à pas : un journal personnel, des hypothèses à confronter, un manuel de soi qui
+      se construit au fil du temps, et un professionnel si vous le souhaitez.</p>
+    <a class="btn-maat contour" href="/presentation/#ecosysteme">Voir les fonctionnalités</a>
+    <a class="btn-maat plein" href="/presentation/#accueil">Ouvrir MAAT →</a>
+    <p class="mini">Démonstration · personnage et données fictifs</p>
+  </aside>
+  <div class="accueil-q">
   <p class="devise">Mieux se comprendre pour mieux avancer.</p>
   <h1 id="t-accueil">Qu'est-ce qui vous amène ici aujourd'hui ?</h1>
   <p class="chapeau">Choisissez ce qui correspond le mieux à votre situation, une ou plusieurs réponses.
@@ -189,6 +232,7 @@
   </nav>
   <p class="sans" style="text-align:center;font-size:.78rem;color:var(--doux);margin:0">
     <a href="/presentation/" style="color:var(--doux)">Espace de présentation de l'architecture MAAT</a></p>
+  </div>
 </section>
 
 <!-- ============ 2. ORIENTATION ============ -->
