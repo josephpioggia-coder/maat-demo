@@ -335,45 +335,55 @@
 </section>
 
 <!-- ============ 3. ENTRETIEN ============ -->
+<!-- Prototype d'agent d'accueil (13/12/2026) : moteur déterministe, formulations par gabarits, AUCUNE IA (Simulé).
+     Code : src/accueil/ (moteur.ts, formulateur.ts, synthese.ts, page.ts) ; tests : tests/accueil-agent.test.ts. -->
 <section class="ecran" id="entretien" aria-labelledby="t-entretien">
   <div class="bandeau-entretien">
     <span>Entretien d'accueil · ce n'est ni une séance d'auto-analyse ni une évaluation</span>
-    <span><a href="#" data-aller="recap">Arrêter et voir le résumé</a></span>
+    <span><a href="#" id="lienArreter">Arrêter et voir le résumé</a></span>
   </div>
   <h2 id="t-entretien">Parlons de ce qui vous amène</h2>
-  <p class="pourquoi">L'agent d'accueil pose une question à la fois. Vous pouvez répondre à l'oral ou par écrit, dire « je ne veux pas en parler »,
-    ou faire une pause. Dialogue d'exemple, entièrement fictif.</p>
+  <p class="pourquoi">L'agent d'accueil pose une question à la fois. Vous pouvez répondre comme vous le voulez, dire « je ne veux pas en parler »,
+    faire une pause ou arrêter à tout moment.</p>
+  <p class="note"><b>Prototype simulé.</b> Aucune intelligence artificielle n'est appelée : l'agent suit un canevas et des phrases préparées
+    à l'avance. Utilisez des situations <b>fictives</b>. Les formulations n'ont pas encore été validées cliniquement, et le repérage des
+    situations d'urgence n'est qu'un essai, pas un protocole.</p>
 
-  <div class="fil" aria-live="polite">
-    <div class="bulle agent"><span class="qui">Agent d'accueil</span>Bonjour. Vous avez indiqué vouloir comprendre ce qui se passe dans vos relations,
-      et sortir de situations qui se répètent. Qu'est-ce qui vous a décidé à venir aujourd'hui plutôt qu'un autre jour ?</div>
-    <div class="bulle personne vocal"><span class="qui">Vous</span>C'est encore arrivé avec un collègue la semaine passée. Je me retrouve toujours
-      à tout accepter et après je m'en veux.</div>
-    <div class="bulle agent"><span class="qui">Agent d'accueil</span>Vous dites que cela se répète. Si ça changeait, qu'aimeriez-vous que ce soit différent ?</div>
-    <div class="bulle personne"><span class="qui">Vous</span>Pouvoir dire non sans me sentir coupable. Et comprendre pourquoi je fais ça.</div>
-    <div class="bulle agent"><span class="qui">Agent d'accueil</span>Merci. Une dernière chose, si vous le voulez bien : préférez-vous avancer par vous-même,
-      ou aimeriez-vous qu'un professionnel puisse vous accompagner ? Vous pouvez aussi ne pas encore le savoir.</div>
+  <div class="fil" id="filEntretien" aria-live="polite"></div>
+
+  <div class="carte" id="aideVigilance" hidden style="border-color:var(--urgence);background:var(--urgence-clair)">
+    <h3>L'entretien est suspendu</h3>
+    <p>MAAT n'est pas un service d'urgence. Si vous êtes en danger, ou si quelqu'un l'est, appelez le <b>112</b>.
+      D'autres personnes peuvent vous répondre tout de suite.</p>
+    <div class="rangee"><button class="btn plein" data-aller="urgence">Voir les numéros d'aide</button>
+      <button class="btn" data-aller="accueil">Revenir à l'accueil</button></div>
   </div>
 
-  <div class="saisie">
-    <textarea aria-label="Votre réponse" placeholder="Écrire ici…"></textarea>
-    <button class="btn voix" aria-label="Répondre à voix haute">🎙️</button>
-  </div>
+  <form class="saisie" id="formEntretien">
+    <textarea id="reponseEntretien" aria-label="Votre réponse" placeholder="Écrire ici…"></textarea>
+    <button class="btn voix" type="button" id="micEntretien" aria-label="Répondre à voix haute">🎙️</button>
+    <button class="btn plein" type="submit" id="envoyerEntretien">Envoyer</button>
+  </form>
+  <p class="note" id="noteOral" hidden><b>L'oral n'est pas encore branché dans ce prototype.</b> Écrivez votre réponse : la voix viendra
+    ensuite, avec le même agent (la transcription sera affichée et corrigeable, l'audio non conservé).</p>
   <div class="rangee">
-    <button class="btn" type="button">Je préfère ne pas répondre</button>
-    <button class="btn" type="button">Faire une pause</button>
-    <button class="btn plein" data-aller="recap">Terminer et voir le résumé</button>
+    <button class="btn" type="button" id="btnNePas">Je préfère ne pas répondre</button>
+    <button class="btn" type="button" id="btnPause">Faire une pause</button>
+    <button class="btn" type="button" id="btnRecommencer">Recommencer</button>
+    <button class="btn plein" type="button" id="btnTerminer">Terminer et voir le résumé</button>
   </div>
-  <p class="note"><b>En maquette, rien n'est capté.</b> Dans le produit : la voix est transcrite en texte que vous pouvez relire et corriger ;
-    l'enregistrement audio n'est pas conservé ; aucune émotion n'est déduite de votre voix.</p>
+  <p class="note"><b>Rien n'est conservé pendant l'entretien.</b> À la fin, vous choisissez de garder le résumé ou de ne rien garder.
+    Dans le produit : la voix est transcrite en texte que vous pouvez relire et corriger ; l'enregistrement audio n'est pas conservé ;
+    aucune émotion n'est déduite de votre voix.</p>
 </section>
 
 <!-- ============ 4. RÉCAPITULATIF ============ -->
 <section class="ecran" id="recap" aria-labelledby="t-recap">
   <h1 id="t-recap">Ce que j'ai compris de votre venue</h1>
   <p class="chapeau">Vérifiez, corrigez ou supprimez. Rien n'est gardé sans votre accord.</p>
+  <p class="note" id="recapExemple"><b>Exemple fictif.</b> Après un entretien d'accueil, ce résumé est construit à partir de vos réponses.</p>
 
-  <dl class="recap carte">
+  <dl class="recap carte" id="recapListe">
     <dt>Pourquoi vous venez aujourd'hui <span class="modif">· <a href="#">corriger</a></span></dt>
     <dd>« C'est encore arrivé avec un collègue la semaine passée. »</dd>
     <dt>Ce que vous vivez actuellement <span class="modif">· <a href="#">corriger</a></span></dt>
@@ -389,7 +399,13 @@
   </dl>
   <p class="pourquoi sans" style="font-size:.82rem">Les phrases entre guillemets sont vos mots. Les autres sont des reformulations de l'agent : à vous de dire si elles sont justes.</p>
 
+  <div id="recapBesoinsBloc" hidden>
+    <h2>Ce que vous avez dit chercher</h2>
+    <ul id="recapBesoins"></ul>
+  </div>
+
   <h2>Pour la suite, vous pouvez…</h2>
+  <div id="recapPistes">
   <div class="carte">
     <span class="etiquette">Autonomie</span>
     <h3>Commencer un parcours personnel</h3>
@@ -407,10 +423,13 @@
     <p class="pourquoi">Possible maintenant ou plus tard. C'est un professionnel, pas MAAT, qui conviendra avec vous d'un accompagnement.</p>
   </div>
 
-  <div class="rangee">
-    <button class="btn plein">Garder ce résumé dans mon espace</button>
-    <button class="btn terre">Ne rien garder</button>
   </div>
+
+  <div class="rangee">
+    <button class="btn plein" id="btnGarder">Garder ce résumé</button>
+    <button class="btn terre" id="btnRienGarder">Ne rien garder</button>
+  </div>
+  <p class="sans" id="recapEtat" role="status" style="font-size:.85rem;color:var(--doux)"></p>
   <p class="note">Votre orientation n'est jamais définitive : le lien <b>« Mon orientation »</b>, présent dans chaque espace, permet de la revoir.</p>
 </section>
 
@@ -616,5 +635,6 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
   document.addEventListener('click', e => { if (e.target.closest('[data-aller="accueil"]')) modeAjout(false); }); texte.addEventListener('input', () => { maj(); garder(); });
   const h = location.hash.slice(1); if (h && document.getElementById(h)?.classList.contains('ecran')) aller(h);
 </script>
+<script type="module" src="/src/accueil/page.ts"></script>
 </body>
 </html>
