@@ -59,6 +59,8 @@
   .choix input { margin-top: 0.3rem; accent-color: var(--sauge); width: 1.05rem; height: 1.05rem; flex: 0 0 auto; }
   .choix label.coche { background: var(--sauge-clair); border-color: var(--sauge); }
   .choix .discret { color: var(--doux); }
+  .choix .famille { margin: 0.7rem 0 0; font: 700 0.95rem system-ui, sans-serif; color: #2f5d62; }
+  .choix .famille:first-child { margin-top: 0; }
 
   .libre { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 0.9rem; margin: 0.4rem 0 1rem; }
   .libre p { margin: 0 0 0.5rem; }
@@ -210,14 +212,22 @@
   <fieldset style="border:0;padding:0;margin:0">
     <legend class="sans" style="font-size:.85rem;color:var(--doux)">Plusieurs choix possibles</legend>
     <div class="choix" id="motifs">
+      <p class="famille">Mieux me comprendre</p>
       <label><input type="checkbox" value="connaissance"> Je souhaite mieux me connaître.</label>
-      <label><input type="checkbox" value="difficile"> Je traverse une période difficile.</label>
+      <label><input type="checkbox" value="emotions"> J'aimerais mieux comprendre mes émotions et mes réactions.</label>
       <label><input type="checkbox" value="relations"> J'aimerais comprendre ce qui se passe dans mes relations.</label>
       <label><input type="checkbox" value="repetition"> Je voudrais sortir de comportements ou de situations qui se répètent.</label>
+      <p class="famille">Traverser un moment de vie</p>
+      <label><input type="checkbox" value="difficile"> Je traverse une période difficile.</label>
+      <label><input type="checkbox" value="changement"> Je traverse un changement important (séparation, deuil, nouveau travail…) et je voudrais mieux le vivre.</label>
+      <label><input type="checkbox" value="decision"> Je dois prendre une décision importante.</label>
       <label><input type="checkbox" value="direction"> Je souhaite donner une nouvelle direction à ma vie.</label>
+      <p class="famille">Avec un professionnel</p>
       <label><input type="checkbox" value="pro"> Je recherche un accompagnement professionnel.</label>
       <label><input type="checkbox" value="rdv"> J'ai déjà pris rendez-vous avec un professionnel et je souhaite préparer notre rencontre.</label>
       <label><input type="checkbox" value="suivi"> Je suis déjà accompagné par un professionnel et je souhaite approfondir mon travail personnel entre les séances.</label>
+      <label><input type="checkbox" value="termine"> J'ai terminé un accompagnement et je souhaite poursuivre seul·e.</label>
+      <p class="famille">Autrement</p>
       <label><input type="checkbox" value="nesaispas"> Je ne sais pas exactement. J'aimerais simplement en parler.</label>
       <label class="discret"><input type="checkbox" value="decouvrir"> Je souhaite découvrir MAAT et sa méthode.</label>
     </div>
@@ -284,6 +294,26 @@
       <span class="etiquette">Exploration</span>
       <h3>Repérer ce qui se répète</h3>
       <p class="pourquoi">Vous avez indiqué vouloir sortir de comportements ou de situations qui se répètent.</p>
+    </div>
+    <div class="carte" id="carteEmotions" hidden>
+      <span class="etiquette">Exploration</span>
+      <h3>Explorer vos émotions et vos réactions</h3>
+      <p class="pourquoi">Vous avez indiqué vouloir mieux comprendre vos émotions et vos réactions : noter ce que vous ressentez, dans quelles situations, et ce que vous en concluez.</p>
+    </div>
+    <div class="carte" id="carteChangement" hidden>
+      <span class="etiquette">Exploration</span>
+      <h3>Faire le point sur ce changement</h3>
+      <p class="pourquoi">Vous traversez un changement important : ce qu'il modifie pour vous, ce qui vous aide, ce qui reste difficile. À votre rythme.</p>
+    </div>
+    <div class="carte" id="carteDecision" hidden>
+      <span class="etiquette">Exploration</span>
+      <h3>Éclairer votre décision</h3>
+      <p class="pourquoi">Vous devez prendre une décision importante : explorer ce qui compte pour vous et les options possibles. MAAT ne décide pas à votre place.</p>
+    </div>
+    <div class="carte" id="carteTermine" hidden>
+      <span class="etiquette">Autonomie</span>
+      <h3>Poursuivre seul·e votre travail</h3>
+      <p class="pourquoi">Vous avez terminé un accompagnement : reprendre ce que vous avez compris, le garder dans votre manuel personnel et continuer à votre rythme. Vous pouvez solliciter un professionnel à tout moment.</p>
     </div>
   </div>
 
@@ -513,7 +543,7 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
 
   const libelles = { connaissance: 'mieux vous connaître', difficile: 'une période difficile', relations: 'vos relations',
     repetition: 'des situations qui se répètent', direction: 'une nouvelle direction', pro: 'rechercher un accompagnement professionnel', rdv: 'préparer un rendez-vous', suivi: 'approfondir entre les séances',
-    nesaispas: 'en parler', decouvrir: 'découvrir MAAT' };
+    nesaispas: 'en parler', decouvrir: 'découvrir MAAT', emotions: 'vos émotions et réactions', changement: 'un changement important', decision: 'une décision importante', termine: 'poursuivre seul·e après un accompagnement' };
   const motifs = document.getElementById('motifs');
   const texte = document.getElementById('texteLibre');
   const btn = document.getElementById('continuer');
@@ -524,13 +554,15 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
     btn.disabled = !ok;
     document.getElementById('aideContinuer').style.visibility = ok ? 'hidden' : 'visible';
     if (coches.length) {
-      const reco = coches.length > 1 || ['difficile','nesaispas'].some(c => coches.includes(c)) || texte.value.trim();
+      const reco = coches.length > 1 || ['difficile','nesaispas','changement'].some(c => coches.includes(c)) || texte.value.trim();
       document.getElementById('carteEntretien').hidden = !reco && !coches.includes('connaissance') && !coches.includes('direction');
       document.getElementById('raisonEntretien').textContent = coches.length > 1 ? 'Parce que vous avez coché plusieurs réponses'
         : coches.includes('difficile') ? 'Parce que vous traversez une période difficile'
+        : coches.includes('changement') ? 'Parce que vous traversez un changement important'
         : coches.includes('nesaispas') ? 'Parce que vous ne savez pas encore exactement' : 'Si vous le souhaitez';
       document.getElementById('carteRelations').hidden = !coches.includes('relations');
       document.getElementById('carteRepetition').hidden = !coches.includes('repetition');
+      for (const [v, id] of [['emotions','carteEmotions'],['changement','carteChangement'],['decision','carteDecision'],['termine','carteTermine']]) document.getElementById(id).hidden = !coches.includes(v);
     }
     const pros = ['pro', 'rdv', 'suivi'].filter(c => coches.includes(c));
     document.getElementById('precisionPro').hidden = pros.length === 0;
