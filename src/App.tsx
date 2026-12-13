@@ -67,7 +67,7 @@ function Coquille() {
         Prototype non validé cliniquement · conformité RGPD non vérifiée.</span><span className="court">DÉMO — tout est fictif · non validé cliniquement · RGPD non vérifié</span></div>
       <header className="entete">
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu}>☰</button>
-        <span className="logo">MAAT</span>
+        <span className="logo"><img src="/maat-icone.svg" alt="" width="36" height="36" />MAAT</span>
         <span className="petit sous-titre">Méthode d'AutoAnalyse Thérapeutique · prototype</span>
       </header>
       <div className="corps">

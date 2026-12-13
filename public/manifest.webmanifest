@@ -1,0 +1,12 @@
+{
+  "name": "MAAT — démonstration (données fictives)",
+  "short_name": "MAAT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#2f5d62",
+  "icons": [
+    { "src": "maat-icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "maat-icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

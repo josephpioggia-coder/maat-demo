@@ -17,7 +17,8 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .bandeau { position: sticky; top: 0; z-index: 30; background: #7a2e2e; color: #fff; font-size: 0.8rem; font-weight: 600;
   padding: 0.35rem 0.8rem; text-align: center; }
 .entete { display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 1rem; background: var(--accent); color: #fff; }
-.logo { font-weight: 800; letter-spacing: 0.2em; font-size: 1.2rem; }
+.logo { font-weight: 800; letter-spacing: 0.2em; font-size: 1.2rem; display: inline-flex; align-items: center; gap: 0.55rem; }
+.logo img { width: 36px; height: 36px; flex: none; }
 .entete .sous-titre { color: #d9e7e7; }
 .bandeau .court, .nav .fermer-nav { display: none; }
 .burger { display: none; background: none; border: 0; color: #fff; font-size: 1.4rem; }
