@@ -12,7 +12,7 @@
 <script>
   // Anciens liens vers les écrans de la démo (ex. /#parcours) : renvoyés vers l'espace de présentation.
   (function () { var h = location.hash.slice(1);
-    var ecransAccueil = ['accueil','orientation','entretien','recap','urgence','infos','preparer'];
+    var ecransAccueil = ['accueil','orientation','entretien','recap','urgence','infos','preparer','fonctionnalites'];
     if (h && ecransAccueil.indexOf(h) < 0) location.replace('/presentation/#' + h); })();
 </script>
 <meta name="claude:search" content="Maquette d'une page d'accueil d'application d'auto-analyse, autour de la question « Qu'est-ce qui vous amène ici aujourd'hui ? ». On coche une ou plusieurs réponses, on écrit ou parle librement, puis on parcourt six écrans : orientation proposée, entretien d'accueil, résumé, aide urgente, informations. Ton sobre et chaleureux, fond crème et vert sauge.">
@@ -148,12 +148,24 @@
     #accueil .carte-maat { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; margin-top: 1.4rem; }
     #accueil .accueil-q { grid-column: 1; grid-row: 1; }
   }
+
+  .barre-retour { position: sticky; top: 0; z-index: 20; background: var(--fond); border-bottom: 1px solid var(--bord);
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem 0.8rem; flex-wrap: wrap; padding: 0.55rem 1rem; }
+  .barre-retour[hidden] { display: none; }
+  .barre-retour .btn { min-height: 44px; }
+  .barre-retour span { font-size: 0.8rem; color: var(--doux); }
+  .fonctions { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .fonctions .carte { margin: 0; }
+  .fonctions h3 { margin: 0 0 0.3rem; color: #2f5d62; }
+  .fonctions p { margin: 0; font-size: 0.95rem; }
+  .pastille-simule { display: inline-block; margin-top: 0.4rem; font-size: 0.75rem; font-weight: 600; color: #7a5a1c;
+    background: #f6ecd6; border: 1px solid #e3cf9f; border-radius: 999px; padding: 0.1rem 0.6rem; }
 </style>
 </head>
 <body>
 
 <div class="maquette" role="note">
-  <span>MAQUETTE (Simulé) — proposition non validée · données fictives · aucune IA ni voix réelle · rien n'est enregistré ni envoyé</span>
+  <span>MAQUETTE (Simulé) — proposition non validée · données fictives · aucune IA ni voix réelle · rien n'est envoyé (réponses gardées sur cet appareil le temps de la session)</span>
   <label>Écran :
     <select id="choixEcran" aria-label="Choisir l'écran de la maquette">
       <option value="accueil">1. Accueil « Qu'est-ce qui vous amène ? »</option>
@@ -163,6 +175,7 @@
       <option value="urgence">5. Besoin d'aide maintenant</option>
       <option value="infos">6. Méthode, confidentialité, limites</option>
       <option value="preparer">7. Préparer mon rendez-vous (dossier)</option>
+      <option value="fonctionnalites">8. Les fonctionnalités de MAAT</option>
     </select>
   </label>
 </div>
@@ -171,6 +184,8 @@
   <div class="marque"><img src="/maat-icone.svg" alt="" width="40" height="40"><b>MAAT</b><span>Mieux se comprendre pour mieux avancer</span></div>
   <button class="aide-urgente" data-aller="urgence">Besoin d'aide maintenant ?</button>
 </header>
+
+<div class="barre-retour" id="barreRetour" hidden><button class="btn plein" data-aller="accueil">← Retour au questionnaire</button><span class="sans">Vos réponses sont gardées.</span></div>
 
 <main>
 
@@ -182,7 +197,7 @@
     <p class="sous">Méthode d'AutoAnalyse Thérapeutique</p>
     <p>Mieux se comprendre, pas à pas : un journal personnel, des hypothèses à confronter, un manuel de soi qui
       se construit au fil du temps, et un professionnel si vous le souhaitez.</p>
-    <a class="btn-maat contour" href="/presentation/#ecosysteme">Voir les fonctionnalités</a>
+    <a class="btn-maat contour" href="#" data-aller="fonctionnalites">Voir les fonctionnalités</a>
     <a class="btn-maat plein" href="/presentation/#accueil">Ouvrir MAAT →</a>
     <p class="mini">Démonstration · personnage et données fictifs</p>
   </aside>
@@ -458,6 +473,32 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
   <div class="rangee"><button class="btn" data-aller="orientation">← Revenir à l'orientation</button></div>
 </section>
 
+<!-- ============ 8. FONCTIONNALITÉS ============ -->
+<section class="ecran" id="fonctionnalites" aria-labelledby="t-fonctionnalites">
+  <p class="devise">Ce que MAAT vous propose</p>
+  <h1 id="t-fonctionnalites">Les fonctionnalités de MAAT</h1>
+  <p class="chapeau">Vous les utilisez à votre rythme, selon ce dont vous avez besoin. Rien n'est obligatoire.
+    <span class="pastille-simule sans">Démonstration : fonctionnalités illustrées sur un personnage fictif</span></p>
+  <div class="fonctions">
+    <div class="carte"><h3>Un accueil à votre écoute</h3><p>Vous dites ce qui vous amène, en cochant, en écrivant ou en parlant. MAAT vous propose par où commencer, avec ses raisons ; vous choisissez.</p></div>
+    <div class="carte"><h3>Votre journal personnel</h3><p>Vous notez ce que vous vivez, au fil des jours. C'est la matière première de votre travail, et elle vous appartient.</p></div>
+    <div class="carte"><h3>Des séances d'auto-analyse guidées</h3><p>Un assistant vous aide à distinguer ce qui s'est passé, ce que vous avez ressenti et ce que vous en avez conclu, une question à la fois.</p></div>
+    <div class="carte"><h3>Parler plutôt qu'écrire</h3><p>Un entretien à l'oral est prévu pour ceux qui préfèrent s'exprimer de vive voix. Dans cette démonstration, il est simulé.</p></div>
+    <div class="carte"><h3>Plusieurs explications, jamais une seule</h3><p>MAAT vous propose des hypothèses différentes et les confronte à ce que vous avez vécu. Rien n'est présenté comme un diagnostic.</p></div>
+    <div class="carte"><h3>Une mémoire de votre parcours</h3><p>Ce qui revient au fil des mois est mis en lumière, avec les passages de votre journal qui l'appuient ou le contredisent.</p></div>
+    <div class="carte"><h3>Des essais concrets</h3><p>Vous pouvez tester un petit changement dans votre vie et observer ce qu'il produit, puis revoir vos hypothèses.</p></div>
+    <div class="carte"><h3>Votre manuel personnel</h3><p>Peu à peu se construit un « mode d'emploi » de vous-même, que vous relisez, corrigez et gardez.</p></div>
+    <div class="carte"><h3>Un professionnel, si vous le souhaitez</h3><p>Vous pouvez travailler seul ou avec un professionnel. C'est toujours un professionnel, jamais l'IA, qui donne un avis thérapeutique.</p></div>
+    <div class="carte"><h3>Vous décidez de ce qui est partagé</h3><p>Rien n'est transmis sans votre accord, élément par élément. Vous voyez qui a consulté quoi, et vous pouvez retirer un partage.</p></div>
+    <div class="carte"><h3>De l'aide tout de suite</h3><p>Le bouton « Besoin d'aide maintenant ? » donne accès aux numéros d'aide, sans compte et sans rien remplir.</p></div>
+  </div>
+  <p class="note">MAAT ne remplace ni un psychologue ni un médecin, et ne pose aucun diagnostic.</p>
+  <div class="rangee">
+    <button class="btn plein" data-aller="accueil">← Retour au questionnaire</button>
+    <a class="btn" href="/presentation/">Voir l'application de démonstration</a>
+  </div>
+</section>
+
 </main>
 
 <script>
@@ -465,6 +506,7 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
   function aller(id) {
     document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('actif', e.id === id));
     select.value = id;
+    document.getElementById('barreRetour').hidden = id === 'accueil';
     window.scrollTo(0, 0);
   }
   select.addEventListener('change', () => aller(select.value));
@@ -512,7 +554,18 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
     try { await navigator.clipboard.writeText(t); document.getElementById('copieOk').textContent = 'Copié.'; }
     catch { document.getElementById('copieOk').textContent = 'Copie impossible ici : sélectionnez le texte.'; }
   });
-  motifs.addEventListener('change', maj); texte.addEventListener('input', maj);
+  // Réponses gardées le temps de la session (sessionStorage, sur cet appareil) : rien n'est envoyé.
+  const CLE = 'maat-accueil-reponses-v1';
+  function garder() {
+    try { sessionStorage.setItem(CLE, JSON.stringify({ motifs: [...motifs.querySelectorAll('input:checked')].map(i => i.value), texte: texte.value })); } catch {}
+  }
+  try {
+    const r = JSON.parse(sessionStorage.getItem(CLE) || 'null');
+    if (r) { motifs.querySelectorAll('input').forEach(i => { i.checked = (r.motifs || []).includes(i.value); }); texte.value = r.texte || ''; }
+  } catch {}
+  maj();
+  motifs.addEventListener('change', () => { maj(); garder(); }); texte.addEventListener('input', () => { maj(); garder(); });
+  const h = location.hash.slice(1); if (h && document.getElementById(h)?.classList.contains('ecran')) aller(h);
 </script>
 </body>
 </html>
