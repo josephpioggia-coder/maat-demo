@@ -11,7 +11,7 @@ Prototype privé de MAAT (Méthode d'AutoAnalyse Thérapeutique), indépendant d
 | Règles d'accès (rôles × espaces de données, partages, consentements, avis) | `src/domain/acces.ts` + tests | Réutilisable ; à exécuter côté serveur |
 | Corpus longitudinal (recherche chronologique, thématique, relationnelle, textuelle ; extraits transmis) | `src/domain/corpus.ts` + tests | Réutilisable ; recherche sémantique à ajouter |
 | Écrans | `src/screens/` | Maquettes : données en mémoire, à brancher sur une base |
-| Protection d'accès du site | `middleware.ts` | Spécifique à la démonstration |
+| Protection d'accès du site | aucune sur cette branche (version publique) | Voir plus bas |
 
 Chaque écran et chaque bloc portent une pastille **Opérationnel** (fonctionne réellement sur les données fictives)
 ou **Simulé** (contenu préécrit). L'IA en direct n'est pas branchée : la démonstration tourne entièrement sans IA
@@ -33,15 +33,11 @@ npm test         # contrôle de Core + tests des règles d'accès, du corpus et 
 npm run build    # construction (contrôle de Core inclus)
 ```
 
-## Déploiement Vercel protégé
+## Branche `claude/demo-publique` : version publique, SANS mot de passe
 
-Un dépôt privé ne rend pas le site privé. `middleware.ts` (Routing Middleware Vercel, inclus dans l'offre gratuite)
-exige un identifiant et un mot de passe avant de servir **tout** fichier, scripts et données compris.
-
-1. Vercel → Add New → Project → importer ce dépôt (préréglage Vite détecté).
-2. Settings → Environment Variables : `MAAT_DEMO_UTILISATEUR` et `MAAT_DEMO_MOT_DE_PASSE` (Production et Preview).
-   Sans ces variables le site répond « Démonstration fermée » (fermé par défaut).
-3. Redéployer, puis vérifier dans une fenêtre privée que la page demande le mot de passe.
-4. Recommandé en plus : Settings → Deployment Protection → Vercel Authentication (gratuit) pour les déploiements de préversion.
+Cette branche est une copie de la version de démonstration figée (61cfabb) dont la protection par mot de passe
+(`middleware.ts`) a été RETIRÉE, à la demande de Joseph (13/12/2026), pour qu'un tiers puisse consulter la démo.
+Elle ne contient que le cas fictif. Elle se déploie comme un **second projet Vercel** ; le projet protégé
+(branche `claude/project-thread-dc3o6u`) ne change pas. Ne jamais fusionner cette branche dans la branche protégée.
 
 Ne jamais mettre de donnée réelle dans ce dépôt.
