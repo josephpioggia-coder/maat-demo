@@ -215,7 +215,9 @@
       <label><input type="checkbox" value="relations"> J'aimerais comprendre ce qui se passe dans mes relations.</label>
       <label><input type="checkbox" value="repetition"> Je voudrais sortir de comportements ou de situations qui se répètent.</label>
       <label><input type="checkbox" value="direction"> Je souhaite donner une nouvelle direction à ma vie.</label>
-      <label><input type="checkbox" value="pro"> Je recherche un accompagnement professionnel, ou j'en ai déjà un.</label>
+      <label><input type="checkbox" value="pro"> Je recherche un accompagnement professionnel.</label>
+      <label><input type="checkbox" value="rdv"> J'ai déjà pris rendez-vous avec un professionnel et je souhaite préparer notre rencontre.</label>
+      <label><input type="checkbox" value="suivi"> Je suis déjà accompagné par un professionnel et je souhaite approfondir mon travail personnel entre les séances.</label>
       <label><input type="checkbox" value="nesaispas"> Je ne sais pas exactement. J'aimerais simplement en parler.</label>
       <label class="discret"><input type="checkbox" value="decouvrir"> Je souhaite découvrir MAAT et sa méthode.</label>
     </div>
@@ -262,13 +264,7 @@
     Si c'est trop lourd en ce moment, ou si vous pensez être en danger, des personnes peuvent vous répondre tout de suite :
     <a href="#" data-aller="urgence">voir les numéros d'aide</a>.</p>
   <div class="carte" id="precisionPro" hidden>
-    <span class="etiquette terre">Une précision, si vous le voulez bien</span>
-    <h3>Où en êtes-vous avec un accompagnement professionnel ?</h3>
-    <div class="choix" id="situationsPro" style="margin-bottom:.4rem">
-      <label><input type="radio" name="sitpro" value="recherche"> Je recherche un accompagnement professionnel.</label>
-      <label><input type="radio" name="sitpro" value="rdv"> J'ai déjà pris rendez-vous avec un professionnel et je souhaite préparer notre rencontre.</label>
-      <label><input type="radio" name="sitpro" value="suivi"> Je suis déjà accompagné par un professionnel et je souhaite approfondir mon travail personnel entre les séances.</label>
-    </div>
+    <span class="etiquette terre">Votre accompagnement professionnel</span>
     <div id="suitePro"></div>
   </div>
   <div id="propositions">
@@ -516,7 +512,7 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
   });
 
   const libelles = { connaissance: 'mieux vous connaître', difficile: 'une période difficile', relations: 'vos relations',
-    repetition: 'des situations qui se répètent', direction: 'une nouvelle direction', pro: 'un accompagnement professionnel',
+    repetition: 'des situations qui se répètent', direction: 'une nouvelle direction', pro: 'rechercher un accompagnement professionnel', rdv: 'préparer un rendez-vous', suivi: 'approfondir entre les séances',
     nesaispas: 'en parler', decouvrir: 'découvrir MAAT' };
   const motifs = document.getElementById('motifs');
   const texte = document.getElementById('texteLibre');
@@ -536,19 +532,18 @@ Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un tra
       document.getElementById('carteRelations').hidden = !coches.includes('relations');
       document.getElementById('carteRepetition').hidden = !coches.includes('repetition');
     }
-    document.getElementById('precisionPro').hidden = !coches.includes('pro');
+    const pros = ['pro', 'rdv', 'suivi'].filter(c => coches.includes(c));
+    document.getElementById('precisionPro').hidden = pros.length === 0;
+    document.getElementById('suitePro').innerHTML = pros.map(c => '<h3>' + titresPro[c] + '</h3>' + suites[c === 'pro' ? 'recherche' : c]).join('');
     document.getElementById('noteDifficile').hidden = !coches.includes('difficile');
     if (coches.length) document.getElementById('resumeMotifs').textContent = coches.map(c => libelles[c]).join(' · ');
   }
+  const titresPro = { pro: 'Vous recherchez un accompagnement', rdv: 'Vous avez rendez-vous avec un professionnel', suivi: 'Vous êtes déjà accompagné' };
   const suites = {
     recherche: '<p class="pourquoi">Nous vous présentons les possibilités d\'accompagnement. C\'est un professionnel, pas MAAT, qui conviendra avec vous d\'un accompagnement. Un entretien d\'accueil peut aider à préciser votre demande.</p>',
     rdv: '<p class="pourquoi">Un parcours préparatoire vous aide à clarifier ce que vous souhaitez dire et explorer. Vous décidez ensuite si vous en partagez une partie.</p><div class="rangee"><button class="btn plein" data-aller="preparer">Préparer mon rendez-vous</button></div>',
     suivi: '<p class="pourquoi">Vous pouvez travailler entre les séances, à votre rythme. Ce que vous découvrez ici peut être apporté à votre psychologue : c\'est avec lui ou elle que se poursuit le travail thérapeutique. Vous pouvez aussi garder certains thèmes pour vos séances.</p><div class="rangee"><button class="btn plein" type="button">Commencer mon travail personnel</button></div>'
   };
-  document.getElementById('situationsPro').addEventListener('change', e => {
-    document.querySelectorAll('#situationsPro label').forEach(l => l.classList.toggle('coche', l.querySelector('input').checked));
-    document.getElementById('suitePro').innerHTML = suites[e.target.value];
-  });
   document.getElementById('copierMsg').addEventListener('click', async () => {
     const t = document.querySelector('#preparer textarea').value;
     try { await navigator.clipboard.writeText(t); document.getElementById('copieOk').textContent = 'Copié.'; }
