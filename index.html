@@ -1,18 +1,474 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="color-scheme" content="light" />
-    <link rel="icon" href="/maat-favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/maat-favicon-64.png" type="image/png" sizes="64x64" />
-    <link rel="apple-touch-icon" href="/maat-icone-512.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>MAAT — démonstration (données fictives)</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/maat-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/maat-favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/maat-icone-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>MAAT — Accueil (maquette, données fictives)</title>
+<script>
+  // Anciens liens vers les écrans de la démo (ex. /#parcours) : renvoyés vers l'espace de présentation.
+  (function () { var h = location.hash.slice(1);
+    var ecransAccueil = ['accueil','orientation','entretien','recap','urgence','infos','preparer'];
+    if (h && ecransAccueil.indexOf(h) < 0) location.replace('/presentation/#' + h); })();
+</script>
+<meta name="claude:search" content="Maquette d'une page d'accueil d'application d'auto-analyse, autour de la question « Qu'est-ce qui vous amène ici aujourd'hui ? ». On coche une ou plusieurs réponses, on écrit ou parle librement, puis on parcourt six écrans : orientation proposée, entretien d'accueil, résumé, aide urgente, informations. Ton sobre et chaleureux, fond crème et vert sauge.">
+<style>
+  :root {
+    color-scheme: light;
+    --fond: #f7f3ec; --carte: #fffdf9; --encre: #2b2a28; --doux: #6b655c; --bord: #e6ddd0;
+    --sauge: #5f7a6a; --sauge-clair: #e8efe9; --terre: #b0683f; --terre-clair: #f6e7dc;
+    --urgence: #8c2f2f; --urgence-clair: #fbeeee;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    color: var(--encre); background: var(--fond); line-height: 1.55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--sauge); }
+
+  .maquette { background: #3d4a42; color: #f1efe9; font: 600 0.78rem/1.3 system-ui, sans-serif; padding: 0.45rem 0.8rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; justify-content: center; }
+  .maquette select { font: inherit; border-radius: 6px; border: 0; padding: 0.15rem 0.3rem; max-width: 100%; }
+
+  header.haut { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+    padding: 0.8rem 1.1rem; max-width: 980px; margin: 0 auto; }
+  .marque { display: flex; align-items: baseline; gap: 0.6rem; }
+  .marque b { letter-spacing: 0.22em; font-size: 1.15rem; color: var(--sauge); }
+  .marque span { color: var(--doux); font-size: 0.9rem; font-style: italic; }
+  .aide-urgente { background: var(--urgence-clair); color: var(--urgence); border: 1px solid #e7c6c6; border-radius: 999px;
+    padding: 0.35rem 0.85rem; font: 600 0.85rem system-ui, sans-serif; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 0.5rem 1.1rem 3rem; min-width: 0; }
+  .ecran { display: none; } .ecran.actif { display: block; }
+  h1 { font-size: 1.9rem; font-weight: normal; line-height: 1.25; margin: 1.2rem 0 0.4rem; }
+  h2 { font-size: 1.35rem; font-weight: normal; margin: 1rem 0 0.4rem; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 0.3rem; }
+  .chapeau { color: var(--doux); font-size: 1.05rem; margin: 0 0 1.2rem; }
+  .devise { color: var(--terre); font-style: italic; margin: 0; }
+
+  .choix { display: grid; gap: 0.55rem; margin: 0.6rem 0 1rem; }
+  .choix label { display: flex; gap: 0.7rem; align-items: flex-start; background: var(--carte); border: 1px solid var(--bord);
+    border-radius: 14px; padding: 0.75rem 0.9rem; cursor: pointer; transition: border-color .15s, background .15s; }
+  .choix label:hover { border-color: #cdbfa9; }
+  .choix input { margin-top: 0.3rem; accent-color: var(--sauge); width: 1.05rem; height: 1.05rem; flex: 0 0 auto; }
+  .choix label.coche { background: var(--sauge-clair); border-color: var(--sauge); }
+  .choix .discret { color: var(--doux); }
+
+  .libre { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 0.9rem; margin: 0.4rem 0 1rem; }
+  .libre p { margin: 0 0 0.5rem; }
+  textarea { width: 100%; min-height: 5.5rem; border: 1px solid var(--bord); border-radius: 10px; padding: 0.6rem; background: #fff; resize: vertical; }
+  .rangee { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+  .btn { border-radius: 999px; padding: 0.6rem 1.1rem; border: 1px solid var(--sauge); background: #fff; color: var(--sauge);
+    font: 600 0.95rem system-ui, sans-serif; }
+  .btn.plein { background: var(--sauge); color: #fff; }
+  .btn.terre { border-color: var(--terre); color: var(--terre); }
+  .btn.voix { background: var(--terre-clair); border-color: var(--terre); color: #7a4425; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  .liens-bas { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: center; font: 0.9rem system-ui, sans-serif;
+    margin: 1.4rem 0 0.4rem; }
+  .liens-bas a { color: var(--doux); }
+  .note { font: 0.84rem/1.45 system-ui, sans-serif; color: var(--doux); background: #f1ece3; border-radius: 10px; padding: 0.7rem 0.85rem; margin: 1rem 0; }
+  .note b { color: var(--encre); }
+
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 0.9rem 1rem; margin: 0.6rem 0; }
+  .carte h3 { margin-top: 0; }
+  .etiquette { display: inline-block; font: 600 0.72rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--sauge); background: var(--sauge-clair); border-radius: 6px; padding: 0.1rem 0.45rem; margin-bottom: 0.3rem; }
+  .etiquette.terre { color: #7a4425; background: var(--terre-clair); }
+  .pourquoi { color: var(--doux); font-size: 0.93rem; margin: 0.2rem 0 0.5rem; }
+
+  .fil { display: grid; gap: 0.6rem; margin: 0.8rem 0; }
+  .bulle { max-width: 88%; padding: 0.65rem 0.85rem; border-radius: 14px; }
+  .bulle.agent { background: var(--carte); border: 1px solid var(--bord); justify-self: start; border-bottom-left-radius: 4px; }
+  .bulle.personne { background: var(--sauge-clair); justify-self: end; border-bottom-right-radius: 4px; }
+  .bulle .qui { display: block; font: 600 0.72rem system-ui, sans-serif; color: var(--doux); margin-bottom: 0.15rem; }
+  .bulle.vocal .qui::after { content: " · dit à voix haute, transcription modifiable"; font-weight: normal; }
+  .saisie { display: flex; gap: 0.5rem; align-items: flex-end; }
+  .saisie textarea { min-height: 3rem; }
+  .bandeau-entretien { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; font: 0.82rem system-ui, sans-serif;
+    color: var(--doux); border-bottom: 1px solid var(--bord); padding-bottom: 0.5rem; }
+
+  .recap dt { font: 600 0.85rem system-ui, sans-serif; color: var(--doux); margin-top: 0.7rem; }
+  .recap dd { margin: 0.15rem 0 0; }
+  .recap .modif { font: 0.8rem system-ui, sans-serif; }
+
+  .urgence h1 { color: var(--urgence); }
+  .numero { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; background: #fff;
+    border: 1px solid #ecd1d1; border-left: 4px solid var(--urgence); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0.5rem 0; }
+  .numero a { font: 700 1.25rem system-ui, sans-serif; color: var(--urgence); text-decoration: none; white-space: nowrap; }
+  .numero small { display: block; color: var(--doux); font-family: system-ui, sans-serif; }
+
+  details.info { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 0.6rem 0.9rem; margin: 0.5rem 0; }
+  details.info summary { cursor: pointer; font-weight: 600; }
+
+  .orientation-actuelle { font: 0.85rem system-ui, sans-serif; background: var(--carte); border: 1px solid var(--bord); border-radius: 999px;
+    padding: 0.3rem 0.8rem; display: inline-flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 1.55rem; }
+    .marque span { display: none; }
+    .bulle { max-width: 96%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="maquette" role="note">
+  <span>MAQUETTE (Simulé) — proposition non validée · données fictives · aucune IA ni voix réelle · rien n'est enregistré ni envoyé</span>
+  <label>Écran :
+    <select id="choixEcran" aria-label="Choisir l'écran de la maquette">
+      <option value="accueil">1. Accueil « Qu'est-ce qui vous amène ? »</option>
+      <option value="orientation">2. Première orientation proposée</option>
+      <option value="entretien">3. Entretien d'accueil (écrit / oral)</option>
+      <option value="recap">4. Ce que j'ai compris de votre venue</option>
+      <option value="urgence">5. Besoin d'aide maintenant</option>
+      <option value="infos">6. Méthode, confidentialité, limites</option>
+      <option value="preparer">7. Préparer mon rendez-vous (dossier)</option>
+    </select>
+  </label>
+</div>
+
+<header class="haut">
+  <div class="marque"><b>MAAT</b><span>Mieux se comprendre pour mieux avancer</span></div>
+  <button class="aide-urgente" data-aller="urgence">Besoin d'aide maintenant ?</button>
+</header>
+
+<main>
+
+<!-- ============ 1. ACCUEIL ============ -->
+<section class="ecran actif" id="accueil" aria-labelledby="t-accueil">
+  <p class="devise">Mieux se comprendre pour mieux avancer.</p>
+  <h1 id="t-accueil">Qu'est-ce qui vous amène ici aujourd'hui ?</h1>
+  <p class="chapeau">Choisissez ce qui correspond le mieux à votre situation, une ou plusieurs réponses.
+    Vous n'avez pas besoin d'avoir déjà toutes les réponses.</p>
+
+  <fieldset style="border:0;padding:0;margin:0">
+    <legend class="sans" style="font-size:.85rem;color:var(--doux)">Plusieurs choix possibles</legend>
+    <div class="choix" id="motifs">
+      <label><input type="checkbox" value="connaissance"> Je souhaite mieux me connaître.</label>
+      <label><input type="checkbox" value="difficile"> Je traverse une période difficile.</label>
+      <label><input type="checkbox" value="relations"> J'aimerais comprendre ce qui se passe dans mes relations.</label>
+      <label><input type="checkbox" value="repetition"> Je voudrais sortir de comportements ou de situations qui se répètent.</label>
+      <label><input type="checkbox" value="direction"> Je souhaite donner une nouvelle direction à ma vie.</label>
+      <label><input type="checkbox" value="pro"> Je recherche un accompagnement professionnel, ou j'en ai déjà un.</label>
+      <label><input type="checkbox" value="nesaispas"> Je ne sais pas exactement. J'aimerais simplement en parler.</label>
+      <label class="discret"><input type="checkbox" value="decouvrir"> Je souhaite découvrir MAAT et sa méthode.</label>
+    </div>
+  </fieldset>
+
+  <div class="libre">
+    <p>Vous pouvez également vous exprimer librement, par écrit ou oralement.</p>
+    <textarea id="texteLibre" aria-label="Exprimez-vous librement" placeholder="Avec vos mots, comme ils viennent…"></textarea>
+    <div class="rangee">
+      <button class="btn voix" data-aller="entretien" data-mode="oral">🎙️ Parler de ce qui m'amène ici</button>
+      <span class="sans" style="font-size:.8rem;color:var(--doux)">ou écrire, ou les deux</span>
+    </div>
+  </div>
+
+  <div class="rangee">
+    <button class="btn plein" id="continuer" data-aller="orientation" disabled>Continuer</button>
+    <span class="sans" id="aideContinuer" style="font-size:.85rem;color:var(--doux)">Choisissez au moins une réponse ou écrivez quelques mots.</span>
+  </div>
+
+  <p class="note"><b>Ce n'est pas une évaluation.</b> Vos réponses servent seulement à vous proposer un point de départ. Elles ne
+    disent rien de votre santé, ne constituent pas un diagnostic et ne vous engagent à rien : vous pourrez changer
+    d'orientation à tout moment. Tant que vous ne choisissez pas de les garder, elles ne sont pas conservées.</p>
+
+  <nav class="liens-bas" aria-label="Autres accès">
+    <a href="#" data-aller="infos">Reprendre mon parcours</a>
+    <a href="#" data-aller="infos">Découvrir MAAT</a>
+    <a href="#" data-aller="infos">Confidentialité et limites</a>
+    <a href="#" data-aller="infos">Espace professionnel</a>
+  </nav>
+  <p class="sans" style="text-align:center;font-size:.78rem;color:var(--doux);margin:0">
+    <a href="/presentation/" style="color:var(--doux)">Espace de présentation de l'architecture MAAT</a></p>
+</section>
+
+<!-- ============ 2. ORIENTATION ============ -->
+<section class="ecran" id="orientation" aria-labelledby="t-orientation">
+  <p class="orientation-actuelle"><span>Vous avez indiqué : <b id="resumeMotifs">vos relations · des situations qui se répètent</b></span>
+    <a href="#" data-aller="accueil">modifier</a></p>
+  <h1 id="t-orientation">Voici par où nous pourrions commencer</h1>
+  <p class="pourquoi sans" style="font-size:.8rem">Maquette : seules quelques règles de l'arborescence sont simulées ici.</p>
+  <p class="chapeau">Ce sont des propositions, pas une affectation. Plusieurs peuvent coexister, et elles pourront évoluer.</p>
+
+  <p class="note" id="noteDifficile" hidden><b>Vous traversez une période difficile.</b> Prenez le temps qu'il vous faut.
+    Si c'est trop lourd en ce moment, ou si vous pensez être en danger, des personnes peuvent vous répondre tout de suite :
+    <a href="#" data-aller="urgence">voir les numéros d'aide</a>.</p>
+  <div class="carte" id="precisionPro" hidden>
+    <span class="etiquette terre">Une précision, si vous le voulez bien</span>
+    <h3>Où en êtes-vous avec un accompagnement professionnel ?</h3>
+    <div class="choix" id="situationsPro" style="margin-bottom:.4rem">
+      <label><input type="radio" name="sitpro" value="recherche"> Je recherche un accompagnement professionnel.</label>
+      <label><input type="radio" name="sitpro" value="rdv"> J'ai déjà pris rendez-vous avec un professionnel et je souhaite préparer notre rencontre.</label>
+      <label><input type="radio" name="sitpro" value="suivi"> Je suis déjà accompagné par un professionnel et je souhaite approfondir mon travail personnel entre les séances.</label>
+    </div>
+    <div id="suitePro"></div>
+  </div>
+  <div id="propositions">
+    <div class="carte" id="carteEntretien">
+      <span class="etiquette terre">Recommandé pour commencer</span>
+      <h3>Un entretien d'accueil, pour préciser ce que vous recherchez</h3>
+      <p class="pourquoi"><span id="raisonEntretien">Parce que vous avez coché plusieurs réponses</span> : quelques minutes d'échange aident à voir ce qui compte le plus pour vous aujourd'hui.
+        À l'oral, à l'écrit ou les deux ; vous pouvez l'arrêter à tout moment.</p>
+      <div class="rangee"><button class="btn plein" data-aller="entretien">Commencer l'entretien d'accueil</button></div>
+    </div>
+    <div class="carte" id="carteRelations">
+      <span class="etiquette">Exploration</span>
+      <h3>Explorer votre fonctionnement relationnel</h3>
+      <p class="pourquoi">Vous avez indiqué vouloir comprendre ce qui se passe dans vos relations.</p>
+    </div>
+    <div class="carte" id="carteRepetition">
+      <span class="etiquette">Exploration</span>
+      <h3>Repérer ce qui se répète</h3>
+      <p class="pourquoi">Vous avez indiqué vouloir sortir de comportements ou de situations qui se répètent.</p>
+    </div>
+  </div>
+
+  <p class="note"><b>Vous préférez avancer seul·e, ou être accompagné·e par un professionnel ?</b> Vous n'avez pas à le décider
+    maintenant. L'entretien d'accueil permet d'en parler ; les possibilités d'accompagnement sont décrites dans
+    <a href="#" data-aller="infos">Découvrir MAAT</a>.</p>
+  <div class="rangee"><button class="btn" data-aller="accueil">← Revenir à mes réponses</button></div>
+</section>
+
+<!-- ============ 3. ENTRETIEN ============ -->
+<section class="ecran" id="entretien" aria-labelledby="t-entretien">
+  <div class="bandeau-entretien">
+    <span>Entretien d'accueil · ce n'est ni une séance d'auto-analyse ni une évaluation</span>
+    <span><a href="#" data-aller="recap">Arrêter et voir le résumé</a></span>
+  </div>
+  <h2 id="t-entretien">Parlons de ce qui vous amène</h2>
+  <p class="pourquoi">L'agent d'accueil pose une question à la fois. Vous pouvez répondre à l'oral ou par écrit, dire « je ne veux pas en parler »,
+    ou faire une pause. Dialogue d'exemple, entièrement fictif.</p>
+
+  <div class="fil" aria-live="polite">
+    <div class="bulle agent"><span class="qui">Agent d'accueil</span>Bonjour. Vous avez indiqué vouloir comprendre ce qui se passe dans vos relations,
+      et sortir de situations qui se répètent. Qu'est-ce qui vous a décidé à venir aujourd'hui plutôt qu'un autre jour ?</div>
+    <div class="bulle personne vocal"><span class="qui">Vous</span>C'est encore arrivé avec un collègue la semaine passée. Je me retrouve toujours
+      à tout accepter et après je m'en veux.</div>
+    <div class="bulle agent"><span class="qui">Agent d'accueil</span>Vous dites que cela se répète. Si ça changeait, qu'aimeriez-vous que ce soit différent ?</div>
+    <div class="bulle personne"><span class="qui">Vous</span>Pouvoir dire non sans me sentir coupable. Et comprendre pourquoi je fais ça.</div>
+    <div class="bulle agent"><span class="qui">Agent d'accueil</span>Merci. Une dernière chose, si vous le voulez bien : préférez-vous avancer par vous-même,
+      ou aimeriez-vous qu'un professionnel puisse vous accompagner ? Vous pouvez aussi ne pas encore le savoir.</div>
+  </div>
+
+  <div class="saisie">
+    <textarea aria-label="Votre réponse" placeholder="Écrire ici…"></textarea>
+    <button class="btn voix" aria-label="Répondre à voix haute">🎙️</button>
+  </div>
+  <div class="rangee">
+    <button class="btn" type="button">Je préfère ne pas répondre</button>
+    <button class="btn" type="button">Faire une pause</button>
+    <button class="btn plein" data-aller="recap">Terminer et voir le résumé</button>
+  </div>
+  <p class="note"><b>En maquette, rien n'est capté.</b> Dans le produit : la voix est transcrite en texte que vous pouvez relire et corriger ;
+    l'enregistrement audio n'est pas conservé ; aucune émotion n'est déduite de votre voix.</p>
+</section>
+
+<!-- ============ 4. RÉCAPITULATIF ============ -->
+<section class="ecran" id="recap" aria-labelledby="t-recap">
+  <h1 id="t-recap">Ce que j'ai compris de votre venue</h1>
+  <p class="chapeau">Vérifiez, corrigez ou supprimez. Rien n'est gardé sans votre accord.</p>
+
+  <dl class="recap carte">
+    <dt>Pourquoi vous venez aujourd'hui <span class="modif">· <a href="#">corriger</a></span></dt>
+    <dd>« C'est encore arrivé avec un collègue la semaine passée. »</dd>
+    <dt>Ce que vous vivez actuellement <span class="modif">· <a href="#">corriger</a></span></dt>
+    <dd>Vous dites accepter beaucoup de choses, puis vous en vouloir.</dd>
+    <dt>Ce que vous souhaitez comprendre <span class="modif">· <a href="#">corriger</a></span></dt>
+    <dd>« Comprendre pourquoi je fais ça. »</dd>
+    <dt>Ce que vous voudriez voir changer <span class="modif">· <a href="#">corriger</a></span></dt>
+    <dd>« Pouvoir dire non sans me sentir coupable. »</dd>
+    <dt>Vos attentes et vos éventuelles appréhensions <span class="modif">· <a href="#">corriger</a></span></dt>
+    <dd><i>Pas abordé. Vous pourrez en parler plus tard.</i></dd>
+    <dt>Accompagnement recherché <span class="modif">· <a href="#">corriger</a></span></dt>
+    <dd>Vous ne savez pas encore ; vous aimeriez d'abord essayer par vous-même.</dd>
+  </dl>
+  <p class="pourquoi sans" style="font-size:.82rem">Les phrases entre guillemets sont vos mots. Les autres sont des reformulations de l'agent : à vous de dire si elles sont justes.</p>
+
+  <h2>Pour la suite, vous pouvez…</h2>
+  <div class="carte">
+    <span class="etiquette">Autonomie</span>
+    <h3>Commencer un parcours personnel</h3>
+    <p class="pourquoi">Vous souhaitez d'abord avancer par vous-même. Premier thème proposé : ce qui se répète dans vos relations au travail.</p>
+    <div class="rangee"><button class="btn plein">Commencer</button></div>
+  </div>
+  <div class="carte">
+    <span class="etiquette">Découverte</span>
+    <h3>Découvrir d'abord la méthode</h3>
+    <p class="pourquoi">Comprendre comment MAAT fonctionne, sur des exemples fictifs, sans rien confier de personnel.</p>
+  </div>
+  <div class="carte">
+    <span class="etiquette">Accompagnement</span>
+    <h3>Vous renseigner sur un accompagnement professionnel</h3>
+    <p class="pourquoi">Possible maintenant ou plus tard. C'est un professionnel, pas MAAT, qui conviendra avec vous d'un accompagnement.</p>
+  </div>
+
+  <div class="rangee">
+    <button class="btn plein">Garder ce résumé dans mon espace</button>
+    <button class="btn terre">Ne rien garder</button>
+  </div>
+  <p class="note">Votre orientation n'est jamais définitive : le lien <b>« Mon orientation »</b>, présent dans chaque espace, permet de la revoir.</p>
+</section>
+
+<!-- ============ 5. URGENCE ============ -->
+<section class="ecran urgence" id="urgence" aria-labelledby="t-urgence">
+  <h1 id="t-urgence">Besoin d'aide maintenant ?</h1>
+  <p class="chapeau">MAAT n'est pas un service d'urgence et ne peut pas intervenir. Si vous êtes en danger, ou si quelqu'un l'est,
+    contactez dès maintenant l'un de ces services (Belgique) :</p>
+
+  <div class="numero"><div><b>Urgences</b><small>Danger immédiat · 24 h/24</small></div><a href="tel:112">112</a></div>
+  <div class="numero"><div><b>Centre de Prévention du Suicide</b><small>Gratuit · 24 h/24</small></div><a href="tel:080032123">0800 32 123</a></div>
+  <div class="numero"><div><b>Télé-Accueil</b><small>Écoute anonyme · 24 h/24</small></div><a href="tel:107">107</a></div>
+  <div class="numero"><div><b>Zelfmoordlijn</b><small>En néerlandais · 24 h/24</small></div><a href="tel:1813">1813</a></div>
+  <div class="numero"><div><b>Écoute-Enfants</b><small>Pour les enfants et les jeunes</small></div><a href="tel:103">103</a></div>
+
+  <p class="note"><b>Maquette :</b> numéros et horaires à revérifier auprès des services eux-mêmes avant toute mise en ligne,
+    puis à revoir à chaque version (responsabilité à attribuer). Cette page est accessible depuis chaque écran,
+    sans compte et sans rien remplir.</p>
+  <div class="rangee"><button class="btn" data-aller="accueil">← Revenir à l'accueil</button></div>
+</section>
+
+<!-- ============ 6. INFOS ============ -->
+<section class="ecran" id="infos" aria-labelledby="t-infos">
+  <h1 id="t-infos">Pour en savoir plus, si vous le souhaitez</h1>
+  <p class="chapeau">Ces informations sont disponibles à tout moment ; rien n'oblige à les lire avant de commencer.</p>
+  <details class="info"><summary>Ce qu'est MAAT</summary>
+    <p>Une méthode pour mieux se comprendre : noter ce que l'on vit, distinguer ce que l'on observe de ce que l'on suppose,
+      et construire peu à peu son propre « manuel de fonctionnement ». Une intelligence artificielle vous accompagne dans cette démarche.</p></details>
+  <details class="info"><summary>Ce que MAAT ne fait pas</summary>
+    <p>MAAT ne pose aucun diagnostic, ne remplace pas une psychothérapie et n'est pas un service d'urgence. L'intelligence artificielle
+      ne décide jamais à votre place et ne valide aucune conclusion sur vous.</p></details>
+  <details class="info"><summary>Confidentialité</summary>
+    <p>Résumé à rédiger à partir des documents de protection des données (chantier en cours). Principe : rien n'est conservé sans
+      votre accord, et vous gardez la main sur ce que vous partagez.</p></details>
+  <details class="info"><summary>Les façons de travailler avec MAAT</summary>
+    <p><b>Découverte</b> : comprendre la méthode sur des exemples. <b>Autonomie</b> : un parcours personnel avec l'aide de l'IA.
+      <b>Avec un professionnel</b> : l'auto-analyse intégrée à un accompagnement. D'autres formes d'accompagnement sont à l'étude.</p></details>
+  <details class="info"><summary>Reprendre mon parcours · Espace professionnel</summary>
+    <p>Connexion (hors maquette).</p></details>
+  <details class="info"><summary>Espace de présentation de l'architecture MAAT</summary>
+    <p>L'ancien accueil de la démonstration (architecture, Core, niveaux épistémologiques, carrefours…) est conservé
+      intégralement ici : <a href="/presentation/">ouvrir l'espace de présentation</a>.</p></details>
+  <div class="rangee"><button class="btn" data-aller="accueil">← Revenir à l'accueil</button></div>
+</section>
+
+<!-- ============ 7. PRÉPARER ============ -->
+<section class="ecran" id="preparer" aria-labelledby="t-preparer">
+  <p class="orientation-actuelle"><span>Situation : <b>préparer un premier rendez-vous</b></span> <a href="#" data-aller="orientation">modifier</a></p>
+  <h1 id="t-preparer">Préparer votre rencontre</h1>
+  <p class="chapeau">Un travail pour vous, d'abord. Vous pourrez, si vous le souhaitez, en partager une partie avec votre psychologue.</p>
+
+  <h2>Les thèmes, à votre rythme</h2>
+  <div class="choix">
+    <label class="coche"><input type="checkbox" checked disabled> <span>Ce qui m'amène à consulter <span class="discret">· commencé</span></span></label>
+    <label><input type="checkbox" disabled> Mes interrogations et mes attentes</label>
+    <label><input type="checkbox" disabled> Ce que j'aimerais explorer avec le professionnel</label>
+    <label><input type="checkbox" disabled> Mes difficultés actuelles</label>
+    <label><input type="checkbox" disabled> Les démarches que j'ai déjà entreprises</label>
+    <label><input type="checkbox" disabled> Ce qui se répète, d'après moi</label>
+    <label><input type="checkbox" disabled> Ce que je ressens</label>
+    <label class="discret"><input type="checkbox" disabled> <span>Mon histoire, des événements marquants · <i>facultatif : vous pouvez aussi en parler directement en consultation</i></span></label>
+  </div>
+
+  <h2>Mon dossier préparatoire</h2>
+  <p class="pourquoi">Vous choisissez ce que contient le dossier, rubrique par rubrique. Rien n'est inclus par défaut. Exemple fictif.</p>
+  <div class="carte">
+    <label class="sans" style="display:flex;gap:.5rem;align-items:flex-start;margin:.2rem 0"><input type="checkbox" checked> <span><b>Ce qui m'amène</b> — « Je me retrouve toujours à tout accepter et après je m'en veux. » <i style="color:var(--doux)">(mes mots)</i></span></label>
+    <label class="sans" style="display:flex;gap:.5rem;align-items:flex-start;margin:.2rem 0"><input type="checkbox" checked> <span><b>Ce que j'aimerais explorer</b> — Pouvoir dire non sans culpabilité. <i style="color:var(--doux)">(reformulation de l'IA, acceptée)</i></span></label>
+    <label class="sans" style="display:flex;gap:.5rem;align-items:flex-start;margin:.2rem 0"><input type="checkbox"> <span><b>Mes difficultés actuelles</b> — non incluse</span></label>
+    <p class="note" style="margin:.6rem 0 0">En tête du document, toujours : « Document personnel préparé avec l'aide d'un outil d'IA. Ni diagnostic ni conclusion thérapeutique. »
+      Aucune hypothèse de l'IA n'est incluse.</p>
+  </div>
+
+  <h2>Le message à votre psychologue</h2>
+  <p class="pourquoi">À envoyer vous-même, depuis votre messagerie. Il demande d'abord si la personne souhaite recevoir la synthèse : ne joignez rien au premier message.</p>
+  <textarea aria-label="Message au professionnel" style="min-height:14rem">Bonjour,
+
+Dans l'attente de notre premier rendez-vous, j'ai entrepris une démarche de réflexion personnelle à l'aide de MAAT, une méthode d'autoanalyse accompagnée par intelligence artificielle.
+
+Cette démarche m'a permis de mieux identifier certaines de mes difficultés, de structurer mes interrogations et de préciser mes attentes concernant notre future collaboration.
+
+Si vous le souhaitez, je peux vous transmettre une synthèse de ce travail préparatoire afin de faciliter notre premier entretien.
+
+Il ne s'agit ni d'un diagnostic ni de conclusions thérapeutiques, mais d'un travail personnel que je souhaiterais pouvoir approfondir avec vous.</textarea>
+  <div class="rangee"><button class="btn" type="button" id="copierMsg">Copier le message</button><span class="sans" id="copieOk" style="font-size:.85rem;color:var(--doux)"></span></div>
+
+  <h2>Si votre psychologue accepte</h2>
+  <div class="carte" style="border-color:#e3cdb9;background:#fdf7f1">
+    <h3>Avant de télécharger</h3>
+    <p>Une fois téléchargé, ce document <b>sort de MAAT</b> : MAAT ne peut plus le modifier, le retirer, ni savoir qui le lit.
+      Votre psychologue pourra le garder dans votre dossier. Envoyez-le par un moyen que vous jugez sûr, ou apportez-le imprimé.</p>
+    <div class="rangee"><button class="btn plein" type="button">Télécharger le dossier (PDF)</button>
+      <button class="btn" type="button">Version imprimable</button></div>
+    <p class="pourquoi sans" style="font-size:.8rem">MAAT garde seulement la trace de l'export (date, rubriques), pas le document. Ici, en maquette, rien n'est généré.</p>
+  </div>
+  <p class="note"><b>Plus tard, à étudier :</b> un lien sécurisé et temporaire, ou un dossier partagé si votre psychologue utilise MAAT. Votre psychologue n'a aucune obligation d'utiliser MAAT.</p>
+  <div class="rangee"><button class="btn" data-aller="orientation">← Revenir à l'orientation</button></div>
+</section>
+
+</main>
+
+<script>
+  const select = document.getElementById('choixEcran');
+  function aller(id) {
+    document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('actif', e.id === id));
+    select.value = id;
+    window.scrollTo(0, 0);
+  }
+  select.addEventListener('change', () => aller(select.value));
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-aller]');
+    if (c && !c.disabled) { e.preventDefault(); aller(c.dataset.aller); }
+  });
+
+  const libelles = { connaissance: 'mieux vous connaître', difficile: 'une période difficile', relations: 'vos relations',
+    repetition: 'des situations qui se répètent', direction: 'une nouvelle direction', pro: 'un accompagnement professionnel',
+    nesaispas: 'en parler', decouvrir: 'découvrir MAAT' };
+  const motifs = document.getElementById('motifs');
+  const texte = document.getElementById('texteLibre');
+  const btn = document.getElementById('continuer');
+  function maj() {
+    motifs.querySelectorAll('label').forEach(l => l.classList.toggle('coche', l.querySelector('input').checked));
+    const coches = [...motifs.querySelectorAll('input:checked')].map(i => i.value);
+    const ok = coches.length > 0 || texte.value.trim().length > 0;
+    btn.disabled = !ok;
+    document.getElementById('aideContinuer').style.visibility = ok ? 'hidden' : 'visible';
+    if (coches.length) {
+      const reco = coches.length > 1 || ['difficile','nesaispas'].some(c => coches.includes(c)) || texte.value.trim();
+      document.getElementById('carteEntretien').hidden = !reco && !coches.includes('connaissance') && !coches.includes('direction');
+      document.getElementById('raisonEntretien').textContent = coches.length > 1 ? 'Parce que vous avez coché plusieurs réponses'
+        : coches.includes('difficile') ? 'Parce que vous traversez une période difficile'
+        : coches.includes('nesaispas') ? 'Parce que vous ne savez pas encore exactement' : 'Si vous le souhaitez';
+      document.getElementById('carteRelations').hidden = !coches.includes('relations');
+      document.getElementById('carteRepetition').hidden = !coches.includes('repetition');
+    }
+    document.getElementById('precisionPro').hidden = !coches.includes('pro');
+    document.getElementById('noteDifficile').hidden = !coches.includes('difficile');
+    if (coches.length) document.getElementById('resumeMotifs').textContent = coches.map(c => libelles[c]).join(' · ');
+  }
+  const suites = {
+    recherche: '<p class="pourquoi">Nous vous présentons les possibilités d\'accompagnement. C\'est un professionnel, pas MAAT, qui conviendra avec vous d\'un accompagnement. Un entretien d\'accueil peut aider à préciser votre demande.</p>',
+    rdv: '<p class="pourquoi">Un parcours préparatoire vous aide à clarifier ce que vous souhaitez dire et explorer. Vous décidez ensuite si vous en partagez une partie.</p><div class="rangee"><button class="btn plein" data-aller="preparer">Préparer mon rendez-vous</button></div>',
+    suivi: '<p class="pourquoi">Vous pouvez travailler entre les séances, à votre rythme. Ce que vous découvrez ici peut être apporté à votre psychologue : c\'est avec lui ou elle que se poursuit le travail thérapeutique. Vous pouvez aussi garder certains thèmes pour vos séances.</p><div class="rangee"><button class="btn plein" type="button">Commencer mon travail personnel</button></div>'
+  };
+  document.getElementById('situationsPro').addEventListener('change', e => {
+    document.querySelectorAll('#situationsPro label').forEach(l => l.classList.toggle('coche', l.querySelector('input').checked));
+    document.getElementById('suitePro').innerHTML = suites[e.target.value];
+  });
+  document.getElementById('copierMsg').addEventListener('click', async () => {
+    const t = document.querySelector('#preparer textarea').value;
+    try { await navigator.clipboard.writeText(t); document.getElementById('copieOk').textContent = 'Copié.'; }
+    catch { document.getElementById('copieOk').textContent = 'Copie impossible ici : sélectionnez le texte.'; }
+  });
+  motifs.addEventListener('change', maj); texte.addEventListener('input', maj);
+</script>
+</body>
 </html>

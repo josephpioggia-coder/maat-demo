@@ -45,3 +45,10 @@ exige un identifiant et un mot de passe avant de servir **tout** fichier, script
 4. Recommandé en plus : Settings → Deployment Protection → Vercel Authentication (gratuit) pour les déploiements de préversion.
 
 Ne jamais mettre de donnée réelle dans ce dépôt.
+
+## Pages du site (depuis le 13/12/2026)
+
+- `/` : accueil du participant « Qu'est-ce qui vous amène ici aujourd'hui ? » — maquette statique (`index.html`,
+  source : `maat/specification/accueil/maquette-accueil.html`), tout en mode Simulé, aucune IA ni voix réelle.
+- `/presentation/` : l'application de démonstration (ancien accueil et tous les écrans), inchangée. Les anciens liens
+  `/#ecran` sont renvoyés vers `/presentation/#ecran`.
