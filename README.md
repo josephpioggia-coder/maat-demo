@@ -37,7 +37,7 @@ npm run build    # construction (contrôle de Core inclus)
 
 Cette branche est une copie de la version de démonstration figée (61cfabb) dont la protection par mot de passe
 (`middleware.ts`) a été RETIRÉE, à la demande de Joseph (13/12/2026), pour qu'un tiers puisse consulter la démo.
-Elle ne contient que le cas fictif. Elle se déploie comme un **second projet Vercel** ; le projet protégé
+Elle ne contient que le cas fictif (aucune donnée réelle). Elle se déploie comme un **second projet Vercel** ; le projet protégé
 (branche `claude/project-thread-dc3o6u`) ne change pas. Ne jamais fusionner cette branche dans la branche protégée.
 
 Ne jamais mettre de donnée réelle dans ce dépôt.
