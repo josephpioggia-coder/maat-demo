@@ -1,6 +1,6 @@
-# Autres listes de CORE-002 V0.1.1, recopiées. Chaque bloc cite sa section.
+# Autres listes de CORE-002 V0.2.0, recopiées. Chaque bloc cite sa section.
 type: referentiel_epistemologique
-source: CORE-002@0.1.1
+source: CORE-002@0.2.0
 domaines_connaissance:   # § 3
   - { id: subjective, libelle: La connaissance subjective }
   - { id: intersubjective, libelle: La connaissance intersubjective }

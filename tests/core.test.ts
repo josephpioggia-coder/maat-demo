@@ -20,12 +20,12 @@ describe('contrôle de MAAT Core', () => {
   })
 })
 
-describe('CORE-001 et CORE-002 V0.1.1', () => {
+describe('CORE-001 V0.1.1 et CORE-002 V0.2.0', () => {
   const { manifeste } = construireCore('core')
   it('textes intégraux déposés, statut « propose », aucune validation acquise', () => {
-    for (const id of ['CORE-001', 'CORE-002']) {
+    for (const [id, version] of [['CORE-001', '0.1.1'], ['CORE-002', '0.2.0']]) {
       const d = manifeste.documents.find((x: { id: string }) => x.id === id)
-      expect(d.version).toBe('0.1.1')
+      expect(d.version).toBe(version)
       expect(d.statut).toBe('propose')
       expect(d.validations).toEqual({ strategique: null, informatique: null, clinique: null })
       expect(d.empreinte_sha256).toMatch(/^[0-9a-f]{64}$/)

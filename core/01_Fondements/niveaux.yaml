@@ -1,7 +1,7 @@
-# CORE-002 V0.1.1 § 7, libellés recopiés. Le « plafond_ia » et le champ « auteur » sont des règles d'application
+# CORE-002 V0.2.0 § 7, libellés recopiés. Le « plafond_ia » et le champ « auteur » sont des règles d'application
 # dérivées de CORE-001 art. 10-12 et CORE-002 § 7-8 (et non du texte du § 7 lui-même).
 type: niveaux
-source: CORE-002@0.1.1
+source: CORE-002@0.2.0
 progression_obligatoire: false
 niveaux:
   - { id: N0, libelle: Expression, definition: "Le sujet exprime librement son expérience.", auteur: sujet }

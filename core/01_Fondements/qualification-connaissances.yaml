@@ -1,0 +1,43 @@
+# CORE-002 V0.2.0 § 12 bis et § 12 ter, libellés recopiés (D56, D61).
+# Qualifie les CONNAISSANCES GÉNÉRALES (Book, cahiers, Academy, corpus des agents). Les connaissances personnelles
+# du sujet n'utilisent pas ces axes : catégories E01–E21, statuts § 6, niveaux N0–N5.
+type: qualification_connaissances
+source: CORE-002@0.2.0
+axes:
+  - id: origine
+    libelle: Origine
+    objet: Provenance
+    multiple: true
+    valeurs: [scientifique, clinique ou professionnelle, philosophique, traditionnelle, expérientielle]
+  - id: nature
+    libelle: Nature
+    objet: Type de connaissance
+    multiple: false
+    valeurs: [fait, théorie, modèle, hypothèse, principe, pratique, métaphore]
+  - id: etayage
+    libelle: Étayage empirique
+    objet: Solidité des données disponibles
+    multiple: false
+    par_usage: true
+    valeurs:
+      - { id: solidement_etayee, libelle: Solidement étayée, definition: "Données convergentes et suffisamment robustes" }
+      - { id: partiellement_etayee, libelle: Partiellement étayée, definition: "Données favorables, mais limitées" }
+      - { id: insuffisamment_etayee, libelle: Insuffisamment étayée, definition: "Données disponibles ne permettant pas de soutenir suffisamment la proposition" }
+      - { id: resultats_contradictoires, libelle: Résultats contradictoires, definition: "Données empiriques divergentes" }
+      - { id: contredite, libelle: Contredite, definition: "Données pertinentes allant substantiellement à l'encontre de la proposition" }
+      - { id: non_evaluee, libelle: Non évaluée, definition: "Absence identifiée d'évaluation empirique pertinente" }
+      - { id: indeterminee, libelle: Étayage indéterminé, definition: "Informations insuffisantes pour déterminer l'état des connaissances" }
+      - { id: non_applicable, libelle: Non applicable, definition: "Proposition ne relevant pas, par sa nature, d'une évaluation empirique" }
+    # Sans source vérifiable, l'IA indique « indeterminee », jamais « non_evaluee » (§ 12 bis, règles d'application).
+    valeur_ia_sans_source: indeterminee
+  - id: debat
+    libelle: État du débat
+    objet: Réception dans les communautés compétentes
+    multiple: false
+    valeurs: [consensuelle, discutée, controversée, état du débat non établi]
+    valeur_ia_sans_source: état du débat non établi
+registres:
+  - { id: general, libelle: Connaissances générales, qualification: "quatre axes du § 12 bis" }
+  - { id: personnel, libelle: Connaissances personnelles, qualification: "catégories E01–E21, statuts § 6, niveaux N0–N5" }
+# À définir (précision éditoriale de Joseph, 19/12/2026, non bloquante) : définitions précises de « fait »,
+# « hypothèse » et « principe » pour un usage homogène par les agents.

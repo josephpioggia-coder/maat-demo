@@ -1,18 +1,18 @@
 ---
 id: CORE-003
 titre: Méthodologie générale de l'auto-analyse thérapeutique
-version: 0.1.0
+version: 0.2.0
 statut: propose
 validations:
   strategique: null
   informatique: null
   clinique: null
-decisions: [D4, D26, D33]
-depend_de: [CORE-001@0.1.1, CORE-002@0.1.1]
+decisions: [D4, D26, D33, D53, D54, D55, D57]
+depend_de: [CORE-001@0.1.1, CORE-002@0.2.0]
 fictif: false
-empreinte_sha256: e730c6124a26b1f4838e7867af0851aecce4d01c50ed1d10c20aa4cb3b6c1b4e
+empreinte_sha256: 67e1bc57fce9f60d495a6bc649e888392ce81ae01b10c6a519a592ccbf305151
 donnees: [methodologie.yaml, relations-proposees.yaml]
-redaction: "Joseph et Eunovia — texte intégral V0.1.0 reçu le 10/12/2026, reproduit sans modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
+redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
 ---
 # MAAT CORE
 ## CORE-003 — Méthodologie générale de l'auto-analyse thérapeutique
@@ -137,6 +137,16 @@ L'intelligence artificielle peut suggérer une orientation, mais ne peut décide
 
 ## 5. Le cycle méthodologique MAAT
 
+### 5.1. Principe directeur
+
+Comprendre une expérience et modifier l'état dans lequel elle maintient le sujet sont deux registres distincts.
+
+L'élaboration d'une compréhension et l'expérimentation d'une modification relèvent d'opérations différentes. MAAT les articule sans présumer que l'une entraîne l'autre. L'expérimentation permet au sujet d'observer, pour lui-même, ce qui change et ce qui ne change pas.
+
+Ce principe ne constitue pas une promesse d'effet thérapeutique.
+
+### 5.2. Les opérations
+
 Le protocole général comprend huit opérations fondamentales :
 
 1. Expression.
@@ -155,6 +165,40 @@ Elles ne doivent pas être interprétées comme huit étapes rigides devant néc
 Une observation nouvelle peut conduire à reprendre une hypothèse ancienne. Une expérimentation peut révéler une contradiction. Une intervention clinique peut modifier les objectifs du travail personnel.
 
 Le sujet doit pouvoir revenir à une opération antérieure sans que ce retour soit considéré comme un échec.
+
+### 5.3. Représentation pédagogique du cycle
+
+Pour l'enseignement et la lecture, notamment dans le Manuel d'AutoAnalyse Thérapeutique et les cahiers, le cycle peut être représenté en cinq étapes : Observer, Comprendre, Expérimenter, Évaluer, Intégrer, l'intégration réorientant l'observation. L'appropriation personnelle (M06) y figure comme point d'articulation visible entre la compréhension et l'expérimentation, sans constituer une sixième étape ; le regard clinique peut y intervenir lorsque le cadre le nécessite.
+
+Cette représentation simplifiée ne remplace pas les opérations M01 à M08, qui demeurent la référence.
+
+| Élément de la représentation | Opérations |
+|---|---|
+| Observer | M01 Expression libre, M02 Description et clarification |
+| Comprendre | M03 Exploration longitudinale, M04 Construction des hypothèses, M05 Confrontation épistémologique et théorique |
+| Point d'articulation : appropriation personnelle | M06 (et examen clinique lorsque le cadre le nécessite) |
+| Expérimenter | M07 Expérimentation personnelle |
+| Évaluer | M08 Évaluation et révision |
+| Intégrer | M08 Intégration |
+
+Schéma de référence :
+
+```mermaid
+flowchart TD
+    A["Observer — M01, M02"] --> B["Comprendre — M03, M04, M05"]
+    B --> C["Appropriation personnelle — M06"]
+    C --> D["Expérimenter — M07"]
+    D --> E["Évaluer — M08"]
+    E --> F["Intégrer — M08"]
+    F --> A
+    G["Regard clinique si nécessaire"] -.-> C
+```
+
+Toute présentation de ce cycle précise que :
+
+- la boucle peut reprendre à n'importe quelle étape ;
+- « Comprendre » inclut la confrontation des hypothèses aux connaissances disponibles et à d'autres explications ;
+- le regard clinique intervient selon le cadre du parcours (M06, carrefours cliniques).
 
 ## 6. Opération M01 — Expression libre
 
@@ -447,6 +491,8 @@ L'expérimentation ne vise pas nécessairement à modifier le comportement du su
 
 Elle peut également permettre de mieux observer une situation, de reconnaître une ressource ou de vérifier la pertinence d'une représentation.
 
+L'expérimentation met en œuvre le principe directeur du § 5.1.
+
 ### Modalités possibles
 
 - Observation dans une situation quotidienne.
@@ -472,6 +518,15 @@ Toute expérimentation doit être :
 - Associée à des critères d'observation explicites.
 
 Les interventions comportant un risque clinique significatif, notamment les exercices d'exposition thérapeutique ou de confrontation à des expériences traumatiques, ne peuvent être prescrites de manière autonome par l'IA.
+
+Les pratiques corporelles, respiratoires, attentionnelles, sensorielles ou expressives proposées sous forme de fiches sont en outre accompagnées :
+
+- de leurs contre-indications connues ;
+- de signaux d'arrêt ;
+- des conditions de recours à un professionnel qualifié, notamment un médecin en cas de doute sur l'état de santé ;
+- d'un renvoi au protocole de vigilance et de gestion des situations critiques.
+
+Ces fiches font l'objet d'une relecture médicale et clinique préalable avant toute utilisation auprès de personnes réelles.
 
 ### Fiche d'expérimentation
 
@@ -566,6 +621,31 @@ Ces dimensions constituent des portes d'entrée dans le fonctionnement humain et
 Cette cartographie est évolutive et doit pouvoir être adaptée aux objectifs du sujet.
 
 Aucune dimension ne doit être explorée obligatoirement lorsque sa mobilisation n'est pas pertinente ou souhaitée.
+
+### 14.1. Regroupements pédagogiques
+
+Les quatorze dimensions demeurent la référence méthodologique. Pour l'enseignement, le Manuel d'AutoAnalyse Thérapeutique et les cahiers peuvent les présenter en cinq regroupements :
+
+| Regroupement | Dimensions principales |
+|---|---|
+| Cognitif | D04 |
+| Émotionnel | D03, D08 |
+| Psychocorporel | D02 |
+| Relationnel | D06, D05 (schémas relationnels) |
+| Existentiel | D07, D11 |
+
+Les dimensions D01, D09, D10, D12, D13 et D14, ainsi que la part comportementale de D05, sont présentées comme transversales aux regroupements. Un regroupement ne constitue ni une catégorie de données ni une typologie, et n'entraîne aucune perte de richesse analytique : l'exploration et les données restent rattachées aux quatorze dimensions.
+
+### 14.2. Notions préservées
+
+Certaines notions ne forment pas une dimension propre mais demeurent explicitement objets d'exploration :
+
+| Notion | Rattachement |
+|---|---|
+| Identité | D01 Biographique et D11 Existentielle et spirituelle |
+| Finitude, pertes et séparations | D11 Existentielle et spirituelle |
+| Polarités | Section 16, transversales à toutes les dimensions |
+| Contradictions | Section 16 et catégorie E15 de CORE-002, transversales à toutes les dimensions |
 
 ## 15. Interactions entre dimensions
 
@@ -1270,3 +1350,5 @@ Les modalités de supervision, de gestion des situations critiques et de validat
 ## Historique des versions
 
 V0.1.0 — Première rédaction structurée de la méthodologie générale, intégrant les principes de CORE-001 et CORE-002 ainsi que les orientations architecturales et cliniques précédemment formulées.
+
+V0.2.0 — Révision ciblée : principe directeur distinguant compréhension et modification (§ 5.1), représentation pédagogique du cycle en cinq étapes avec l'appropriation personnelle comme point d'articulation et correspondance avec M01–M08 (§ 5.3), sécurité des pratiques dans M07, regroupements pédagogiques des dimensions et notions préservées (§ 14.1, § 14.2) (D53, D54, D55, D57).

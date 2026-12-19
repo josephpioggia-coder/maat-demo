@@ -1,18 +1,18 @@
 ---
 id: CORE-002
 titre: Référentiel épistémologique
-version: 0.1.1
+version: 0.2.0
 statut: propose
 validations:
   strategique: null
   informatique: null
   clinique: null
-decisions: [D4, D26, D33, D34]
+decisions: [D4, D26, D33, D34, D56, D61]
 depend_de: [CORE-001@0.1.1]
 fictif: false
-empreinte_sha256: a1dfc0b2e2bac5cdf428c061d62a47691623d2df2260dbe04ec18b216b8743a1
-donnees: [categories-epistemologiques.yaml, niveaux.yaml, systemes-validation.yaml, referentiel-epistemologique.yaml]
-redaction: "Joseph et Eunovia — texte intégral V0.1.1 reçu le 10/12/2026, reproduit sans modification sous ce bloc"
+empreinte_sha256: bd067b25dcbe985a96b78a9e20bab04dec793a8b4fe34a21a6f794b0dbbdb07e
+donnees: [categories-epistemologiques.yaml, niveaux.yaml, systemes-validation.yaml, referentiel-epistemologique.yaml, qualification-connaissances.yaml]
+redaction: "Joseph et Eunovia — V0.1.1 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D56, D61), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). Texte reproduit sans autre modification sous ce bloc"
 ---
 # MAAT CORE
 ## CORE-002 — Référentiel épistémologique
@@ -362,6 +362,69 @@ L'IA ne doit pas inventer de références ni attribuer à une publication des co
 
 Lorsqu'une source ne peut être consultée ou vérifiée, cette limite doit être explicitement signalée.
 
+## 12 bis. Qualification des connaissances générales
+
+Les connaissances et pratiques générales mobilisées par MAAT — dans le Manuel d'AutoAnalyse Thérapeutique, les cahiers, l'Academy et le corpus de référence mis à disposition des agents — sont qualifiées selon quatre axes indépendants. Aucun axe ne se déduit d'un autre.
+
+### Axe 1 — Origine
+
+Provenance de la connaissance ou de la pratique : scientifique, clinique ou professionnelle, philosophique, traditionnelle, expérientielle.
+
+Une même connaissance peut avoir plusieurs origines. La tradition est un statut d'origine : elle ne constitue ni une preuve ni une absence de preuve.
+
+### Axe 2 — Nature
+
+Type de connaissance : fait, théorie, modèle, hypothèse, principe, pratique, métaphore.
+
+Un modèle théorique ou une hypothèse exploratoire désignent une nature, non un niveau de preuve.
+
+### Axe 3 — Étayage empirique
+
+Solidité des données disponibles :
+
+| Qualification | Signification |
+|---|---|
+| Solidement étayée | Données convergentes et suffisamment robustes |
+| Partiellement étayée | Données favorables, mais limitées |
+| Insuffisamment étayée | Données disponibles ne permettant pas de soutenir suffisamment la proposition |
+| Résultats contradictoires | Données empiriques divergentes |
+| Contredite | Données pertinentes allant substantiellement à l'encontre de la proposition |
+| Non évaluée | Absence identifiée d'évaluation empirique pertinente |
+| Étayage indéterminé | Informations insuffisantes pour déterminer l'état des connaissances |
+| Non applicable | Proposition ne relevant pas, par sa nature, d'une évaluation empirique |
+
+L'étayage est apprécié pour un usage ou une question précise. Une pratique peut être solidement étayée pour un usage et non évaluée pour un autre ; la qualification indique alors chaque usage séparément.
+
+« Non évaluée » suppose que l'absence d'évaluation ait été identifiée à partir de sources pertinentes. Le fait de ne pas avoir trouvé de recherche ne permet pas de conclure qu'il n'en existe pas : la qualification est alors « étayage indéterminé ».
+
+« Non applicable » concerne notamment les propositions philosophiques, éthiques ou métaphoriques.
+
+### Axe 4 — État du débat
+
+Réception de la proposition dans les communautés compétentes : consensuelle, discutée, controversée, état du débat non établi.
+
+L'état du débat est distinct de l'étayage empirique : un consensus n'est pas une preuve, une controverse n'est pas une réfutation. Le débat peut porter sur les données, sur leur interprétation ou sur la nature même de la proposition ; une connaissance largement étayée peut demeurer discutée quant à son interprétation.
+
+### Règles d'application
+
+- Chaque qualification mentionne ses sources, conformément à la section 12. Une source non consultée ou non vérifiée est signalée comme telle.
+- L'IA ne peut attribuer un niveau d'étayage ou un état du débat sans source vérifiable ; à défaut, elle indique « étayage indéterminé » ou « état du débat non établi », jamais « non évaluée ».
+- La liste des types de sources de la section 12 (résultats empiriques, synthèses, recommandations, modèles théoriques, propositions philosophiques, opinions d'experts, témoignages, analogies et métaphores) décrit la nature des documents consultés ; elle ne remplace pas les axes ci-dessus.
+- L'expérience du sujet ne fait pas partie de ces axes : elle relève du registre des connaissances personnelles (§ 12 ter).
+
+## 12 ter. Connaissances générales et connaissances personnelles
+
+MAAT distingue deux registres de connaissance, qui ont chacun leur statut propre :
+
+| Registre | Objet | Qualification et validation |
+|---|---|---|
+| Connaissances générales | Connaissances et pratiques présentées au sujet ou mobilisées par les agents | Quatre axes du § 12 bis |
+| Connaissances personnelles | Expérience du sujet : observations, sensations, interprétations, hypothèses et résultats personnels | Catégories E01 à E21 (§ 4), statuts épistémologiques (§ 6), niveaux de validation N0 à N5 (§ 7) |
+
+L'expérience du sujet n'est pas soumise aux critères de qualification des connaissances générales et n'est jamais convertie en étayage empirique. Inversement, l'étayage d'une connaissance générale ne valide pas une hypothèse personnelle qui s'y réfère, et un avis professionnel de niveau N4 ou N5 ne modifie pas l'étayage d'une connaissance générale.
+
+Le terme « validation » est réservé aux niveaux N0 à N5 et aux trois systèmes de validation (§ 8).
+
 ## 13. Continuité longitudinale et transversalité
 
 Toute nouvelle analyse doit pouvoir être confrontée aux productions antérieures pertinentes du sujet.
@@ -563,6 +626,9 @@ L'application doit prévoir :
 - La distinction entre avis thérapeutiques historiques et avis en vigueur.
 - Un mécanisme de documentation des divergences épistémologiques.
 - La possibilité de rattacher chaque production à la version du référentiel utilisée.
+- Un registre configurable des quatre axes de qualification des connaissances générales (§ 12 bis), avec origine multiple et étayage répétable par usage.
+- L'affichage, pour chaque connaissance générale présentée au sujet, de son origine, de sa nature, de son étayage, de l'état du débat et de ses sources.
+- La séparation, dans les données et à l'écran, des connaissances générales et des connaissances personnelles (§ 12 ter).
 
 Les catégories, statuts et protocoles doivent, autant que possible, être définis dans des configurations versionnées indépendantes du code applicatif.
 
@@ -570,3 +636,4 @@ Les catégories, statuts et protocoles doivent, autant que possible, être défi
 
 - V0.1.0 : rédaction initiale, 18 sections.
 - V0.1.1 : consolidation des règles relatives à l'accès longitudinal, au contrôle des sources, à l'indépendance épistémologique et à l'historique thérapeutique ; intégration des annexes fonctionnelles et informatiques.
+- V0.2.0 : ajout de la qualification des connaissances générales en quatre axes indépendants (origine, nature, étayage empirique, état du débat) et de la distinction entre connaissances générales et connaissances personnelles (D56, D61).

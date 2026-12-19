@@ -1,6 +1,6 @@
-# CORE-002 V0.1.1 § 8 (et CORE-001 art. 11). « Ces trois systèmes doivent rester distincts dans l'application. »
+# CORE-002 V0.2.0 § 8 (et CORE-001 art. 11). « Ces trois systèmes doivent rester distincts dans l'application. »
 type: systemes_validation
-source: CORE-002@0.1.1
+source: CORE-002@0.2.0
 systemes:
   - id: formative
     libelle: Validation formative
