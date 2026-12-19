@@ -38,7 +38,7 @@ describe('CORE-002 V0.2.0 — qualification des connaissances générales', () =
 describe('CORE-003 V0.2.0 — principe, cycle pédagogique, sécurité, dimensions', () => {
   const d = doc('CORE-003')
   it('version et dépendance à jour', () => {
-    expect(d.version).toBe('0.2.0')
+    expect(d.version).toBe('0.2.1')
     expect(d.depend_de).toContain('CORE-002@0.2.0')
     expect(d.decisions).toEqual(expect.arrayContaining(['D53', 'D54', 'D55', 'D57']))
   })
@@ -50,6 +50,10 @@ describe('CORE-003 V0.2.0 — principe, cycle pédagogique, sécurité, dimensio
   })
   it('M07 : contre-indications, signaux d\'arrêt, recours, protocole de crise, relecture préalable', () => {
     for (const t of ['contre-indications connues', "signaux d'arrêt", 'recours à un professionnel qualifié', 'protocole de vigilance', 'relecture médicale et clinique préalable']) expect(d.corps).toContain(t)
+  })
+  it('§ 32 : protocole de crise validé avant toute mise à disposition, autonome comme accompagné (V0.2.1)', () => {
+    expect(d.corps).toContain("avant toute mise à disposition du dispositif auprès de personnes réelles, qu'il s'agisse du parcours autonome ou du parcours thérapeutique accompagné")
+    expect(d.corps).not.toContain('Ce protocole doit être validé avant toute utilisation réelle du parcours thérapeutique.')
   })
   it('quatorze dimensions de référence et notions préservées', () => {
     expect((manifeste.donnees as any).methodologie.dimensions.liste).toHaveLength(14)

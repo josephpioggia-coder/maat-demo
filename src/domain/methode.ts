@@ -1,4 +1,4 @@
-// Règles de CORE-003 (V0.2.0, proposé) traduites en fonctions pures, testées par tests/acceptation-core003.test.ts.
+// Règles de CORE-003 (V0.2.1, proposé) traduites en fonctions pures, testées par tests/acceptation-core003.test.ts.
 // Aucune de ces règles n'est validée scientifiquement, cliniquement ni juridiquement : elles traduisent le texte
 // tel qu'il a été reçu, pour que la démonstration s'y tienne et qu'un écart soit visible dans un test.
 import type { Role } from './acces'

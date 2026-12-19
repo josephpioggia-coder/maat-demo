@@ -1,18 +1,18 @@
 ---
 id: CORE-003
 titre: Méthodologie générale de l'auto-analyse thérapeutique
-version: 0.2.0
+version: 0.2.1
 statut: propose
 validations:
   strategique: null
   informatique: null
   clinique: null
-decisions: [D4, D26, D33, D53, D54, D55, D57]
+decisions: [D4, D7, D26, D33, D53, D54, D55, D57, D58]
 depend_de: [CORE-001@0.1.1, CORE-002@0.2.0]
 fictif: false
-empreinte_sha256: 67e1bc57fce9f60d495a6bc649e888392ce81ae01b10c6a519a592ccbf305151
+empreinte_sha256: 4d663be169e05867c5ed4942c0d04abc985cb0f0bda693751f660e771fadfe62
 donnees: [methodologie.yaml, relations-proposees.yaml]
-redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
+redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). V0.2.1 : correction du § 32 demandée par Joseph le 19/12/2026. Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
 ---
 # MAAT CORE
 ## CORE-003 — Méthodologie générale de l'auto-analyse thérapeutique
@@ -1035,7 +1035,7 @@ Le dispositif doit prévoir des modalités d'orientation vers les ressources hum
 
 Les règles opérationnelles relèvent du protocole clinique de vigilance et de gestion des situations critiques.
 
-Ce protocole doit être validé avant toute utilisation réelle du parcours thérapeutique.
+Ce protocole doit être validé avant toute mise à disposition du dispositif auprès de personnes réelles, qu'il s'agisse du parcours autonome ou du parcours thérapeutique accompagné.
 
 ## 33. Respect des tiers
 
@@ -1352,3 +1352,5 @@ Les modalités de supervision, de gestion des situations critiques et de validat
 V0.1.0 — Première rédaction structurée de la méthodologie générale, intégrant les principes de CORE-001 et CORE-002 ainsi que les orientations architecturales et cliniques précédemment formulées.
 
 V0.2.0 — Révision ciblée : principe directeur distinguant compréhension et modification (§ 5.1), représentation pédagogique du cycle en cinq étapes avec l'appropriation personnelle comme point d'articulation et correspondance avec M01–M08 (§ 5.3), sécurité des pratiques dans M07, regroupements pédagogiques des dimensions et notions préservées (§ 14.1, § 14.2) (D53, D54, D55, D57).
+
+V0.2.1 — Mise en conformité du § 32 avec les décisions D7 et D58 : la validation du protocole de vigilance et de gestion des situations critiques est requise avant toute mise à disposition auprès de personnes réelles, en parcours autonome comme en parcours thérapeutique accompagné (correction demandée par Joseph le 19/12/2026, sans nouvel arbitrage).

@@ -1,7 +1,7 @@
-# Configuration tirée de CORE-003 V0.2.0. Libellés et listes recopiés du texte ; chaque bloc cite sa section.
+# Configuration tirée de CORE-003 V0.2.1. Libellés et listes recopiés du texte ; chaque bloc cite sa section.
 # Les champs marqués « derive: true » sont des règles d'application déduites par Claude (à valider), pas du texte.
 type: methodologie
-source: CORE-003@0.2.0
+source: CORE-003@0.2.1
 
 cycle:                       # § 5
   recursif: true
