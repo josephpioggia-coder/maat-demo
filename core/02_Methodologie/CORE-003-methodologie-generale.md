@@ -1,7 +1,7 @@
 ---
 id: CORE-003
 titre: Méthodologie générale de l'auto-analyse thérapeutique
-version: 0.2.1
+version: 0.3.0
 statut: propose
 validations:
   strategique: null
@@ -10,9 +10,9 @@ validations:
 decisions: [D4, D7, D26, D33, D53, D54, D55, D57, D58]
 depend_de: [CORE-001@0.1.1, CORE-002@0.2.0]
 fictif: false
-empreinte_sha256: 4d663be169e05867c5ed4942c0d04abc985cb0f0bda693751f660e771fadfe62
+empreinte_sha256: 2b373ef218b333d03c86ab1bc0548b21b2baeacfacf727149dfc8a717c880417
 donnees: [methodologie.yaml, relations-proposees.yaml]
-redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). V0.2.1 : correction du § 32 demandée par Joseph le 19/12/2026. Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
+redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). V0.2.1 : correction du § 32 demandée par Joseph le 19/12/2026. V0.3.0 : § 17.1, principe du coin de ciel bleu (D78), proposé par Joseph, libellé par Claude, intégration confirmée par Joseph le 20/12/2026. Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
 ---
 # MAAT CORE
 ## CORE-003 — Méthodologie générale de l'auto-analyse thérapeutique
@@ -702,6 +702,23 @@ Il peut constituer une expérience possédant une valeur propre pour le sujet.
 
 L'épanouissement personnel ne doit pas être défini à partir d'une norme universelle imposée par l'application.
 
+### 17.1. Principe du coin de ciel bleu
+
+MAAT reconnaît les dimensions douloureuses de l'existence sans jamais y enfermer la personne. Quels que soient les sujets abordés, la méthode veille également à préserver une ouverture vers les ressources, les aspirations, les possibilités d'évolution, le plaisir et l'épanouissement.
+
+Il ne s'agit ni de nier la souffrance, ni de demander à une personne qui souffre de penser positivement. Il s'agit de ne jamais réduire l'existence d'une personne à ce qui la fait souffrir.
+
+Ce principe est perceptible à chaque niveau du parcours (accueil, motif de présence, thème d'exploration, situation, auto-analyse, bilan), notamment par des phrases d'ouverture, dans les conditions suivantes :
+
+- Aucune phrase d'ouverture n'est présentée sur l'écran d'aide urgente ni pendant un échange de vigilance (§ 32).
+- Pour les situations sensibles, notamment les violences, le deuil et l'épuisement, les formulations sont relues par des professionnels qualifiés avant toute mise à disposition auprès de personnes réelles.
+- La personne peut masquer les phrases d'ouverture.
+- Les questions d'ouverture ne présupposent ni l'origine, ni la cause, ni l'histoire de ce que vit la personne.
+- Une phrase d'ouverture est un encouragement : elle ne constitue ni une affirmation sur la personne, ni une promesse de résultat.
+- Les phrases d'ouverture sont des formulations originales de MAAT, constituées progressivement et rattachées aux thèmes et aux situations.
+
+Devise : « La part d'ombre de notre existence ne constitue jamais la totalité de notre ciel. »
+
 ---
 
 # PARTIE IV — ORGANISATION DU TRAVAIL PERSONNEL
@@ -1354,3 +1371,5 @@ V0.1.0 — Première rédaction structurée de la méthodologie générale, int�
 V0.2.0 — Révision ciblée : principe directeur distinguant compréhension et modification (§ 5.1), représentation pédagogique du cycle en cinq étapes avec l'appropriation personnelle comme point d'articulation et correspondance avec M01–M08 (§ 5.3), sécurité des pratiques dans M07, regroupements pédagogiques des dimensions et notions préservées (§ 14.1, § 14.2) (D53, D54, D55, D57).
 
 V0.2.1 — Mise en conformité du § 32 avec les décisions D7 et D58 : la validation du protocole de vigilance et de gestion des situations critiques est requise avant toute mise à disposition auprès de personnes réelles, en parcours autonome comme en parcours thérapeutique accompagné (correction demandée par Joseph le 19/12/2026, sans nouvel arbitrage).
+
+V0.3.0 — Ajout du § 17.1, principe du coin de ciel bleu : ne jamais réduire l'existence d'une personne à ce qui la fait souffrir ; phrases d'ouverture à chaque niveau, avec leurs conditions (vigilance, relecture des situations sensibles, possibilité de les masquer, questions sans présupposé, encouragement et non affirmation) (D78, confirmée par Joseph le 20/12/2026).

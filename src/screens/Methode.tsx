@@ -48,7 +48,7 @@ export function Moteur({ aller }: { aller: (id: string) => void }) {
   const b = (id: string) => m.boucles.find((x) => x.id === id)!
   return (
     <>
-      <p className="chapeau">Le moteur de MAAT, tel que le décrit CORE-003 V0.2.1 (proposé, non validé scientifiquement,
+      <p className="chapeau">Le moteur de MAAT, tel que le décrit CORE-003 V0.3.0 (proposé, non validé scientifiquement,
         cliniquement ni juridiquement) : huit opérations qui se répètent sans ordre imposé, et trois boucles qui avancent
         chacune selon sa propre logique.</p>
 

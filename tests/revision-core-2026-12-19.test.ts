@@ -38,7 +38,7 @@ describe('CORE-002 V0.2.0 — qualification des connaissances générales', () =
 describe('CORE-003 V0.2.0 — principe, cycle pédagogique, sécurité, dimensions', () => {
   const d = doc('CORE-003')
   it('version et dépendance à jour', () => {
-    expect(d.version).toBe('0.2.1')
+    expect(d.version).toBe('0.3.0')
     expect(d.depend_de).toContain('CORE-002@0.2.0')
     expect(d.decisions).toEqual(expect.arrayContaining(['D53', 'D54', 'D55', 'D57']))
   })
@@ -59,5 +59,11 @@ describe('CORE-003 V0.2.0 — principe, cycle pédagogique, sécurité, dimensio
     expect((manifeste.donnees as any).methodologie.dimensions.liste).toHaveLength(14)
     expect(d.corps).toContain('### 14.2. Notions préservées')
     for (const n of ['Identité', 'Finitude', 'Polarités', 'Contradictions']) expect(d.corps).toContain(`| ${n}`)
+  })
+  it('§ 17.1 : principe du coin de ciel bleu et ses conditions (V0.3.0, D78)', () => {
+    expect(d.corps).toContain('### 17.1. Principe du coin de ciel bleu')
+    expect(d.corps).toContain("ne jamais réduire l'existence d'une personne à ce qui la fait souffrir")
+    expect(d.corps).toContain("Aucune phrase d'ouverture n'est présentée sur l'écran d'aide urgente ni pendant un échange de vigilance")
+    expect(d.corps).toContain("La personne peut masquer les phrases d'ouverture.")
   })
 })
