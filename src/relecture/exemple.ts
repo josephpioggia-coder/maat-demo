@@ -32,9 +32,9 @@ function campagneSrda(): Campagne {
   const i = instrument('srda', '0.1')
   const x = (jour: string, par = ARBITRE) => ({ par, le: le(jour) })
   let c: Campagne = { id: 'relecture-srda', instrument: 'srda', relecteurs: [], tours: [], avis: [], decisionsAvis: [], decisionsElements: [], journal: [] }
-  c = preparerTour(c, x('2027-01-04'), { instrument: i, seuils: SEUILS_PROPOSES })
-  for (const r of PANEL) c = inviter(c, x('2027-01-04'), 1, r)
-  c = ouvrirTour(c, x('2027-01-05'), 1)
+  c = preparerTour(c, x('2026-12-04'), { instrument: i, seuils: SEUILS_PROPOSES })
+  for (const r of PANEL) c = inviter(c, x('2026-12-04'), 1, r)
+  c = ouvrirTour(c, x('2026-12-05'), 1)
   const avis: Record<string, ContenuAvis> = {
     R1: avisFictif(i, {
       'srda.k2': { p: [3, 'Trois conduites différentes dans une seule phrase.'], c: [2, 'À quoi répondre si je choisis ma place mais pas mes vêtements ?'] },
@@ -76,11 +76,11 @@ function campagneSrda(): Campagne {
     }, { participationRedaction: true, conclusion: 'favorable' }),
   }
   let j = 8
-  for (const [code, a] of Object.entries(avis)) c = deposer(c, x(`2027-01-${String(j++).padStart(2, '0')}`, code), 1, code, a, CRITERES)
-  c = cloreTour(c, x('2027-01-18'), 1)
-  c = deciderAvis(c, x('2027-01-19'), 'T1-R8-1', 'E2', 'Déclare elle-même avoir participé à la rédaction de la version 0.1.')
-  c = deciderAvis(c, x('2027-01-19'), 'T1-R3-1', 'R1', `Note 4 aux ${i.elements.length} éléments, sans un seul commentaire.`)
-  c = deciderElement(c, x('2027-01-20'), 1, 'srda.k2', 'reformuler', 'R1, R2 et R6 : trois conduites dans une phrase.')
+  for (const [code, a] of Object.entries(avis)) c = deposer(c, x(`2026-12-${String(j++).padStart(2, '0')}`, code), 1, code, a, CRITERES)
+  c = cloreTour(c, x('2026-12-18'), 1)
+  c = deciderAvis(c, x('2026-12-19'), 'T1-R8-1', 'E2', 'Déclare elle-même avoir participé à la rédaction de la version 0.1.')
+  c = deciderAvis(c, x('2026-12-19'), 'T1-R3-1', 'S1', `Note 4 aux ${i.elements.length} éléments, sans un seul commentaire.`)
+  c = deciderElement(c, x('2026-12-20'), 1, 'srda.k2', 'reformuler', 'R1, R2 et R6 : trois conduites dans une phrase.')
   return c
 }
 
@@ -88,9 +88,9 @@ function campagneEssai(): Campagne {
   const i1 = instrument('essai', '0.1'), i2 = instrument('essai', '0.2')
   const x = (jour: string, par = ARBITRE) => ({ par, le: le(jour) })
   let c: Campagne = { id: 'relecture-essai', instrument: 'essai', relecteurs: [], tours: [], avis: [], decisionsAvis: [], decisionsElements: [], journal: [] }
-  c = preparerTour(c, x('2027-01-04'), { instrument: i1, seuils: SEUILS_PROPOSES })
-  for (const r of PANEL.slice(0, 5)) c = inviter(c, x('2027-01-04'), 1, r)
-  c = ouvrirTour(c, x('2027-01-05'), 1)
+  c = preparerTour(c, x('2026-12-04'), { instrument: i1, seuils: SEUILS_PROPOSES })
+  for (const r of PANEL.slice(0, 5)) c = inviter(c, x('2026-12-04'), 1, r)
+  c = ouvrirTour(c, x('2026-12-05'), 1)
   const fait = (t: string): Ecarts => ({ 'essai.fait': { p: [2, t] } })
   const t1: [string, ContenuAvis][] = [
     ['R1', avisFictif(i1, fait('« Pourquoi » demande une explication, pas un fait.'))],
@@ -99,15 +99,15 @@ function campagneEssai(): Campagne {
     ['R4', avisFictif(i1, fait('Mélange un fait et une interprétation.'))],
     ['R5', avisFictif(i1, { 'essai.emotion': { c: [3, 'Il peut y en avoir plusieurs.'] } })],
   ]
-  t1.forEach(([code, a], k) => { c = deposer(c, x(`2027-01-${String(6 + k).padStart(2, '0')}`, code), 1, code, a, CRITERES) })
-  c = cloreTour(c, x('2027-01-12'), 1)
-  c = deciderElement(c, x('2027-01-12'), 1, 'essai.fait', 'reformuler', 'Trois relecteurs sur cinq : ce n’est pas un fait.')
-  c = preparerTour(c, x('2027-01-13'), { instrument: i2, seuils: SEUILS_PROPOSES })
-  for (const r of PANEL.slice(0, 4)) c = inviter(c, x('2027-01-13'), 2, r)
-  c = ouvrirTour(c, x('2027-01-14'), 2)
-  c = deposer(c, x('2027-01-15', 'R1'), 2, 'R1', avisFictif(i2, {}, { conclusion: 'favorable' }), CRITERES)
-  c = deposer(c, x('2027-01-16', 'R2'), 2, 'R2', avisFictif(i2, { 'essai.fin': { c: [3, 'Préciser : après la soirée.'] } }, { conclusion: 'favorable' }), CRITERES)
-  c = deposer(c, x('2027-01-16', 'R4'), 2, 'R4', avisFictif(i2, { 'essai.emotion': { c: [3, 'Autoriser plusieurs réponses.'] } }), CRITERES)
+  t1.forEach(([code, a], k) => { c = deposer(c, x(`2026-12-${String(6 + k).padStart(2, '0')}`, code), 1, code, a, CRITERES) })
+  c = cloreTour(c, x('2026-12-12'), 1)
+  c = deciderElement(c, x('2026-12-12'), 1, 'essai.fait', 'reformuler', 'Trois relecteurs sur cinq : ce n’est pas un fait.')
+  c = preparerTour(c, x('2026-12-13'), { instrument: i2, seuils: SEUILS_PROPOSES })
+  for (const r of PANEL.slice(0, 4)) c = inviter(c, x('2026-12-13'), 2, r)
+  c = ouvrirTour(c, x('2026-12-14'), 2)
+  c = deposer(c, x('2026-12-15', 'R1'), 2, 'R1', avisFictif(i2, {}, { conclusion: 'favorable' }), CRITERES)
+  c = deposer(c, x('2026-12-16', 'R2'), 2, 'R2', avisFictif(i2, { 'essai.fin': { c: [3, 'Préciser : après la soirée.'] } }, { conclusion: 'favorable' }), CRITERES)
+  c = deposer(c, x('2026-12-16', 'R4'), 2, 'R4', avisFictif(i2, { 'essai.emotion': { c: [3, 'Autoriser plusieurs réponses.'] } }), CRITERES)
   return c
 }
 

@@ -15,9 +15,9 @@ export const REGLES: Regle[] = [
     justification: 'On ne peut pas être juge indépendant de son propre travail. Connaître l’auteur n’est pas un motif : ce lien est déclaré et publié.', origine: 'Proposition MAAT ; l’article évoque le manque d’objectivité (p. 82)' },
   { code: 'E3', effet: 'ecarte_du_calcul', libelle: 'Profil hors du panel défini avant l’ouverture',
     justification: 'Les relecteurs sont choisis pour une expertise avérée, scientifique, professionnelle ou vécue.', origine: 'Désormeaux-Moreau et al. (2020), p. 80' },
-  { code: 'R1', effet: 'non_reinvite', libelle: 'Notes uniformes, sans explication utile',
+  { code: 'S1', effet: 'non_reinvite', libelle: 'Notes uniformes, sans explication utile',
     justification: 'Des 4 partout n’aident pas à corriger l’instrument. Ils peuvent aussi être sincères : l’avis reste compté dans son tour.', origine: 'Désormeaux-Moreau et al. (2020), p. 83 ; Polit et al. (2007)' },
-  { code: 'R2', effet: 'non_reinvite', libelle: 'Incohérence constatée entre les notes et les commentaires',
+  { code: 'S2', effet: 'non_reinvite', libelle: 'Incohérence constatée entre les notes et les commentaires',
     justification: 'À établir par des exemples précis, cités dans le motif. L’avis reste compté dans son tour.', origine: 'Désormeaux-Moreau et al. (2020), p. 83' },
 ]
 
@@ -39,7 +39,7 @@ export function signaux(a: Avis, inst: InstrumentRelu, criteres: Critere[], tous
   if (a.interetFinancier) s.push({ code: 'E2', texte: 'Déclare un intérêt financier direct' })
   if (notes.length && new Set(notes.map((n) => n.valeur)).size === 1) {
     const commente = notes.some((n) => n.commentaire.trim()) || Object.values(a.exhaustivite).some((x) => x.ajouter.trim() || x.retirer.trim())
-    s.push({ code: 'R1', texte: `Note ${notes[0].valeur} partout, ${commente ? 'avec' : 'sans'} commentaire` })
+    s.push({ code: 'S1', texte: `Note ${notes[0].valeur} partout, ${commente ? 'avec' : 'sans'} commentaire` })
   }
   const attendues = inst.elements.length * criteres.length
   if (notes.length < attendues) s.push({ code: 'info', texte: `${attendues - notes.length} note(s) absente(s) : compté seulement là où il a noté` })
