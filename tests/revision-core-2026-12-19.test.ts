@@ -11,7 +11,7 @@ describe('CORE-002 V0.2.0 — qualification des connaissances générales', () =
   it('texte déposé avec empreinte, statut « propose »', () => {
     expect(erreurs).toEqual([])
     const d = doc('CORE-002')
-    expect(d.version).toBe('0.2.0')
+    expect(d.version).toBe('0.3.0')
     expect(d.statut).toBe('propose')
     expect(d.corps).toContain('## 12 bis. Qualification des connaissances générales')
     expect(d.corps).toContain('## 12 ter. Connaissances générales et connaissances personnelles')
@@ -38,8 +38,8 @@ describe('CORE-002 V0.2.0 — qualification des connaissances générales', () =
 describe('CORE-003 V0.2.0 — principe, cycle pédagogique, sécurité, dimensions', () => {
   const d = doc('CORE-003')
   it('version et dépendance à jour', () => {
-    expect(d.version).toBe('0.3.0')
-    expect(d.depend_de).toContain('CORE-002@0.2.0')
+    expect(d.version).toBe('0.4.0')
+    expect(d.depend_de).toContain('CORE-002@0.3.0')
     expect(d.decisions).toEqual(expect.arrayContaining(['D53', 'D54', 'D55', 'D57']))
   })
   it('principe directeur et représentation pédagogique avec M06 comme point d\'articulation', () => {

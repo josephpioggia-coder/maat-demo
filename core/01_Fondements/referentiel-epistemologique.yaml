@@ -1,6 +1,6 @@
-# Autres listes de CORE-002 V0.2.0, recopiées. Chaque bloc cite sa section.
+# Autres listes de CORE-002 V0.3.0, recopiées. Chaque bloc cite sa section.
 type: referentiel_epistemologique
-source: CORE-002@0.2.0
+source: CORE-002@0.3.0
 domaines_connaissance:   # § 3
   - { id: subjective, libelle: La connaissance subjective }
   - { id: intersubjective, libelle: La connaissance intersubjective }
@@ -23,6 +23,22 @@ criteres_hypothese:      # § 9
   - Quels éléments demeurent inaccessibles ?
   - Quel degré de confiance peut raisonnablement lui être accordé ?
   - Dans quelles conditions devrait-elle être révisée ?
+  - Quels éléments de l'expérience ne permet-elle pas d'expliquer ?
+  - Quelle observation pourrait l'infirmer ?
+  - Quel intérêt présente sa vérification ?
+questions_hypothese:       # § 9 — forme courte des critères (D91)
+  - "Quels éléments ont conduit à la formuler ?"
+  - "Que permet-elle d'expliquer ?"
+  - "Quels éléments ne permet-elle pas d'expliquer ?"
+  - "Quelles autres hypothèses pourraient rendre compte des mêmes observations ?"
+  - "Qu'est-ce qui pourrait l'infirmer ?"
+  - "Quel intérêt présente sa vérification ?"
+appreciations_hypothese:   # § 9 — distinctes, formulées en mots, sans note ni pourcentage (D91)
+  - { libelle: Plausibilité, question: "l'hypothèse est-elle compatible avec les éléments disponibles ?" }
+  - { libelle: Capacité explicative, question: "de quelle part de l'expérience rend-elle compte ?" }
+  - { libelle: Portée, question: "que changerait-elle pour la personne si elle était exacte ?" }
+  - { libelle: Intérêt de la vérification, question: "est-il utile de chercher à la départager des autres, et auprès de qui ?" }
+  - { libelle: Validation effective, question: "a-t-elle fait l'objet d'un examen approprié, selon les niveaux de la section 7 ?" }
 causes_contradiction:    # § 10
   - D'une évolution personnelle.
   - D'une modification du contexte.

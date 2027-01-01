@@ -1,8 +1,8 @@
-# CORE-002 V0.2.0 § 12 bis et § 12 ter, libellés recopiés (D56, D61).
+# CORE-002 V0.3.0 § 12 bis et § 12 ter, libellés recopiés (D56, D61).
 # Qualifie les CONNAISSANCES GÉNÉRALES (Book, cahiers, Academy, corpus des agents). Les connaissances personnelles
 # du sujet n'utilisent pas ces axes : catégories E01–E21, statuts § 6, niveaux N0–N5.
 type: qualification_connaissances
-source: CORE-002@0.2.0
+source: CORE-002@0.3.0
 axes:
   - id: origine
     libelle: Origine

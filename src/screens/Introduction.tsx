@@ -85,7 +85,7 @@ export function Parcours() {
                 <p><strong>Issues possibles :</strong></p>
                 <ul>{TEXTES_CARREFOURS[c.id].issues.map((i) => <li key={i}>{i}</li>)}</ul>
                 {TEXTES_CARREFOURS[c.id].remarque && <p>{TEXTES_CARREFOURS[c.id].remarque}</p>}
-                <p className="petit">Source : CORE-004 V0.2.0, {TEXTES_CARREFOURS[c.id].paragraphe} (proposé, non validé). Dans l'application
+                <p className="petit">Source : CORE-004 V0.3.0, {TEXTES_CARREFOURS[c.id].paragraphe} (proposé, non validé). Dans l'application
                   cible, l'interdiction faite à l'IA est imposée par les droits en base, pas par une consigne donnée à l'IA.</p>
               </>
             ) : <p>{QUI_FRANCHIT}</p>}

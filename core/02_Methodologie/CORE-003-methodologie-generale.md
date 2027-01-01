@@ -1,18 +1,18 @@
 ---
 id: CORE-003
 titre: Méthodologie générale de l'auto-analyse thérapeutique
-version: 0.3.0
+version: 0.4.0
 statut: propose
 validations:
   strategique: null
   informatique: null
   clinique: null
-decisions: [D4, D7, D26, D33, D53, D54, D55, D57, D58]
-depend_de: [CORE-001@0.1.1, CORE-002@0.2.0]
+decisions: [D4, D7, D26, D33, D53, D54, D55, D57, D58, D91, D92, D93]
+depend_de: [CORE-001@0.2.0, CORE-002@0.3.0]
 fictif: false
-empreinte_sha256: 2b373ef218b333d03c86ab1bc0548b21b2baeacfacf727149dfc8a717c880417
+empreinte_sha256: 0816f7b15c89f153d4f5fe504d0c0c66bbf454b3a52f655ea4b76afdbb4cb582
 donnees: [methodologie.yaml, relations-proposees.yaml]
-redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). V0.2.1 : correction du § 32 demandée par Joseph le 19/12/2026. V0.3.0 : § 17.1, principe du coin de ciel bleu (D78), proposé par Joseph, libellé par Claude, intégration confirmée par Joseph le 20/12/2026. Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude)."
+redaction: "Joseph et Eunovia — V0.1.0 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D53, D54, D55, D57), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). V0.2.1 : correction du § 32 demandée par Joseph le 19/12/2026. V0.3.0 : § 17.1, principe du coin de ciel bleu (D78), proposé par Joseph, libellé par Claude, intégration confirmée par Joseph le 20/12/2026. Texte reproduit sans autre modification sous ce bloc. relations-proposees.yaml n'en fait pas partie (proposition de Claude). V0.4.0 : révision du 01/01/2027 (D91, D92, D93), rédigée par Claude, avis favorable d'Eunovia, intégration validée par Joseph le 01/01/2027 (maat/core/revision-2027-01-01/)."
 ---
 # MAAT CORE
 ## CORE-003 — Méthodologie générale de l'auto-analyse thérapeutique
@@ -335,6 +335,8 @@ Chaque hypothèse doit préciser :
 - Les autres explications envisageables.
 - Les informations manquantes.
 - Les conditions éventuelles de vérification ou de révision.
+- Les éléments de l'expérience qu'elle laisse inexpliqués.
+- Ce qui pourrait l'infirmer.
 
 ### Familles d'hypothèses
 
@@ -397,6 +399,8 @@ Les modèles théoriques doivent être présentés comme des instruments d'intel
 Le sujet doit pouvoir examiner plusieurs cadres explicatifs, y compris lorsque ceux-ci reposent sur des présupposés différents.
 
 MAAT distingue la cohérence interne d'un modèle, sa validité empirique et sa pertinence pour la situation individuelle.
+
+La plausibilité d'une hypothèse, sa capacité explicative, sa portée et l'intérêt de sa vérification sont examinés séparément, selon CORE-002, section 9.
 
 ### Rôle de l'IA
 
@@ -904,6 +908,20 @@ Le dossier doit identifier clairement les contributions respectives du sujet, de
 
 Le professionnel doit pouvoir consulter les sources partagées nécessaires à son appréciation.
 
+Les observations sont présentées avant les hypothèses. Les hypothèses formulées par l'intelligence artificielle figurent dans une partie distincte, signalées comme non validées, sans classement par probabilité.
+
+## 25 bis. Document de préparation de rendez-vous
+
+Dans le parcours autonome comme dans le parcours thérapeutique, le sujet peut préparer un document destiné à une rencontre avec un professionnel de son choix, extérieur au dispositif.
+
+Ce document comprend les éléments qu'il sélectionne : ses observations, leur chronologie et ses questions. Les hypothèses formulées par l'intelligence artificielle en sont absentes par défaut ; le sujet peut en ajouter une à une, signalées comme non validées.
+
+MAAT ne transmet pas ce document : le sujet l'emporte et en dispose. Il est informé, avant l'export, que MAAT n'en maîtrise plus la diffusion et que les informations relatives à des tiers appellent une attention particulière.
+
+Après la rencontre, le sujet peut consigner ce qu'il en a retenu et les questions qui demeurent. L'intelligence artificielle n'interprète pas de résultats médicaux.
+
+Ce document n'est ni un dossier clinique ni un dossier de carrefour.
+
 ## 26. Traitement des divergences
 
 Une divergence peut apparaître entre :
@@ -1045,8 +1063,17 @@ Notamment :
 - Désorganisation psychique préoccupante.
 - Réactivation traumatique importante.
 - Effets indésirables liés aux exercices proposés.
+- Manifestation corporelle nouvelle, persistante, inexpliquée ou qui s'aggrave, lorsqu'elle n'a pas fait l'objet d'un avis médical ou qu'elle a évolué depuis le dernier avis.
 
 L'IA ne doit pas prétendre détecter exhaustivement ces situations.
+
+Devant une telle manifestation corporelle, MAAT suggère un avis médical avant de proposer une interprétation psychologique, relationnelle ou existentielle. Il ne nomme aucune maladie et n'évalue ni la probabilité ni la gravité d'une cause physique. Le sujet reste libre de poursuivre son exploration, qui ne remplace pas cet avis.
+
+Une manifestation corporelle n'est pas interprétée comme psychologique au seul motif qu'elle apparaît dans un contexte émotionnel difficile, ni parce qu'un examen médical n'en a pas établi la cause. Inversement, elle n'est pas réduite à sa seule composante corporelle : suggérer un avis médical ne ferme aucune des autres lectures, dans les limites des compétences de MAAT.
+
+La suggestion est sobre et n'est pas répétée à chaque échange. Elle est renouvelée si des éléments nouveaux apparaissent ou si la situation s'aggrave, selon des modalités définies par des professionnels compétents.
+
+Les manifestations corporelles relevant de l'urgence, les messages et les délais correspondants sont définis par un médecin dans le protocole de vigilance et de gestion des situations critiques.
 
 Le dispositif doit prévoir des modalités d'orientation vers les ressources humaines appropriées et, lorsque nécessaire, les services d'urgence.
 
@@ -1373,3 +1400,5 @@ V0.2.0 — Révision ciblée : principe directeur distinguant compréhension et 
 V0.2.1 — Mise en conformité du § 32 avec les décisions D7 et D58 : la validation du protocole de vigilance et de gestion des situations critiques est requise avant toute mise à disposition auprès de personnes réelles, en parcours autonome comme en parcours thérapeutique accompagné (correction demandée par Joseph le 19/12/2026, sans nouvel arbitrage).
 
 V0.3.0 — Ajout du § 17.1, principe du coin de ciel bleu : ne jamais réduire l'existence d'une personne à ce qui la fait souffrir ; phrases d'ouverture à chaque niveau, avec leurs conditions (vigilance, relecture des situations sensibles, possibilité de les masquer, questions sans présupposé, encouragement et non affirmation) (D78, confirmée par Joseph le 20/12/2026).
+
+V0.4.0 — Éléments inexpliqués et conditions d'infirmation dans M04, appréciations distinctes dans M05 (D91) ; présentation des hypothèses dans le dossier préparatoire (§ 25) et document de préparation de rendez-vous (§ 25 bis) (D93) ; manifestations corporelles et avis médical dans le § 32, sous réserve de relecture médicale avant tout usage réel (D92).

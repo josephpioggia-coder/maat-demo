@@ -1,18 +1,18 @@
 ---
 id: CORE-002
 titre: Référentiel épistémologique
-version: 0.2.0
+version: 0.3.0
 statut: propose
 validations:
   strategique: null
   informatique: null
   clinique: null
-decisions: [D4, D26, D33, D34, D56, D61]
-depend_de: [CORE-001@0.1.1]
+decisions: [D4, D26, D33, D34, D56, D61, D91, D94, D95]
+depend_de: [CORE-001@0.2.0]
 fictif: false
-empreinte_sha256: bd067b25dcbe985a96b78a9e20bab04dec793a8b4fe34a21a6f794b0dbbdb07e
+empreinte_sha256: 47394d845df44620d091a64defb7fd75c6de09e62d717277f69a0a7f98bfa72e
 donnees: [categories-epistemologiques.yaml, niveaux.yaml, systemes-validation.yaml, referentiel-epistemologique.yaml, qualification-connaissances.yaml]
-redaction: "Joseph et Eunovia — V0.1.1 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D56, D61), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). Texte reproduit sans autre modification sous ce bloc"
+redaction: "Joseph et Eunovia — V0.1.1 reçue le 10/12/2026. V0.2.0 : révision ciblée du 19/12/2026 (D56, D61), amendements rédigés par Claude, avis favorable d'Eunovia et intégration confirmée par Joseph le 19/12/2026 (maat/core/revision-2026-12-19/). Texte reproduit sans autre modification sous ce bloc V0.3.0 : révision du 01/01/2027 (D91, D94, D95), rédigée par Claude, avis favorable d'Eunovia, intégration validée par Joseph le 01/01/2027 (maat/core/revision-2027-01-01/)."
 ---
 # MAAT CORE
 ## CORE-002 — Référentiel épistémologique
@@ -288,6 +288,36 @@ Toute hypothèse significative doit pouvoir être examinée selon les critères 
 8. Quels éléments demeurent inaccessibles ?
 9. Quel degré de confiance peut raisonnablement lui être accordé ?
 10. Dans quelles conditions devrait-elle être révisée ?
+11. Quels éléments de l'expérience ne permet-elle pas d'expliquer ?
+12. Quelle observation pourrait l'infirmer ?
+13. Quel intérêt présente sa vérification ?
+
+Pour chaque hypothèse significative, le sujet est invité à se poser six questions, qui constituent la forme courte de ces critères :
+
+1. Quels éléments ont conduit à la formuler ?
+2. Que permet-elle d'expliquer ?
+3. Quels éléments ne permet-elle pas d'expliquer ?
+4. Quelles autres hypothèses pourraient rendre compte des mêmes observations ?
+5. Qu'est-ce qui pourrait l'infirmer ?
+6. Quel intérêt présente sa vérification ?
+
+La cohérence d'une explication ne garantit pas sa vérité, et l'adhésion qu'elle suscite non plus. Lorsqu'aucun élément ne pourrait infirmer une hypothèse, celle-ci est signalée comme non vérifiable.
+
+Cinq appréciations sont distinguées et ne se déduisent pas l'une de l'autre :
+
+- **Plausibilité** : l'hypothèse est-elle compatible avec les éléments disponibles ?
+- **Capacité explicative** : de quelle part de l'expérience rend-elle compte ?
+- **Portée** : que changerait-elle pour la personne si elle était exacte ?
+- **Intérêt de la vérification** : est-il utile de chercher à la départager des autres, et auprès de qui ?
+- **Validation effective** : a-t-elle fait l'objet d'un examen approprié, selon les niveaux de la section 7 ?
+
+Une hypothèse peu plausible n'est pas nécessairement sans intérêt ; une hypothèse très plausible n'est pas nécessairement vraie.
+
+Ces appréciations sont formulées en mots. L'intelligence artificielle n'attribue ni note ni pourcentage de probabilité.
+
+Une hypothèse n'est présentée au sujet que si elle s'appuie sur au moins un élément rapporté et si l'on peut indiquer ce qui permettrait de l'examiner, ou reconnaître explicitement qu'elle n'est pas vérifiable. Les hypothèses inquiétantes ne sont ni multipliées ni passées sous silence : leur pertinence est argumentée et leur incertitude indiquée.
+
+Pour une cause physique éventuelle, la portée et l'intérêt de la vérification ne sont pas appréciés par l'intelligence artificielle : les règles de CORE-003, section 32, s'appliquent.
 
 Lorsque plusieurs hypothèses restent plausibles, l'IA doit préserver cette pluralité.
 
@@ -361,6 +391,8 @@ MAAT distingue notamment :
 L'IA ne doit pas inventer de références ni attribuer à une publication des conclusions qu'elle ne contient pas.
 
 Lorsqu'une source ne peut être consultée ou vérifiée, cette limite doit être explicitement signalée.
+
+Un témoignage, y compris publié, illustre une possibilité. Il ne constitue une preuve ni de la fréquence d'un phénomène, ni de l'efficacité d'une méthode, ni de la validité de MAAT. Il est cité avec sa source, sa date et ses limites, sans donnée permettant d'identifier une personne au-delà de ce qui est nécessaire, et n'est pas utilisé à des fins promotionnelles.
 
 ## 12 bis. Qualification des connaissances générales
 
@@ -490,6 +522,16 @@ L'auteur peut être le sujet, un agent IA ou un professionnel.
 L'attribution doit rester explicite, y compris lorsque plusieurs acteurs ont contribué à une même production.
 
 Pour les productions de l'IA, l'identification de l'agent, du protocole et du modèle utilisé doit également être conservée.
+
+Une confirmation professionnelle obtenue en dehors de MAAT et rapportée par le sujet constitue un événement rapporté (E02), dont le sujet est l'auteur. Elle ne reçoit pas les niveaux N4 ou N5, réservés aux avis formulés ou validés dans le dispositif selon le protocole professionnel.
+
+L'hypothèse antérieure à laquelle elle se rapporte conserve son auteur, sa date et l'historique de ses statuts ; un lien est établi entre les deux productions.
+
+La confrontation d'une hypothèse avec un élément nouveau peut conduire à son renforcement, à son affaiblissement, à son infirmation ou au maintien de l'incertitude. Ce résultat est daté et relié à l'élément qui le motive. Il peut modifier le statut de l'hypothèse (section 6), jamais son origine.
+
+Le sujet peut ainsi retrouver non seulement ses conclusions, mais l'histoire de leur construction, dans le respect de ses droits de rectification et d'effacement (section 15).
+
+La confirmation d'une hypothèse formulée par l'intelligence artificielle ne renforce pas ses autres hypothèses.
 
 ## 15. Révision des connaissances
 
@@ -637,3 +679,4 @@ Les catégories, statuts et protocoles doivent, autant que possible, être défi
 - V0.1.0 : rédaction initiale, 18 sections.
 - V0.1.1 : consolidation des règles relatives à l'accès longitudinal, au contrôle des sources, à l'indépendance épistémologique et à l'historique thérapeutique ; intégration des annexes fonctionnelles et informatiques.
 - V0.2.0 : ajout de la qualification des connaissances générales en quatre axes indépendants (origine, nature, étayage empirique, état du débat) et de la distinction entre connaissances générales et connaissances personnelles (D56, D61).
+- V0.3.0 : section 9, trois critères supplémentaires, six questions à poser à une hypothèse et cinq appréciations distinctes (D91) ; section 12, portée d'un témoignage (D95) ; section 14, confirmation professionnelle rapportée et histoire d'une hypothèse (D94).

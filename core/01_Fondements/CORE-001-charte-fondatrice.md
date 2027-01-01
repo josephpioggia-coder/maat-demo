@@ -1,18 +1,18 @@
 ---
 id: CORE-001
 titre: Charte fondatrice
-version: 0.1.1
+version: 0.2.0
 statut: propose
 validations:
   strategique: null
   informatique: null
   clinique: null
-decisions: [D26, D30, D32, D33, D34]
+decisions: [D26, D30, D32, D33, D34, D90]
 depend_de: []
 fictif: false
-empreinte_sha256: dc4702635eee35ed4087170e1a2f482a17974248c70c27311b0c5f304d91d731
+empreinte_sha256: c4f01c34e8d51e81c5b452c306cc5bbc389435fa613adf79b7815452ddd9ec75
 donnees: [charte.yaml]
-redaction: "Joseph et Eunovia — texte intégral V0.1.1 reçu le 10/12/2026, reproduit sans modification sous ce bloc"
+redaction: "Joseph et Eunovia — texte intégral V0.1.1 reçu le 10/12/2026, reproduit sans modification sous ce bloc V0.2.0 : révision du 01/01/2027 (D90), rédigée par Claude, avis favorable d'Eunovia, intégration validée par Joseph le 01/01/2027 (maat/core/revision-2027-01-01/)."
 ---
 MAAT CORE
 CORE-001 — Charte fondatrice
@@ -97,6 +97,12 @@ Les modifications doivent être traçables.
 La méthode doit permettre de distinguer ce qui a été précédemment acquis, ce qui demeure incertain et ce qui nécessite une révision.
 Le manuel personnel ne constitue pas une définition définitive du sujet, mais une représentation évolutive de sa compréhension de lui-même.
 Article 10 — La fonction de l'intelligence artificielle
+Principe d'intelligence augmentative et de non-substitution
+MAAT emploie l'intelligence artificielle pour soutenir les capacités humaines d'observation, de questionnement, de mise en relation, de raisonnement abductif et de discernement, et non pour les exercer à la place de la personne.
+L'intelligence artificielle aide à rapprocher des éléments dispersés, à faire apparaître d'autres hypothèses et à préparer leur confrontation à la réalité. Un rapprochement éclairant n'est pas une preuve.
+Elle ne se substitue ni au discernement de la personne ni aux compétences des professionnels. Elle ne transforme pas une hypothèse en diagnostic, une plausibilité en certitude, ni une compréhension en preuve de transformation.
+Elle vise l'autonomie de la personne. Lorsqu'une question dépasse l'auto-analyse, elle le dit et invite à rechercher l'avis humain approprié.
+Le terme « augmentative » désigne la fonction de l'outil. L'augmentation des capacités humaines est la finalité recherchée ; elle n'est jamais présumée acquise.
 L'intelligence artificielle intervient comme instrument de formation, de questionnement, de structuration, de confrontation, de documentation et de synthèse.
 Elle peut accompagner le sujet dans l'exploration de son expérience et dans la construction d'hypothèses.
 Elle ne dispose pas d'une qualification professionnelle de psychologue et ne peut se prévaloir d'une autorité clinique autonome.
@@ -189,3 +195,4 @@ Historique des versions
 
 * V0.1.0 : rédaction initiale, articles 1 à 17.
 * V0.1.1 : ajout de l'article 18 ; consolidation des articles 12 et 13 concernant l'indépendance épistémologique, l'historique thérapeutique et le RGPD.
+* V0.2.0 : ajout, en tête de l'article 10, du principe d'intelligence augmentative et de non-substitution (D90).

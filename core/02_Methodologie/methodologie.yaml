@@ -1,7 +1,7 @@
-# Configuration tirée de CORE-003 V0.3.0. Libellés et listes recopiés du texte ; chaque bloc cite sa section.
+# Configuration tirée de CORE-003 V0.4.0. Libellés et listes recopiés du texte ; chaque bloc cite sa section.
 # Les champs marqués « derive: true » sont des règles d'application déduites par Claude (à valider), pas du texte.
 type: methodologie
-source: CORE-003@0.3.0
+source: CORE-003@0.4.0
 
 cycle:                       # § 5
   recursif: true
@@ -179,6 +179,10 @@ dossier_carrefour:           # § 25
   - Les questions ouvertes.
   - Les avis thérapeutiques antérieurs pertinents.
   - Les demandes explicites du sujet.
+document_preparation_rdv:    # § 25 bis (D93) — ni dossier clinique ni dossier de carrefour ; MAAT ne le transmet pas
+  modalites: [autonomie, therapeutique]
+  contenu: [observations, chronologie, questions]
+  hypotheses_ia_par_defaut: false
 divergences_entre:           # § 26
   - Le sujet et un agent IA.
   - Plusieurs agents IA.
@@ -217,6 +221,7 @@ situations_intervention_humaine:   # § 32 — l'IA ne prétend pas les détecte
   - Désorganisation psychique préoccupante.
   - Réactivation traumatique importante.
   - Effets indésirables liés aux exercices proposés.
+  - "Manifestation corporelle nouvelle, persistante, inexpliquée ou qui s'aggrave, lorsqu'elle n'a pas fait l'objet d'un avis médical ou qu'elle a évolué depuis le dernier avis."
 
 criteres_evaluation:         # § 34 — « pas encore une échelle psychométrique validée »
   - { critere: Fidélité descriptive, question: "L'analyse respecte-t-elle l'expérience exprimée ?" }

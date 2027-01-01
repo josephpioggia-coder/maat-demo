@@ -1,7 +1,7 @@
-# Index des articles de CORE-001 V0.1.1 (titres recopiés). Le texte fait foi : voir CORE-001-charte-fondatrice.md.
+# Index des articles de CORE-001 V0.2.0 (titres recopiés). Le texte fait foi : voir CORE-001-charte-fondatrice.md.
 # « regles_application » = règles que l'application fait respecter, avec l'article d'origine (dérivées par Claude, à valider).
 type: charte
-source: CORE-001@0.1.1
+source: CORE-001@0.2.0
 articles:
   - { n: 1, titre: La conception du sujet }
   - { n: 2, titre: La souveraineté du sujet }

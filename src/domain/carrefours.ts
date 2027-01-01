@@ -1,7 +1,6 @@
-// Texte des carrefours cliniques repris MOT POUR MOT de CORE-004 V0.2.0 (Joseph et Eunovia, statut « proposé »),
+// Texte des carrefours cliniques repris MOT POUR MOT de CORE-004 V0.3.0 (Joseph et Eunovia, statut « proposé »),
 // §§ 23 à 28 (finalité, issues possibles, remarque propre au carrefour) et RP07 (§ 58).
-// Seuls ces textes sont repris avant la démo du 11/12/2026 : l'intégration complète de CORE-004 V0.2.0
-// (branche claude/project-thread-dgfzc4, commit 917857a) est reportée après la démo.
+// Le texte complet est dans core/04_Protocoles/parcours/ ; parcours-maat.yaml reste à aligner.
 export interface TexteCarrefour {
   paragraphe: string
   finalite: string
@@ -9,7 +8,7 @@ export interface TexteCarrefour {
   remarque?: string
 }
 
-export const SOURCE_CARREFOURS = 'CORE-004 V0.2.0, §§ 23 à 28 (proposé, non validé)'
+export const SOURCE_CARREFOURS = 'CORE-004 V0.3.0, §§ 23 à 28 (proposé, non validé)'
 
 export const QUI_FRANCHIT =
   'Un professionnel qualifié : un carrefour clinique est « un moment d\'examen professionnel indépendant » (§ 22). ' +

@@ -20,10 +20,10 @@ describe('contrôle de MAAT Core', () => {
   })
 })
 
-describe('CORE-001 V0.1.1 et CORE-002 V0.2.0', () => {
+describe('CORE-001 V0.2.0 et CORE-002 V0.3.0', () => {
   const { manifeste } = construireCore('core')
   it('textes intégraux déposés, statut « propose », aucune validation acquise', () => {
-    for (const [id, version] of [['CORE-001', '0.1.1'], ['CORE-002', '0.2.0']]) {
+    for (const [id, version] of [['CORE-001', '0.2.0'], ['CORE-002', '0.3.0']]) {
       const d = manifeste.documents.find((x: { id: string }) => x.id === id)
       expect(d.version).toBe(version)
       expect(d.statut).toBe('propose')
