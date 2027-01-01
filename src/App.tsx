@@ -9,6 +9,7 @@ import { MesDonnees } from './screens/Donnees'
 import { Experimentation, Moteur } from './screens/Methode'
 import { Entretien } from './screens/Entretien'
 import { PRESENTATION } from './presentation'
+import { Relecture } from './screens/Relecture'
 import { Ecosysteme } from './screens/Ecosysteme'
 
 interface Ecran { id: string; titre: string; groupe: string; mode?: Mode; rendu: (aller: (id: string) => void) => ReactNode }
@@ -35,6 +36,7 @@ const ECRANS: Ecran[] = [
   { id: 'reevaluation', titre: 'Réévaluation', groupe: 'Professionnels', mode: 'simule', rendu: () => <Reevaluation /> },
   { id: 'supervision', titre: 'Supervision', groupe: 'Professionnels', mode: 'simule', rendu: () => <Supervision /> },
   { id: 'contributions', titre: 'Contributions cliniques possibles', groupe: 'Référentiel', rendu: () => <Contributions /> },
+  { id: 'relecture', titre: 'Relecture professionnelle', groupe: 'Référentiel', mode: 'operationnel', rendu: () => <Relecture /> },
   { id: 'core', titre: 'MAAT Core', groupe: 'Référentiel', mode: 'operationnel', rendu: () => <CoreVue /> },
 ]
 

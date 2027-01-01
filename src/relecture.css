@@ -1,0 +1,32 @@
+/* Module de relecture professionnelle */
+.relecture select, .relecture input:not([type]), .relecture textarea { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--bord); border-radius: 6px; background: #fff; color: var(--encre); max-width: 100%; }
+.relecture textarea { display: block; width: 100%; margin-top: 0.3rem; }
+.relecture label.bloc { display: block; margin: 0.7rem 0; }
+.relecture label.bloc > select, .relecture label.bloc > input { display: block; width: 100%; margin-top: 0.3rem; }
+.relecture label.case { display: block; margin: 0.5rem 0; }
+.choix-instrument { display: block; margin: 0.6rem 0; }
+.onglets { display: flex; gap: 0.3rem; flex-wrap: wrap; border-bottom: 1px solid var(--bord); margin: 1rem 0; padding-bottom: 0.5rem; }
+.onglets button { border: 1px solid var(--bord); background: #fff; color: var(--encre); border-radius: 8px; padding: 0.4rem 0.7rem; }
+.onglets button[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.relecture .fiche .paire { display: contents; }
+.panel-relecteurs { list-style: none; padding: 0; columns: 2; column-gap: 1.5rem; } .panel-relecteurs li { break-inside: avoid; margin-bottom: 0.25rem; }
+.ajout-relecteur { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.6rem 0; }
+.ecarte { align-self: center; }
+.texte-relu { font-size: 1.05rem; white-space: pre-line; }
+.element-relu fieldset, .relecture fieldset { border: 0; padding: 0; margin: 0.8rem 0 0; min-width: 0; } .relecture legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+.notes-1-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; } .notes-1-4.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.notes-1-4 label { border: 1px solid var(--bord); border-radius: 8px; padding: 0.45rem 0.5rem; font-size: 0.88rem; cursor: pointer; background: #fff; }
+.notes-1-4 label.choisi { border-color: var(--accent); background: var(--accent-clair); }
+.notes-1-4 input { accent-color: var(--accent); }
+.avancement { position: sticky; top: 28px; z-index: 5; background: var(--accent-clair); border-radius: 8px; padding: 0.4rem 0.8rem; font-weight: 600; }
+.indice { display: inline-block; font-weight: 700; border-radius: 4px; padding: 0 0.4rem; background: #eee; }
+.indice-atteint { background: #e8f4ec; color: var(--vert); } .indice-a_revoir { background: #fbeeee; color: var(--rouge); }
+.grand { font-size: 1.6rem; font-weight: 700; margin: 0; }
+.filtres-resultats { margin-bottom: 0.8rem; }
+.remarques, .signaux { list-style: none; padding: 0; } .remarques li, .signaux li, .regles li { margin: 0.35rem 0; }
+.relecture details { margin: 0.5rem 0; } .relecture summary { cursor: pointer; color: var(--accent); }
+.diff ins { background: #e8f4ec; color: #1d5a37; text-decoration: none; border-bottom: 2px solid var(--vert); } .diff del { background: #fbeeee; color: var(--rouge); }
+@media (max-width: 760px) {
+  .panel-relecteurs { columns: 1; }
+  .notes-1-4, .notes-1-4.trois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
