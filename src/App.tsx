@@ -10,6 +10,7 @@ import { Experimentation, Moteur } from './screens/Methode'
 import { Entretien } from './screens/Entretien'
 import { PRESENTATION } from './presentation'
 import { Ecosysteme } from './screens/Ecosysteme'
+import { Questionnaire } from './screens/Questionnaire'
 
 interface Ecran { id: string; titre: string; groupe: string; mode?: Mode; rendu: (aller: (id: string) => void) => ReactNode }
 
@@ -25,6 +26,7 @@ const ECRANS: Ecran[] = [
   { id: 'entretien', titre: 'Entretien vocal (simulé)', groupe: 'Participante', mode: 'simule', rendu: () => <Entretien /> },
   { id: 'memoire', titre: 'Mémoire longitudinale', groupe: 'Participante', mode: 'mixte', rendu: () => <Memoire /> },
   { id: 'regards', titre: 'Regards croisés', groupe: 'Participante', mode: 'simule', rendu: () => <Regards /> },
+  { id: 'questionnaire', titre: 'Questionnaire : sous le regard des autres', groupe: 'Participante', mode: 'operationnel', rendu: () => <Questionnaire /> },
   { id: 'synthese', titre: 'Synthèse et hypothèses', groupe: 'Participante', mode: 'mixte', rendu: () => <Synthese /> },
   { id: 'c1', titre: 'Carrefour C1', groupe: 'Participante', mode: 'mixte', rendu: () => <Carrefour /> },
   { id: 'experimentation', titre: 'Expérimentation (M07–M08)', groupe: 'Participante', mode: 'operationnel', rendu: () => <Experimentation /> },

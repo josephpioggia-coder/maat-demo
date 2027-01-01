@@ -10,6 +10,7 @@ Prototype privé de MAAT (Méthode d'AutoAnalyse Thérapeutique), indépendant d
 | MAAT Core lu par l'application (Markdown + en-têtes YAML) et son contrôle automatique | `core/`, `scripts/core-lib.mjs` | Réutilisable tel quel |
 | Règles d'accès (rôles × espaces de données, partages, consentements, avis) | `src/domain/acces.ts` + tests | Réutilisable ; à exécuter côté serveur |
 | Corpus longitudinal (recherche chronologique, thématique, relationnelle, textuelle ; extraits transmis) | `src/domain/corpus.ts` + tests | Réutilisable ; recherche sémantique à ajouter |
+| Instruments : questionnaires, grilles (format commun, calcul, écran de remplissage) | `src/instruments/`, `src/ui/RemplirInstrument.tsx` + tests ; `docs/MAAT_FORMAT_INSTRUMENT.md` | Réutilisable : un nouvel instrument = un fichier de contenu |
 | Écrans | `src/screens/` | Maquettes : données en mémoire, à brancher sur une base |
 | Protection d'accès du site | `middleware.ts` | Spécifique à la démonstration |
 

@@ -1,0 +1,41 @@
+/* Instruments (questionnaires) : écran commun */
+.statuts-instrument { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.2rem; margin: 0 0 1rem; font-size: 0.88rem; }
+.statuts-instrument dt { color: var(--doux); } .statuts-instrument dd { margin: 0; } .statuts-instrument dd strong { display: block; }
+.vues-instrument { margin: 1rem 0; }
+.vues-instrument button { padding: 0.5rem 1rem; font-size: 0.95rem; }
+.instrument { scroll-margin-top: 3rem; outline: none; }
+.etapes-instrument { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin-bottom: 0.7rem; }
+.etapes-instrument button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0.5rem 0; color: var(--doux); font-size: 0.9rem; }
+.etapes-instrument button[aria-current] { color: var(--encre); font-weight: 700; border-bottom-color: var(--accent); }
+.suite-instrument { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.echelles { margin: 0.6rem 0; } .echelles summary, .aide-instrument summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
+.grille-echelles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0 1.2rem; font-size: 0.9rem; }
+.grille-echelles h4 { margin: 0.3rem 0 0; } .grille-echelles ol { margin: 0.3rem 0; }
+.domaine > h4 { font-size: 1.05rem; margin: 1.6rem 0 0.2rem; } .domaine > h4 span { display: block; font-weight: 400; font-size: 0.88rem; color: var(--doux); }
+.element { border: 0; border-top: 1px solid var(--bord); margin: 0; padding: 0.9rem 0 0.7rem; min-width: 0; }
+.element legend { float: left; width: 100%; padding: 0; margin-bottom: 0.5rem; font-weight: 600; } .element legend + * { clear: both; }
+.num-element { display: inline-block; min-width: 1.7rem; color: var(--doux); font-weight: 400; }
+.ligne-note { display: grid; grid-template-columns: 11rem auto minmax(0, 1fr); align-items: center; gap: 0.3rem 0.9rem; margin: 0.25rem 0; }
+.nom-echelle { font-size: 0.9rem; } .sens { font-size: 0.88rem; color: var(--doux); }
+.notes { display: inline-flex; gap: 0.3rem; }
+.notes label { position: relative; cursor: pointer; }
+.notes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.notes label span { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #8b8f98; border-radius: 8px; background: #fff; }
+.notes input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.notes input:focus-visible + span { outline: 3px solid var(--or); outline-offset: 2px; }
+.non-concerne, .case { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.92rem; } .non-concerne { width: fit-content; color: var(--doux); }
+.element.nc legend { color: var(--doux); }
+.question-ouverte { display: block; margin: 0.9rem 0; } .question-ouverte > span { display: block; }
+.question-ouverte textarea { width: 100%; font: inherit; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid #8b8f98; border-radius: 8px; resize: vertical; }
+.reperes { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-variant-numeric: tabular-nums; }
+.reperes th, .reperes td { text-align: left; padding: 0.45rem 0.5rem 0.45rem 0; border-bottom: 1px solid var(--bord); vertical-align: top; font-size: 0.92rem; }
+.reperes tbody th { font-weight: 600; } .reperes .valeur { display: block; font-size: 1.1rem; font-weight: 600; }
+.reperes .petit { white-space: nowrap; font-size: 0.8rem; }
+.reperes .ensemble th, .reperes .ensemble td { border-bottom: 0; }
+.jauge { display: block; height: 6px; max-width: 9rem; background: #ece8de; border-radius: 3px; overflow: hidden; } .jauge i { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 760px) {
+  .etapes-instrument { flex-wrap: nowrap; overflow-x: auto; } .etapes-instrument button { white-space: nowrap; }
+  .statuts-instrument { grid-template-columns: minmax(0, 1fr); }
+  .ligne-note { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; margin: 0.6rem 0; }
+  .sens { min-height: 1.3rem; }
+}
