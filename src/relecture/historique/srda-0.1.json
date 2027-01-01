@@ -1,0 +1,335 @@
+{
+ "id": "srda",
+ "version": "0.1",
+ "titre": "Sous le regard des autres",
+ "type": "questionnaire",
+ "mesure": "Comment une personne vit les situations qui l’exposent aux autres.",
+ "public": "Adultes",
+ "etat": "aucune validation scientifique",
+ "domaines": [
+  {
+   "id": "srda.da",
+   "libelle": "A. Être vu",
+   "definition": "Ce qui est exposé : mon apparence, mon image, ma présence."
+  },
+  {
+   "id": "srda.db",
+   "libelle": "B. Être évalué",
+   "definition": "Ce qui est exposé : ma compétence, ma crédibilité."
+  },
+  {
+   "id": "srda.dc",
+   "libelle": "C. Trouver sa place",
+   "definition": "Ce qui est exposé : mon appartenance à un groupe, l’initiative du lien."
+  },
+  {
+   "id": "srda.dd",
+   "libelle": "D. Tenir sa position",
+   "definition": "Ce qui est exposé : mes limites, mes besoins, mes désaccords."
+  },
+  {
+   "id": "srda.de",
+   "libelle": "E. Être connu",
+   "definition": "Ce qui est exposé : mon intimité, ma vulnérabilité."
+  },
+  {
+   "id": "srda.df",
+   "libelle": "F. Recevoir",
+   "definition": "Ce qui est exposé : l’attention, l’aide et l’estime des autres."
+  },
+  {
+   "id": "srda.s2",
+   "libelle": "Vos repères",
+   "definition": "Ces nombres sont des repères personnels, de 0 à 4. Il n’existe ni seuil, ni moyenne de la population, ni « bon » résultat. Ils servent à comparer vos domaines entre eux, ou à vous comparer à vous-même plus tard."
+  },
+  {
+   "id": "srda.s3",
+   "libelle": "Quand mon corps se voit",
+   "definition": "À remplir si rougir, trembler, transpirer, bafouiller ou avoir la voix qui change vous préoccupe devant les autres."
+  },
+  {
+   "id": "srda.s4",
+   "libelle": "Préparer une première consultation",
+   "definition": "Répondez seulement aux questions qui vous parlent, en quelques mots. Vous choisissez ce que vous montrerez au professionnel."
+  },
+  {
+   "id": "srda.echelles",
+   "libelle": "Échelles et construction",
+   "definition": "Les niveaux proposés à la personne, et le découpage en domaines."
+  },
+  {
+   "id": "srda.textes",
+   "libelle": "Textes et avertissements",
+   "definition": "Ce que la personne lit avant et après avoir répondu."
+  }
+ ],
+ "elements": [
+  {
+   "id": "srda.a1",
+   "type": "question",
+   "domaine": "srda.da",
+   "texte": "Allumer votre caméra dans une réunion ou une conversation à plusieurs"
+  },
+  {
+   "id": "srda.a2",
+   "type": "question",
+   "domaine": "srda.da",
+   "texte": "Entrer dans une pièce où tout le monde est déjà installé"
+  },
+  {
+   "id": "srda.a3",
+   "type": "question",
+   "domaine": "srda.da",
+   "texte": "Vous voir sur une photo ou une vidéo que d’autres regardent"
+  },
+  {
+   "id": "srda.b1",
+   "type": "question",
+   "domaine": "srda.db",
+   "texte": "Montrer un travail inachevé à quelqu’un dont l’avis compte"
+  },
+  {
+   "id": "srda.b2",
+   "type": "question",
+   "domaine": "srda.db",
+   "texte": "Reconnaître une erreur devant les personnes concernées"
+  },
+  {
+   "id": "srda.b3",
+   "type": "question",
+   "domaine": "srda.db",
+   "texte": "Poser une question quand vous semblez être le seul à ne pas avoir compris"
+  },
+  {
+   "id": "srda.c1",
+   "type": "question",
+   "domaine": "srda.dc",
+   "texte": "Rejoindre, pendant une pause ou un repas, des personnes qui se connaissent bien"
+  },
+  {
+   "id": "srda.c2",
+   "type": "question",
+   "domaine": "srda.dc",
+   "texte": "Proposer une activité à quelqu’un sans savoir s’il acceptera"
+  },
+  {
+   "id": "srda.c3",
+   "type": "question",
+   "domaine": "srda.dc",
+   "texte": "Laisser un silence s’installer avec une personne que vous connaissez peu"
+  },
+  {
+   "id": "srda.d1",
+   "type": "question",
+   "domaine": "srda.dd",
+   "texte": "Revenir sur un accord que vous avez donné trop vite"
+  },
+  {
+   "id": "srda.d2",
+   "type": "question",
+   "domaine": "srda.dd",
+   "texte": "Dire à un proche qu’une de ses paroles vous a blessé"
+  },
+  {
+   "id": "srda.d3",
+   "type": "question",
+   "domaine": "srda.dd",
+   "texte": "Réclamer une chose ou une somme que l’on vous doit"
+  },
+  {
+   "id": "srda.e1",
+   "type": "question",
+   "domaine": "srda.de",
+   "texte": "Laisser voir votre tristesse à quelqu’un"
+  },
+  {
+   "id": "srda.e2",
+   "type": "question",
+   "domaine": "srda.de",
+   "texte": "Parler d’une période de votre vie dont vous n’êtes pas fier"
+  },
+  {
+   "id": "srda.e3",
+   "type": "question",
+   "domaine": "srda.de",
+   "texte": "Ouvrir votre porte à quelqu’un alors que rien n’est prêt chez vous"
+  },
+  {
+   "id": "srda.f1",
+   "type": "question",
+   "domaine": "srda.df",
+   "texte": "Accepter un compliment sans le minimiser"
+  },
+  {
+   "id": "srda.f2",
+   "type": "question",
+   "domaine": "srda.df",
+   "texte": "Demander de l’aide pour une chose que vous pensez devoir savoir faire seul"
+  },
+  {
+   "id": "srda.f3",
+   "type": "question",
+   "domaine": "srda.df",
+   "texte": "Être fêté pour un anniversaire, un départ ou une réussite"
+  },
+  {
+   "id": "srda.g20",
+   "type": "question",
+   "domaine": "srda.s2",
+   "texte": "Ce que vous pouvez y observer\n• Quels domaines vous demandent le plus ? Lesquels vous sont plus faciles ?\n• Y a-t-il des situations que vous affrontez toujours, mais qui vous coûtent beaucoup ?\n• Y a-t-il des situations que vous évitez ? De quoi cela vous protège-t-il ? De quoi cela vous prive-t-il ?\n• Avec qui, ou dans quelles conditions, est-ce plus facile ?\n• Qu’est-ce qui vous surprend ?"
+  },
+  {
+   "id": "srda.k1",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "Je surveille l’apparition de ces signes"
+  },
+  {
+   "id": "srda.k2",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "Je choisis mes vêtements, ma place ou l’éclairage pour qu’ils ne se voient pas"
+  },
+  {
+   "id": "srda.k3",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "Quand ils apparaissent, je ne pense plus qu’à eux"
+  },
+  {
+   "id": "srda.k4",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "Je me dis que les autres en tirent une conclusion sur moi"
+  },
+  {
+   "id": "srda.k5",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "J’écourte la situation à cause d’eux"
+  },
+  {
+   "id": "srda.k6",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "Il suffit que j’y pense pour qu’ils arrivent"
+  },
+  {
+   "id": "srda.k7",
+   "type": "question",
+   "domaine": "srda.s3",
+   "texte": "J’ai renoncé à quelque chose d’important pour cette seule raison"
+  },
+  {
+   "id": "srda.g1",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Ce qui m’amène\n• Qu’est-ce qui m’a décidé à consulter maintenant ?\n• Qu’est-ce que j’aimerais que le professionnel comprenne en premier ?"
+  },
+  {
+   "id": "srda.g2",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Comment cela se déroule\n• Quand la difficulté apparaît-elle, et quand est-elle absente ?\n• Commence-t-elle avant la situation ? Se prolonge-t-elle après ?"
+  },
+  {
+   "id": "srda.g3",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Mon histoire\n• À quand remontent mes premiers souvenirs de cette gêne ?\n• Comment étais-je avec les autres enfants, puis à l’adolescence ?"
+  },
+  {
+   "id": "srda.g4",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Ma famille\n• Comment recevait-on les autres à la maison ? Comment parlait-on du regard des gens ?\n• Que se passait-il quand je me trompais ou que je n’étais pas d’accord ?"
+  },
+  {
+   "id": "srda.g5",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Mon rapport à moi\n• Qu’est-ce que j’apprécie chez moi ? Qu’est-ce que je cherche à cacher ?\n• Quel regard est-ce que je porte sur mon corps ?"
+  },
+  {
+   "id": "srda.g6",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Mon rapport aux autres\n• Avec qui puis-je être moi-même ?\n• Que se passe-t-il quand quelqu’un devient proche ?"
+  },
+  {
+   "id": "srda.g7",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Ce que cela change dans ma vie\n• Qu’est-ce que cette difficulté m’empêche de faire, ou rend plus fatigant (travail, études, amour, santé) ?\n• Qu’ai-je déjà essayé ? Qu’est-ce qui m’a aidé, même un peu ?\n• Si elle prenait moins de place, que ferais-je en premier ?"
+  },
+  {
+   "id": "srda.g8",
+   "type": "question",
+   "domaine": "srda.s4",
+   "texte": "Des expériences difficiles\nMoqueries, humiliations, harcèlement ou violences ont pu marquer votre rapport aux autres. Vous n’avez pas à les raconter ici. Cochez si vous le souhaitez.\n☐ Je souhaite en parler avec le professionnel, de vive voix.\n☐ Je préfère qu’il me pose la question.\n☐ Je ne souhaite pas en parler pour l’instant.\n☐ Je ne suis pas concerné."
+  },
+  {
+   "id": "srda.ressenti",
+   "type": "echelle",
+   "domaine": "srda.echelles",
+   "texte": "Ce que je ressens.\n0 Je suis à l’aise · 1 Légère gêne · 2 Gêne nette · 3 Très mal à l’aise · 4 Difficilement supportable"
+  },
+  {
+   "id": "srda.conduite",
+   "type": "echelle",
+   "domaine": "srda.echelles",
+   "texte": "Ce que je fais.\n0 J’y vais comme je suis · 1 J’y vais en prenant des précautions · 2 J’abrège ou je m’efface · 3 Je m’arrange le plus souvent pour ne pas y être · 4 Je n’y vais jamais"
+  },
+  {
+   "id": "srda.cout",
+   "type": "echelle",
+   "domaine": "srda.echelles",
+   "texte": "Ce que cela me coûte. « Ce que cela me coûte » comprend l’effort pour y aller, mais aussi l’énergie dépensée pour l’éviter.\n0 Aucun effort particulier · 1 Petit effort, vite oublié · 2 Effort net, j’ai besoin de souffler · 3 Effort important, j’y pense avant ou après · 4 Cela m’épuise ou me poursuit plusieurs jours"
+  },
+  {
+   "id": "srda.frequence",
+   "type": "echelle",
+   "domaine": "srda.echelles",
+   "texte": "Fréquence.\n0 Jamais · 1 Rarement · 2 Parfois · 3 Souvent · 4 Presque toujours"
+  },
+  {
+   "id": "srda.domaines",
+   "type": "structure",
+   "domaine": "srda.echelles",
+   "texte": "Découpage en domaines :\nA. Être vu : mon apparence, mon image, ma présence\nB. Être évalué : ma compétence, ma crédibilité\nC. Trouver sa place : mon appartenance à un groupe, l’initiative du lien\nD. Tenir sa position : mes limites, mes besoins, mes désaccords\nE. Être connu : mon intimité, ma vulnérabilité\nF. Recevoir : l’attention, l’aide et l’estime des autres"
+  },
+  {
+   "id": "srda.presentation",
+   "type": "texte",
+   "domaine": "srda.textes",
+   "texte": "Certaines situations nous exposent aux autres : être vu, être évalué, être en désaccord, se confier, recevoir. Ce questionnaire vous aide à observer comment vous les vivez.\nC’est une auto-analyse, pas un autodiagnostic. Aucun résultat ne dit que vous avez, ou n’avez pas, un trouble.\nLes résultats sont à reprendre avec un psychologue ou un autre spécialiste. Lui seul peut les situer dans votre histoire.\nIl n’y a pas de bonne réponse. Vous pouvez passer une question ou vous arrêter à tout moment."
+  },
+  {
+   "id": "srda.aide",
+   "type": "texte",
+   "domaine": "srda.textes",
+   "texte": "Si vous allez mal en ce moment\nNe restez pas seul avec ce questionnaire : parlez-en à votre médecin ou à un professionnel. En Belgique : Centre de Prévention du Suicide, 0800 32 123 ; Télé-Accueil, 107 ; en cas de danger immédiat, 112."
+  },
+  {
+   "id": "srda.textes",
+   "type": "texte",
+   "domaine": "srda.textes",
+   "texte": "Le trac et la timidité sont fréquents. Ils n’empêchent pas forcément de vivre comme on le souhaite.\nL’anxiété sociale est la peur d’être jugé défavorablement quand on est exposé aux autres. Elle existe à des degrés très divers. Quand elle est intense, qu’elle dure et qu’elle entrave la vie quotidienne, un professionnel peut parler de trouble d’anxiété sociale, ou phobie sociale. Des aides existent.\nLa personnalité évitante est une notion clinique différente. Elle décrit une manière d’être installée depuis longtemps, faite de retrait, d’un sentiment d’infériorité et d’une forte crainte du rejet, dans la plupart des domaines de la vie. Seul un professionnel peut l’évaluer.\nL’attachement évitant vient de l’étude des liens affectifs. Il décrit une tendance à garder ses distances quand la proximité augmente. Ce n’est pas un trouble.\nOn peut parler avec aisance devant cent personnes et se sentir démuni devant une seule. Ces notions peuvent se croiser ; ce questionnaire ne permet d’en conclure aucune."
+  }
+ ],
+ "questions": [
+  {
+   "id": "usage",
+   "texte": "L’utiliseriez-vous ? À quel moment du suivi ?"
+  },
+  {
+   "id": "affichage",
+   "texte": "Les résultats doivent-ils être montrés à la personne seule, ou découverts avec vous ?"
+  },
+  {
+   "id": "indispensable",
+   "texte": "Quelle modification est indispensable avant un premier essai ?"
+  }
+ ],
+ "revisions": []
+}
